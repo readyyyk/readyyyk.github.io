@@ -548,6 +548,75 @@ dialog::backdrop{background:rgba(24,26,22,.34)}
   dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:92vh}
   .form-grid{grid-template-columns:1fr}
 }
+/* ============ Onyxinvest V2 domain modules (KP, Finance parabola, Templates, Prep, TG) ============ */
+.owner-pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:550;color:var(--brand-ink);background:var(--brand-soft);border:1px solid var(--brand-line);border-radius:999px;padding:2px 9px;vertical-align:middle}
+.fin-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:20px;overflow:hidden}
+.fin-kpi>div{padding:14px 18px;border-left:1px solid var(--line);min-width:0}
+.fin-kpi>div:first-child{border-left:0}
+.fin-kpi .fk-l{font-size:12px;color:var(--ink-3);margin-bottom:4px}
+.fin-kpi .fk-v{font-size:21px;font-weight:630;font-variant-numeric:tabular-nums;line-height:1.2}
+.fin-kpi .fk-s{font-size:12px;color:var(--ink-2);margin-top:3px}
+.fin-kpi .fk-v.pos{color:var(--green)}.fin-kpi .fk-v.neg{color:var(--red)}
+.parabola-card{margin-bottom:20px}
+.parabola-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.parabola-wrap{width:100%;overflow:hidden}
+.parabola-svg{display:block;width:100%;height:auto;max-height:260px}
+.parabola-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;color:var(--ink-2)}
+.parabola-legend span{display:inline-flex;align-items:center;gap:6px}
+.parabola-legend i{display:inline-block;width:16px;height:2.5px;border-radius:2px}
+.parabola-legend .lg-plan{background:repeating-linear-gradient(90deg,var(--ink-3) 0 4px,transparent 4px 7px)}
+.parabola-legend .lg-fact{background:var(--brand)}
+.parabola-legend .lg-breach{width:9px;height:9px;border-radius:50%;background:var(--red)}
+.kp-split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px;align-items:start}
+.kp-rows{display:flex;flex-direction:column;gap:0}
+.kp-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px}
+.kp-row:last-child{border-bottom:0}
+.kp-row small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
+.kp-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.kp-total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px;margin-top:6px;border-top:2px solid var(--line);font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.kp-margin{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:10px 12px;background:var(--green-soft);color:var(--green);border-radius:var(--r);font-size:13px;font-weight:600}
+.kp-tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;background:var(--amber-soft);color:var(--amber-ink);margin-left:6px}
+.dir-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dir-chip{padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);background:var(--bg);font-size:12px;color:var(--ink-2)}
+.dir-chip:hover{border-color:var(--brand);color:var(--brand)}
+.src-pick{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);white-space:nowrap}
+.src-pick.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink);font-weight:600}
+.tbl td.num{white-space:nowrap}
+.tpl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.tpl-card{display:flex;flex-direction:column;gap:8px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);min-width:0}
+.tpl-card:hover{border-color:var(--line-2)}
+.tpl-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tpl-ext{font-family:var(--mono);font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--sunken);color:var(--ink-2);text-transform:uppercase}
+.tpl-card b{font-size:14px;font-weight:600;line-height:1.3}
+.tpl-card p{font-size:12.5px;color:var(--ink-3);flex:1}
+.prep-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.prep-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.prep-item:last-child{border-bottom:0}
+.prep-chk{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line-2);background:var(--surface);display:grid;place-items:center;flex:none;margin-top:1px;padding:0;color:#fff}
+.prep-chk.done{background:var(--green);border-color:var(--green)}
+.prep-body{flex:1;min-width:0}
+.prep-body b{display:block;font-size:13.5px;font-weight:550}
+.prep-body b.done{text-decoration:line-through;color:var(--ink-3)}
+.prep-body small{display:block;font-size:12px;color:var(--ink-3)}
+.tg-log{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.tg-log li{padding:8px 10px;border-radius:8px;background:var(--sunken);font-size:12.5px}
+.tg-log li span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
+.deliv-pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.deliv-pill.ok{background:var(--green-soft);color:var(--green)}
+.deliv-pill.no{background:var(--red-soft);color:var(--red)}
+.deliv-pill.part{background:var(--amber-soft);color:var(--amber-ink)}
+.pay-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:14px}
+@media (max-width:720px){
+  .fin-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fin-kpi>div:nth-child(odd){border-left:0}
+  .fin-kpi>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .tpl-grid{grid-template-columns:1fr}
+  .kp-split{grid-template-columns:1fr}
+  .parabola-head{flex-direction:column;align-items:flex-start}
+  .ph .actions,.pay-bar .seg{flex-wrap:wrap;max-width:100%}
+  .seg{flex-wrap:wrap;max-width:100%}
+  .tbl td.num{white-space:normal}
+}
 @media (min-width:721px){.pop-scrim{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -590,6 +659,10 @@ dialog::backdrop{background:rgba(24,26,22,.34)}
 <symbol id="i-panels" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+<symbol id="i-trending" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12Z" fill="none" stroke="#9e4928" stroke-width="2"/><path d="M12 7.5 16.5 12 12 16.5 7.5 12Z" fill="#9e4928" stroke="none"/></symbol>
 </svg>
 <div class="app">
@@ -666,29 +739,33 @@ const ava=(pid,c='')=>`<span class="ava ${c}" aria-hidden="true">${e(USERS[pid]?
 
 /* ---------- Domain labels & metadata ---------- */
 const labels={pending:'На согласовании',approved:'К заказу',ordered:'Ожидает поставки',partial:'Частичная поставка',complete:'Получено',returned:'На уточнении',rejected:'Отклонено',review:'На проверке',confirmed:'В табеле'};
-const badgeTone={pending:'amber',approved:'amber',ordered:'',partial:'',complete:'green',returned:'amber',rejected:'',review:'amber',confirmed:'green',draft:'amber',ready:'amber',sent:'',accepted:'green',open:'amber',declined:''};
+const badgeTone={pending:'amber',approved:'amber',ordered:'',partial:'',complete:'green',returned:'amber',rejected:'',review:'amber',confirmed:'green',draft:'amber',ready:'amber',sent:'',accepted:'green',open:'amber',engineer_review:'amber',owner_review:'amber',approved:'green',paid:'green',declined:''};
 const handStages={draft:'Комплект',review:'Проверка',ready:'К передаче',sent:'У заказчика',partial:'Доработка',accepted:'Принято'};
-const issueStates={open:'Ждёт решения',approved:'Согласовано',declined:'Отклонено'};
+const issueStates={open:'У гл. инженера',engineer_review:'У гл. инженера',owner_review:'У собственника',approved:'Оплачено',paid:'Оплачено',declined:'Отклонено'};
+const issueKinds={extra:'Допработа / допзакупка',friction:'Лишние шаги (усложнение)'};
+const matCats=['Основные материалы','Вспомогательные','Расходники','Оборудование','Допзакупка (сверх КП)'];
+const kpStages=['Просчёт','Согласование','Итоговое КП','Договор'];
 const packNames=['Акт выполненных работ','Исполнительная схема'];
 const units=['шт.','м²','м³','м','т','кг','меш.','лист.','ч'];
 const projectStates=['В работе','На паузе','Завершён'];
-const stageChoices=['Подготовка площадки','Коробка здания','Инженерные сети','Отделочные работы','Пусконаладка','Сдача'];
-const workPages={materials:'Материалы',reports:'Отчёты о работах',timesheet:'Табель',handovers:'Сдача этапов',documents:'Документы',issues:'Допработы',leads:'Переговоры'};
-const navIcons={desk:'dashboard',overview:'dashboard',portfolio:'building',project:'book',materials:'package',reports:'clipboard',timesheet:'calendar',handovers:'flag',documents:'folder',issues:'plus-square',leads:'briefcase'};
+const stageChoices=['Подготовка','Работа по графику','Процентовка','Итоговый акт (100%)','Подготовка площадки','Коробка здания','Инженерные сети','Отделочные работы','Пусконаладка','Сдача'];
+const workPages={leads:'Просчёт и КП',finance:'Финансы',materials:'Материалы',reports:'Отчёты (недели)',timesheet:'Табель · 15/25',handovers:'Процентовки и акты',issues:'Допы и усложнения',documents:'Документы и шаблоны'};
+const navIcons={desk:'dashboard',overview:'dashboard',portfolio:'building',project:'book',leads:'briefcase',finance:'trending',materials:'package',reports:'clipboard',timesheet:'calendar',handovers:'flag',issues:'plus-square',documents:'folder'};
 const siteIconOf=id=>({school:'school',pump:'factory'}[id]||'building');
-const PERSON_GROUPS=[['Офис',['manager','owner','buyer','pto','accountant']],['Площадка',['foreman','foreman2','engineer','engineer2']]];
+const PERSON_GROUPS=[['Офис',['owner','manager','buyer','pto','accountant']],['Площадка',['engineer','engineer2','foreman','foreman2']]];
 const USERS={
+  owner:{kind:'owner',role:'Собственник',name:'Евгений Власов',initials:'ЕВ'},
   manager:{kind:'manager',role:'Руководитель',name:'Марина Орлова',initials:'МО'},
+  engineer:{kind:'engineer',role:'Главный инженер',name:'Павел Морозов',initials:'ПМ'},
+  engineer2:{kind:'engineer',role:'Главный инженер',name:'Дарья Котова',initials:'ДК'},
   foreman:{kind:'foreman',role:'Прораб',name:'Илья Серов',initials:'ИС'},
   foreman2:{kind:'foreman',role:'Прораб',name:'Софья Громова',initials:'СГ'},
-  engineer:{kind:'engineer',role:'Инженер',name:'Павел Морозов',initials:'ПМ'},
-  engineer2:{kind:'engineer',role:'Инженер',name:'Дарья Котова',initials:'ДК'},
-  owner:{kind:'owner',role:'Собственник',name:'Евгений Власов',initials:'ЕВ'},
   pto:{kind:'pto',role:'ПТО',name:'Елена Савина',initials:'ЕС'},
   accountant:{kind:'accountant',role:'Бухгалтер',name:'Ольга Левина',initials:'ОЛ'},
   buyer:{kind:'buyer',role:'Снабжение',name:'Анна Лукина',initials:'АЛ'}
 };
 const trialCatalog={
+  owner_cycle:{title:'Просчёт, финансы и шаблоны',goal:'Собственник · КП, парабола, проёбы',icon:'trending',max:3},
   materials:{title:'Закупка материала',goal:'От заявки до двух поставок',icon:'truck',max:5},
   reports:{title:'Отчёт бригады',goal:'От объёма работ до табеля',icon:'clipboard',max:3},
   handover:{title:'Сдача этапа',goal:'От замечания до приёмки',icon:'flag',max:5}
@@ -698,12 +775,23 @@ const trialKind=Object.hasOwn(trialCatalog,trialParams.get('trial'))?trialParams
 const trialRun=trialKind&&/^[a-f0-9-]{36}$/.test(trialParams.get('run')||'')?trialParams.get('run'):null;
 const trial=trialRun?trialCatalog[trialKind]:null;
 const dataRoot=trial?'onyxinvest.trial.'+trialKind+'.'+trialRun+'.':'onyxinvest.';
-const KEY_PREFIX=dataRoot+'projects.v2.';
+const KEY_PREFIX=dataRoot+'projects.v3.';
 const OLD_KEY=dataRoot+'workspace.v0.1';
-const ACTOR_KEY=dataRoot+'person.v2';
-const LEAD_PREFIX=dataRoot+'negotiations.v1.';
+const ACTOR_KEY=dataRoot+'person.v3';
+const LEAD_PREFIX=dataRoot+'negotiations.v2.';
 const notePrefix='onyxinvest.process-feedback.v1.';
-const reviewBuild='2026.12.02-r1';
+const reviewBuild='2026.12.09-v2';
+
+const byn=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Math.round(Number(n)||0))+' BYN';
+const signedByn=n=>(n>0?'+':'')+byn(n);
+function deliveryBadge(r){
+  const st=status(r);
+  if(st==='complete')return '<span class="deliv-pill ok">Пришло полностью</span>';
+  if(st==='partial')return `<span class="deliv-pill part">Частично · ${num(received(r))}/${num(r.qty)}</span>`;
+  if(r.notDeliveredNote||overdueDelivery(r))return '<span class="deliv-pill no">Не пришло</span>';
+  if(st==='ordered')return '<span class="deliv-pill part">В пути · не пришло</span>';
+  return '';
+}
 
 function event(text,role,at,note=''){return {text,role,at,note};}
 function siteStatusChoices(st){return st==='Завершён'?['Завершён','В работе']:projectStates;}
@@ -722,11 +810,14 @@ function seed(){
     order(23,'Клей для газобетона',40,'меш.','approved',dateOffset(1),'Секция А · этаж 3','Мешки по 25 кг.',[req(-4),ok(-3)]),
     order(22,'Фанера ламинированная',18,'лист.','ordered',dateOffset(-6),'Секция Б · этаж 2','Для опалубки.',[req(-10),ok(-9),ordered(-8,'ООО «Стройлист» · СЧ-171'),event('Принято 18 лист.','foreman',dateOffset(-6)+'T13:00:00+03:00','Накладная ТН-058')],[{qty:18,at:dateOffset(-6)+'T13:00:00+03:00',number:'ТН-058',doc:'d22'}])
   ];
-  requests[0].supplier='ООО «Блокстрой»';requests[3].supplier='ООО «Стройлист»';
+  requests[0].supplier='ООО «Блокстрой»';requests[0].category='Основные материалы';requests[0].costByn=4200;requests[0].inKp=true;
+  requests[1].category='Основные материалы';requests[1].costByn=3650;requests[1].inKp=true;
+  requests[2].category='Вспомогательные';requests[2].costByn=640;requests[2].inKp=true;
+  requests[3].supplier='ООО «Стройлист»';requests[3].category='Расходники';requests[3].costByn=1180;requests[3].inKp=true;
   const reports=[
-    {id:12,name:'Кладка наружных стен',where:'Секция А · этаж 3',crew:'Бригада Волкова',qty:26,unit:'м²',day:dateOffset(-1),stage:'review',note:'Завершены оси 3–5. Фото площадки приложено.',photo:true,history:[event('Отчёт отправлен','foreman',dateOffset(-1)+'T15:40:00+03:00')]},
-    {id:11,name:'Монтаж опалубки',where:'Секция Б · этаж 2',crew:'Бригада Кима',qty:32,unit:'м²',day:dateOffset(-3),stage:'confirmed',note:'Смонтирована опалубка перекрытия.',history:[event('Отчёт отправлен','foreman',dateOffset(-3)+'T15:30:00+03:00'),event('Объём подтверждён','engineer',dateOffset(-3)+'T17:00:00+03:00')]},
-    {id:10,name:'Подготовка проёмов',where:'Секция А · этаж 2',crew:'Бригада Волкова',qty:8,unit:'шт.',day:dateOffset(-4),stage:'confirmed',note:'Оконные проёмы подготовлены к установке.',history:[event('Отчёт отправлен','foreman',dateOffset(-4)+'T15:10:00+03:00'),event('Объём подтверждён','engineer',dateOffset(-4)+'T17:00:00+03:00')]}
+    {id:12,name:'Кладка наружных стен',where:'Секция А · этаж 3',crew:'Бригада Волкова',qty:26,unit:'м²',planQty:25,week:'Неделя 3',day:dateOffset(-1),stage:'review',note:'Завершены оси 3–5. Фото площадки приложено.',photo:true,history:[event('Отчёт отправлен','foreman',dateOffset(-1)+'T15:40:00+03:00')]},
+    {id:11,name:'Монтаж опалубки',where:'Секция Б · этаж 2',crew:'Бригада Кима',qty:32,unit:'м²',planQty:32,week:'Неделя 2',day:dateOffset(-3),stage:'confirmed',note:'Смонтирована опалубка перекрытия.',photo:true,history:[event('Отчёт отправлен','foreman',dateOffset(-3)+'T15:30:00+03:00'),event('Объём подтверждён','engineer',dateOffset(-3)+'T17:00:00+03:00')]},
+    {id:10,name:'Подготовка проёмов',where:'Секция А · этаж 2',crew:'Бригада Волкова',qty:8,unit:'шт.',planQty:8,week:'Неделя 1',day:dateOffset(-4),stage:'confirmed',note:'Оконные проёмы подготовлены к установке.',photo:false,history:[event('Отчёт отправлен','foreman',dateOffset(-4)+'T15:10:00+03:00'),event('Объём подтверждён','engineer',dateOffset(-4)+'T17:00:00+03:00')]}
   ];
   const docs=[
     {id:'site',type:'photo',name:'Фото площадки',number:'ФО-012',day:dateOffset(-1),author:'foreman',source:'report/12'},
@@ -741,13 +832,13 @@ function profile(id,name,unit,address,client,purpose,phase,goal,deadline,team,zo
   return {id,name,unit,address,client,purpose,phase,goal,deadline,team,zones,crews,sort,status:'В работе',lead:'engineer',requests:[],reports:[],docs:[],revision:0};
 }
 function seedHandovers(s){
-  const spec={north:[14,'Кладка перегородок · секция А','м²',120,'partial'],school:[9,'Отделка пищеблока','м²',84,'draft'],pump:[7,'Испытание напорной линии','м',48,'sent']}[s.id];
+  const spec={north:[14,'Процентовка · Кладка и разводка · секция А','м²',120,'partial','monthly',24800,true],school:[9,'Процентовка · Пищеблок и сантехника','м²',84,'draft','monthly',16400,false],pump:[7,'Итоговый акт 100% · Напорная линия','м',48,'sent','final',31200,false]}[s.id];
   if(!spec)return [];
-  const [id,name,unit,qty,stage]=spec,ver=stage==='partial'?2:1;
+  const [id,name,unit,qty,stage,kind,amountByn,clientPaid]=spec,ver=stage==='partial'?2:1;
   const at=delta=>dateOffset(-delta)+'T12:00:00+03:00';
   const pack=['АВР-'+id+'/'+ver,stage==='draft'?'':'ИС-'+id+'/'+ver];
   const review={ref:'ЛП-'+id,person:s.team.engineer,at:at(5)};
-  const r={id,name,unit,qty,stage,phase:s.phase,deadline:s.deadline,version:ver,pack,review:stage==='draft'?null:review,rounds:[],history:[]};
+  const r={id,name,unit,qty,stage,kind,amountByn,clientPaid,phase:s.phase,deadline:s.deadline,version:ver,pack,review:stage==='draft'?null:review,rounds:[],history:[]};
   const log=(label,person,atT,note='')=>r.history.push({text:label,person,role:USERS[person].kind,at:atT,note});
   log('Комплект подготовлен','pto',at(6),'Версия '+ver);
   if(stage!=='draft'){
@@ -763,8 +854,103 @@ function seedHandovers(s){
   return [r];
 }
 function seedIssues(s){
-  if(s.id!=='north')return [];
-  return [{id:3,name:'Усиление проёмов секции А',phase:s.phase,work:'На площадке выявлены два проёма вне исходной ведомости.',who:s.team.foreman,day:dateOffset(-1),due:dateOffset(1),stage:'open',decision:null,history:[{text:'Допработа зафиксирована',person:s.team.foreman,at:dateOffset(-1)+'T14:00:00+03:00',note:'Замер проёмов · лист 3'}]}];
+  if(s.id==='north')return [
+    {id:3,kind:'friction',name:'Работает только 1 лифт — ручной подъём материалов',phase:s.phase,work:'Пассажирский лифт остановлен генподрядчиком. Бригада поднимает трубы и клей вручную (+6 ч к графику).',amountByn:680,who:s.team.foreman,day:dateOffset(-1),due:dateOffset(1),stage:'engineer_review',decision:null,history:[{text:'Усложнение зафиксировано прорабом',person:s.team.foreman,at:dateOffset(-1)+'T14:00:00+03:00',note:'Фото очереди к лифту · +6 ч ФОТ'}]},
+    {id:4,kind:'extra',name:'Допзакупка отводов ДУ50 и хомутов (узел обвязки)',phase:s.phase,work:'По факту разводки требуется 14 дополнительных отводов ДУ50 вне исходной ведомости.',amountByn:1150,who:s.team.foreman,day:dateOffset(-2),due:dateOffset(0),stage:'owner_review',decision:null,history:[{text:'Заявка на допработу создана',person:s.team.foreman,at:dateOffset(-2)+'T11:20:00+03:00',note:'Замер на секции А · этаж 3'},{text:'Согласовано гл. инженером → передано собственнику',person:s.team.engineer,at:dateOffset(-1)+'T16:10:00+03:00',note:'Объём подтверждён, требуется оплата'}]}
+  ];
+  if(s.id==='pump')return [
+    {id:5,kind:'friction',name:'Разбитая подъездная дорога — перегрузка малотоннажником',phase:s.phase,work:'Фура с трубами не прошла к камере ввода, пришлось нанимать ГАЗель на 3 рейса.',amountByn:920,who:s.team.foreman,day:dateOffset(-3),due:dateOffset(-1),stage:'paid',decision:{ref:'Платёж № 412 · 920 BYN',person:'owner',at:dateOffset(-2)+'T15:00:00+03:00'},history:[{text:'Усложнение зафиксировано прорабом',person:s.team.foreman,at:dateOffset(-3)+'T09:15:00+03:00',note:'Фото подъезда'},{text:'Согласовано гл. инженером → передано собственнику',person:s.team.engineer,at:dateOffset(-3)+'T12:00:00+03:00',note:'Логистика подтверждена'},{text:'Оплачено собственником',person:'owner',at:dateOffset(-2)+'T15:00:00+03:00',note:'Платёж № 412 · 920 BYN'}]}
+  ];
+  return [];
+}
+function seedPrep(s){
+  const doneAll=s.id==='pump';
+  return [
+    {id:'schedule',title:'График и план работ',owners:'Собственник',done:true,note:'Утверждён понедельный план и чек-поинты 15 / 25'},
+    {id:'sequence',title:'Периодичность: кто с чего начинает',owners:'Собственник + Гл. инженер',done:true,note:'Очерёдность секций и стояков согласована'},
+    {id:'mat-init',title:'Стартовая заявка на материалы по счетам',owners:'Прораб → Гл. инженер',done:true,note:'Счета поставщиков привязаны к объекту'},
+    {id:'crew',title:'Формирование и комплектация команды (бригада + табель)',owners:'Гл. инженер + Прораб',done:s.id!=='school',note:'Бригада укомплектована инструментом и СИЗ, табель привязан к графику'},
+    {id:'mobilize',title:'Выход на объект (выезд)',owners:'Прораб',done:doneAll||s.id==='north',note:s.id==='school'?'Выезд запланирован на '+fmt(dateOffset(1)):'Выезд состоялся, работы идут по графику'}
+  ];
+}
+function seedTgLog(s){
+  return [
+    {at:dateOffset(-2)+'T10:15:00+03:00',author:'Система · Ониксинвест',text:`Заявка ${s.requests[0]?rid(s.requests[0]):'ЗМ-001'} → статус поставки обновлён прорабом`},
+    {at:dateOffset(-1)+'T17:40:00+03:00',author:'И. Серов (Прораб)',text:`Еженедельный отчёт и фото по «${s.name}» отправлены на проверку гл. инженеру`}
+  ];
+}
+function seedFinance(s){
+  const map={
+    north:{
+      workType:'Трубопровод и общестрой',
+      kpPlan:{fot:19500,mainMat:22000,auxMat:3800,consumablesBase:1400,consumablesX2:2800,logistics:2900,equipment:6500,contractTotal:72000},
+      actuals:{paidByClient:38500,fot15:9200,fot25:11800,mainMat:22600,auxMat:4100,consumables:3550,logistics:3450,equipment:6500,extrasPaid:0},
+      checkpoints:[
+        {label:'Старт',planBal:-8500,factBal:-9200,planFot:0,factFot:0,planMat:8500,factMat:9200},
+        {label:'Мес.1 · 15/25',planBal:-21000,factBal:-23400,planFot:7500,factFot:8400,planMat:13500,factMat:15000,breach:'ФОТ +900 (1 лифт)'},
+        {label:'Акт 1 (40%)',planBal:4200,factBal:1800,planFot:13000,factFot:14200,planMat:21000,factMat:22800},
+        {label:'Мес.2 · 15/25',planBal:-6500,factBal:-11900,planFot:19500,factFot:21000,planMat:26500,factMat:30250,breach:'Материалы +3 750 сверх КП'},
+        {label:'Акт 2 (прогноз)',planBal:14500,factBal:10800,planFot:19500,factFot:21000,planMat:28600,factMat:30250}
+      ],
+      overruns:[
+        {id:'ov-1',cat:'Расходники',plan:2800,fact:3550,diff:750,reason:'Перерасход дисков, герметика и перчаток сверх буфера ×2 в КП',who:'И. Серов',status:'Учтено в марже'},
+        {id:'ov-2',cat:'ФОТ · Лишние шаги',plan:19500,fact:21000,diff:1500,reason:'1 рабочий лифт на подъезд — ручной подъём материалов +14 ч бригады',who:'П. Морозов',status:'Выставить доп заказчику'},
+        {id:'ov-3',cat:'Логистика',plan:2900,fact:3450,diff:550,reason:'Повторная доставка остатка 40 шт. газобетона (частичная поставка)',who:'А. Лукина',status:'Учтено в марже'}
+      ],
+      payroll:[
+        {id:'p1',worker:'Алексей Волков',crew:'Бригада Волкова',volume:'34 м² по графику',day15:1850,day25:2150,verified:true},
+        {id:'p2',worker:'Олег Ким',crew:'Бригада Кима',volume:'32 м² по графику',day15:1600,day25:1950,verified:false},
+        {id:'p3',worker:'Сергей Дрозд',crew:'Монтажное звено',volume:'26 пог. м трубопровода',day15:1450,day25:1700,verified:true}
+      ]
+    },
+    school:{
+      workType:'Внутренняя отделка и сантехника',
+      kpPlan:{fot:12800,mainMat:14500,auxMat:2400,consumablesBase:900,consumablesX2:1800,logistics:1600,equipment:3200,contractTotal:46500},
+      actuals:{paidByClient:22000,fot15:5400,fot25:6900,mainMat:13900,auxMat:2300,consumables:1650,logistics:1550,equipment:3200,extrasPaid:0},
+      checkpoints:[
+        {label:'Старт',planBal:-5500,factBal:-5100,planFot:0,factFot:0,planMat:5500,factMat:5100},
+        {label:'Мес.1 · 15/25',planBal:-14800,factBal:-14100,planFot:6200,factFot:5800,planMat:11200,factMat:10900},
+        {label:'Акт 1 (50%)',planBal:5400,factBal:6100,planFot:9500,factFot:9100,planMat:14900,factMat:14400},
+        {label:'Мес.2 · 15/25',planBal:-1200,factBal:-900,planFot:12800,factFot:12300,planMat:18700,factMat:17850},
+        {label:'Итоговый акт 100%',planBal:10200,factBal:11600,planFot:12800,factFot:12300,planMat:18700,factMat:17850}
+      ],
+      overruns:[],
+      payroll:[
+        {id:'p4',worker:'Нина Иванова',crew:'Отделочная бригада',volume:'84 м² (подтверждено)',day15:1400,day25:1850,verified:true}
+      ]
+    },
+    pump:{
+      workType:'Трубопровод и насосное оборудование',
+      kpPlan:{fot:14000,mainMat:18200,auxMat:2900,consumablesBase:1100,consumablesX2:2200,logistics:2100,equipment:14500,contractTotal:66000},
+      actuals:{paidByClient:64800,fot15:6800,fot25:7600,mainMat:18400,auxMat:3050,consumables:2450,logistics:3020,equipment:14500,extrasPaid:920},
+      checkpoints:[
+        {label:'Старт',planBal:-16000,factBal:-16500,planFot:0,factFot:0,planMat:16000,factMat:16500},
+        {label:'Мес.1 · 15/25',planBal:-28500,factBal:-30900,planFot:6800,factFot:7200,planMat:21700,factMat:23700,breach:'Дорога +920 (ГАЗель)'},
+        {label:'Акт 1 (55%)',planBal:4500,factBal:2100,planFot:10400,factFot:10900,planMat:23000,factMat:24100},
+        {label:'Мес.2 · 15/25',planBal:-2100,factBal:-4200,planFot:14000,factFot:14400,planMat:23300,factMat:23900},
+        {label:'Итоговый акт 100%',planBal:12100,factBal:8980,planFot:14000,factFot:14400,planMat:23300,factMat:23900}
+      ],
+      overruns:[
+        {id:'ov-4',cat:'Логистика · Лишние шаги',plan:2100,fact:3020,diff:920,reason:'Плохая дорога к объекту — перегрузка труб с фуры на ГАЗель (3 рейса)',who:'Д. Котова',status:'Оплачено допом'}
+      ],
+      payroll:[
+        {id:'p5',worker:'Алексей Волков',crew:'Монтажное звено',volume:'48 м напорной линии',day15:1900,day25:2200,verified:true},
+        {id:'p6',worker:'Нина Иванова',crew:'Пусконаладочная группа',volume:'Испытание узла НС-3',day15:1300,day25:1550,verified:false}
+      ]
+    }
+  };
+  return map[s.id]||{
+    workType:s.purpose||'Трубопровод и монтаж',
+    kpPlan:{fot:10000,mainMat:12000,auxMat:2000,consumablesBase:750,consumablesX2:1500,logistics:1500,equipment:3000,contractTotal:38000},
+    actuals:{paidByClient:15000,fot15:3500,fot25:4200,mainMat:9800,auxMat:1600,consumables:1200,logistics:1350,equipment:3000,extrasPaid:0},
+    checkpoints:[
+      {label:'Старт',planBal:-6000,factBal:-6000,planFot:0,factFot:0,planMat:6000,factMat:6000},
+      {label:'Мес.1 · 15/25',planBal:-12000,factBal:-12400,planFot:5000,factFot:5400,planMat:9000,factMat:9000},
+      {label:'Акт 1',planBal:3000,factBal:2400,planFot:7500,factFot:7700,planMat:12000,factMat:12600}
+    ],
+    overruns:[],
+    payroll:[{id:'p-def',worker:'Алексей Волков',crew:s.crews[0]||'Основная бригада',volume:'По графику',day15:1500,day25:1800,verified:false}]
+  };
 }
 function mockSites(){
   const common={manager:'manager',foreman:'foreman',buyer:'buyer',engineer:'engineer'};
@@ -788,21 +974,21 @@ function mockSites(){
 }
 
 /* ---------- Permissions, duties & state ---------- */
-let storageMessage='',personId='manager',activeId=null,state=null;
-let filter='all',query='',periodFrom='',periodTo='';
+let storageMessage='',personId='owner',activeId=null,state=null;
+let filter='all',query='',periodFrom='',periodTo='',parabolaMode='balance',payCycle='15',docTab='files';
 let queueScope='all',showAllTasks=false,homeMode='queue',activeProc=null,openStage=null,navOpen=false;
 try{const saved=localStorage.getItem(ACTOR_KEY);if(Object.hasOwn(USERS,saved))personId=saved;}catch{}
 if(Object.hasOwn(USERS,trialParams.get('as')||''))personId=trialParams.get('as');
 
 function actor(){return USERS[personId];}
 const roleViews={
-  owner:{pages:['leads','materials','reports','timesheet','handovers','documents','issues'],files:['photo','order','receipt'],metrics:['leads','overdue','issues','hpartial']},
-  pto:{pages:['handovers'],files:[],metrics:['hdraft','hreview','hsent','hpartial']},
+  owner:{pages:['leads','finance','materials','reports','timesheet','handovers','issues','documents'],files:['photo','order','receipt'],metrics:['leads','overdue','issues','hpartial']},
+  pto:{pages:['handovers','documents'],files:['receipt'],metrics:['hdraft','hreview','hsent','hpartial']},
   accountant:{pages:['reports','timesheet','documents'],files:['receipt'],metrics:['timesheet','crews','checks','supplyDocs']},
-  manager:{pages:['materials','reports','timesheet','handovers','documents','issues'],files:['photo','order','receipt'],metrics:['approval','order','delivery','review']},
-  foreman:{pages:['materials','reports','timesheet','handovers','documents','issues'],files:['photo','receipt'],metrics:['fixMaterial','receive','fixReport','review']},
+  manager:{pages:['materials','reports','timesheet','handovers','issues','documents'],files:['photo','order','receipt'],metrics:['approval','order','delivery','review']},
+  foreman:{pages:['materials','reports','timesheet','handovers','issues','documents'],files:['photo','receipt'],metrics:['fixMaterial','receive','fixReport','review']},
   buyer:{pages:['materials','documents'],files:['order','receipt'],metrics:['order','delivery','received','supplyDocs']},
-  engineer:{pages:['materials','reports','timesheet','handovers','documents','issues'],files:['photo'],metrics:['review','fixReport','timesheet','photos']}
+  engineer:{pages:['materials','reports','timesheet','handovers','issues','documents'],files:['photo','order','receipt'],metrics:['review','fixReport','timesheet','photos']}
 };
 function canSeePage(section){return roleViews[actor().kind].pages.includes(section);}
 const dutyNames={approve:'Согласование заявки',purchase:'Закупка',receive:'Приёмка материала',review:'Проверка отчёта',prepare:'Подготовка и передача этапа',check:'Проверка комплекта'};
@@ -815,6 +1001,11 @@ function cjmSite(site){
   site.duties??={};
   site.handovers??=seedHandovers(site);
   site.issues??=seedIssues(site);
+  site.prep??=seedPrep(site);
+  site.tgChat??='Оникс · '+site.name;
+  site.tgLog??=seedTgLog(site);
+  site.finance??=seedFinance(site);
+  site.workType??=site.finance.workType||site.purpose;
   return site;
 }
 function dutyPeople(site,duty){
@@ -844,7 +1035,8 @@ function validSite(s){return s&&typeof s.id==='string'&&typeof s.name==='string'
 function siteForViewer(site){
   if(!site||!assigned(cjmSite(site)))return null;
   const role=actor().kind;
-  if(['manager','owner'].includes(role))return site;
+  if(role==='owner')return site;
+  if(role==='manager')return {...site,finance:null};
   const byMe=r=>sender(site,r)===personId;
   const eligible=site.requests.filter(r=>{
     if(role==='engineer')return true;
@@ -852,13 +1044,13 @@ function siteForViewer(site){
     if(role==='foreman')return byMe(r)||['ordered','partial','complete'].includes(status(r))||responsible(site,'approve');
     return role==='accountant'&&r.receipts.length>0;
   });
-  const requests=role==='buyer'?eligible:eligible.map(r=>({...r,supplier:undefined,history:r.history.map(x=>x.text==='Заказ зарегистрирован'?{...x,note:''}:x)}));
+  const requests=role==='buyer'?eligible:eligible.map(r=>({...r,supplier:undefined,costByn:undefined,history:r.history.map(x=>x.text==='Заказ зарегистрирован'?{...x,note:''}:x)}));
   const reports=site.reports.filter(r=>role==='engineer'||(role==='foreman'&&byMe(r))||(role==='accountant'&&r.stage==='confirmed'));
   const sources=new Set([...requests.map(r=>'material/'+r.id),...reports.map(r=>'report/'+r.id)]);
   const docs=site.docs.filter(d=>roleViews[role].files.includes(d.type)&&(sources.has(d.source)||(d.type==='photo'&&d.id==='site')));
   const handovers=canSeePage('handovers')?site.handovers:[];
   const issues=canSeePage('issues')?site.issues.map(r=>({...r,decision:r.decision?{at:r.decision.at}:null})):[];
-  return {...site,requests,reports,docs,handovers,issues};
+  return {...site,requests,reports,docs,handovers,issues,finance:null};
 }
 function visibleSites(){return Object.values(sites).map(siteForViewer).filter(Boolean).sort((a,b)=>a.sort-b.sort||a.name.localeCompare(b.name,'ru'));}
 
@@ -956,14 +1148,65 @@ function overlapRows(s,r,list=visibleSites()){
   return list.flatMap(site=>site.reports.filter(x=>x.worker===r.worker&&x.day===r.day&&x.stage!=='returned'&&(site.id!==s.id||x.id!==r.id)).map(x=>({site,r:x})));
 }
 
-/* ---------- Negotiations (Owner leads) ---------- */
-const leadSeed={id:'reconstruction',name:'Реконструкция мастерской',client:'Дирекция промпарка',contact:'Наталья Белова',terms:'Заказчик запросил два варианта сметы.',ref:'Письмо заказчика № 17',at:dateOffset(-4),revision:0};
+/* ---------- Estimation & KP (Owner-only leads) ---------- */
+function aiMinskRowsFor(direction){
+  const d=(direction||'').toLowerCase();
+  if(d.includes('отдел'))return [
+    {work:'Штукатурка стен по маякам',qty:420,unit:'м²',selfRate:24,foremanRate:28,aiRate:25,pick:'self'},
+    {work:'Укладка керамогранита (пол)',qty:180,unit:'м²',selfRate:38,foremanRate:46,aiRate:39,pick:'ai'},
+    {work:'Покраска стен в 2 слоя',qty:420,unit:'м²',selfRate:12,foremanRate:14,aiRate:12.5,pick:'self'}
+  ];
+  return [
+    {work:'Прокладка магистрального трубопровода ДУ50–80',qty:340,unit:'м',selfRate:48,foremanRate:58,aiRate:49,pick:'self'},
+    {work:'Обвязка ИТП и запорной арматуры',qty:16,unit:'узел',selfRate:410,foremanRate:470,aiRate:420,pick:'ai'},
+    {work:'Разводка сантехники и стояков (ХВС/ГВС)',qty:24,unit:'точка',selfRate:135,foremanRate:145,aiRate:140,pick:'self'},
+    {work:'Гидравлические испытания и промывка',qty:340,unit:'м',selfRate:9,foremanRate:12,aiRate:9.5,pick:'self'}
+  ];
+}
+const leadSeeds=[
+  {
+    id:'bc-prospekt',name:'Магистральный трубопровод и ИТП · БЦ Проспект',client:'ООО «МинскИнвестСтрой»',contact:'Алексей Кравцов · +375 29 614-22-10',
+    direction:'Трубопровод, сантехника',projectFile:'Проект_ОВиК_БЦ_Проспект_РД.pdf',stage:'Просчёт',
+    ref:'Письмо заказчика № 42 · Тендерная документация',terms:'Поэтапная процентовка раз в месяц, аванс 30% на материалы, итоговый акт на 100%.',
+    at:dateOffset(-2),revision:0,
+    rows:aiMinskRowsFor('Трубопровод, сантехника'),
+    kp:{fotMarginPct:28,mainMat:29400,matMarginPct:6,auxMat:4600,consumablesBase:1850,logistics:3400,logisticsNote:'Топливо, доставка от 2 поставщиков, манипулятор, подъёмник',equipment:11200}
+  },
+  {
+    id:'reconstruction',name:'Внутренняя отделка и сантехника · Офис Парк',client:'Дирекция промпарка',contact:'Наталья Белова',
+    direction:'Внутренняя отделка, сантехника',projectFile:'АР_ОфисПарк_v3.pdf',stage:'Договор',
+    ref:'Письмо заказчика № 17 · КП согласовано',terms:'Фиксированная ведомость КП, допработы и «лишние шаги» по отдельному согласованию.',
+    at:dateOffset(-5),revision:0,
+    rows:aiMinskRowsFor('Внутренняя отделка'),
+    kp:{fotMarginPct:25,mainMat:16800,matMarginPct:5,auxMat:2900,consumablesBase:1100,logistics:2100,logisticsNote:'Доставка плитки и смесей от поставщика, грузовик + разгрузка',equipment:3800}
+  }
+];
 const volatileLeads={};
+function calcKp(r){
+  const fotBase=Math.round((r.rows||[]).reduce((sum,row)=>{
+    const rate=row.pick==='foreman'?row.foremanRate:row.pick==='ai'?row.aiRate:row.selfRate;
+    return sum+row.qty*rate;
+  },0));
+  const kp=r.kp||{fotMarginPct:25,mainMat:15000,matMarginPct:5,auxMat:2500,consumablesBase:1000,logistics:1800,equipment:0};
+  const fotClient=Math.round(fotBase*(1+(kp.fotMarginPct||0)/100));
+  const mainMatClient=Math.round(kp.mainMat*(1+(kp.matMarginPct||0)/100));
+  const consumablesX2=Math.round((kp.consumablesBase||0)*2);
+  const costTotal=fotBase+kp.mainMat+kp.auxMat+consumablesX2+kp.logistics+kp.equipment;
+  const clientTotal=fotClient+mainMatClient+kp.auxMat+consumablesX2+kp.logistics+kp.equipment;
+  const marginByn=clientTotal-costTotal;
+  const marginPct=clientTotal?Math.round(marginByn/clientTotal*100):0;
+  return {fotBase,fotClient,mainMatClient,consumablesX2,costTotal,clientTotal,marginByn,marginPct};
+}
 function negotiations(){
-  const records=new Map([[leadSeed.id,leadSeed]]);
+  const records=new Map(leadSeeds.map(x=>[x.id,structuredClone(x)]));
   for(const item of Object.values(volatileLeads))records.set(item.id,item);
   try{for(const k of Object.keys(localStorage).filter(k=>k.startsWith(LEAD_PREFIX))){const v=JSON.parse(localStorage.getItem(k));if(v?.id&&k===LEAD_PREFIX+v.id)records.set(v.id,v);}}catch{}
   return [...records.values()].sort((a,b)=>b.at.localeCompare(a.at));
+}
+function persistLead(r){
+  r.revision=(r.revision||0)+1;
+  volatileLeads[r.id]=r;
+  try{localStorage.setItem(LEAD_PREFIX+r.id,JSON.stringify(r));}catch{storageMessage='Просчёт сохранён в этой вкладке.';}
 }
 function linkedSite(id){return Object.values(sites).find(s=>s.originLead===id);}
 
@@ -1025,7 +1268,10 @@ function recordQueue(list){
       }
     }
     if(canSeePage('issues')){
-      for(const r of s.issues)if(r.stage==='open')out.push({site:s,title:r.name,code:iid(r),ownerId:'owner',tone:'amber',due:r.due||addDays(r.day,2),action:'Принять решение по допработе',href:address('issue/'+r.id,s.id),waiting:false,late:false});
+      for(const r of s.issues){
+        if(r.stage==='open'||r.stage==='engineer_review')out.push({site:s,title:r.name,code:iid(r),ownerId:s.team.engineer,tone:'amber',due:r.due||addDays(r.day,2),action:'Согласовать доп и передать собственнику',href:address('issue/'+r.id,s.id),waiting:false,late:false});
+        else if(r.stage==='owner_review')out.push({site:s,title:r.name,code:iid(r),ownerId:'owner',tone:'amber',due:r.due||addDays(r.day,2),action:'Согласовать и оплатить доп',href:address('issue/'+r.id,s.id),waiting:false,late:false});
+      }
     }
     if(actor().kind==='accountant'){
       for(const r of s.reports){
@@ -1095,7 +1341,7 @@ function scopeTargetFor(siteId){
     if(Object.hasOwn(workPages,sec))return address('queue/'+sec+(param?'?'+param:''));
     return sec==='project'?'#portfolio':'#desk';
   }
-  const t=['project','materials','reports','documents','timesheet','handovers','issues'].includes(sec)?sec+(param?'?'+param:''):'overview';
+  const t=['project','finance','materials','reports','documents','timesheet','handovers','issues'].includes(sec)?sec+(param?'?'+param:''):'overview';
   return address(t,siteId);
 }
 function scopeMenuHtml(){
@@ -1320,18 +1566,40 @@ function dutiesPanel(s){
   const audit=editable&&s.assignmentHistory?.length?`<details class="h-proof"><summary>История назначений</summary><ol class="log" style="margin-top:12px">${[...s.assignmentHistory].reverse().map(ev=>`<li><b>${e(ev.text)}</b><span>${fmt(ev.at,true)} · ${e(shortName(USERS[ev.person].name))}</span>${ev.note?`<em>${e(ev.note)}</em>`:''}</li>`).join('')}</ol></details>`:'';
   return `<section class="panel pad"><div class="panel-head-inline"><h2 class="h3">Кто принимает следующий шаг</h2>${editable?`<button type="button" class="btn sm" data-action="assignments">Изменить</button>`:''}</div><dl class="facts">${rows.map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>${audit}</section>`;
 }
+function prepPanel(s){
+  const doneCnt=s.prep.filter(p=>p.done).length;
+  const canToggle=['owner','engineer','manager','foreman'].includes(actor().kind);
+  return `<section class="panel pad" id="prep-panel">
+    <div class="panel-head-inline"><h2 class="h3">Подготовительные работы · ${doneCnt}/${s.prep.length}</h2><button type="button" class="btn sm" data-tpl="schedule">${ic('download','xs')}График (.xlsx)</button></div>
+    <ul class="prep-list">${s.prep.map(p=>`<li class="prep-item">
+      <button type="button" class="prep-chk ${p.done?'done':''}" ${canToggle?`data-prep-toggle="${e(p.id)}"`:'disabled'} aria-pressed="${p.done}" aria-label="${e(p.title)}">${p.done?ic('check','xs'):''}</button>
+      <div class="prep-body"><b class="${p.done?'done':''}">${e(p.title)}</b><small>${e(p.owners)} · ${e(p.note)}</small></div>
+    </li>`).join('')}</ul>
+  </section>`;
+}
+function tgPanel(s){
+  return `<section class="panel pad" id="tg-panel">
+    <div class="panel-head-inline"><h2 class="h3">Telegram-группа объекта</h2><button type="button" class="btn sm" data-action="tg-ping">${ic('send','xs')}Отправить сводку</button></div>
+    <p style="font-size:12.5px;color:var(--ink-2)">Чат: <b>${e(s.tgChat)}</b> · авто-уведомления о заявках, «пришло/не пришло», допах и отчётах</p>
+    <ul class="tg-log">${(s.tgLog||[]).slice(-4).reverse().map(m=>`<li>${e(m.text)}<span>${e(m.author)} · ${fmt(m.at,true)}</span></li>`).join('')}</ul>
+  </section>`;
+}
 function project(){
   const s=state;
-  const act=actor().kind==='manager'?`<button type="button" class="btn" data-action="edit-site">Редактировать паспорт</button>`:actor().kind==='owner'&&s.originLead?`<a class="btn" href="${e(address('queue/leads/'+s.originLead))}">Исходные переговоры ↗</a>`:'';
+  const act=(actor().kind==='manager'||actor().kind==='owner'?`<button type="button" class="btn" data-action="edit-site">Редактировать паспорт</button>`:'')
+    +(actor().kind==='owner'&&s.originLead?`<a class="btn" href="${e(address('queue/leads/'+s.originLead))}">Исходное КП ↗</a>`:'')
+    +(actor().kind==='owner'?`<a class="btn primary" href="${e(address('finance'))}">Финансы объекта</a>`:'');
   const teamIds=[...new Set([...Object.values(s.team),...s.extraAccess])];
-  const links=[['materials','Заявки',s.requests.length],['reports','Отчёты',s.reports.length],['documents','Документы',s.docs.length],['handovers','Сдачи',s.handovers.length],['issues','Допработы',s.issues.length]].filter(([k])=>canSeePage(k));
+  const links=[['finance','Финансы и проёбы',s.finance?s.finance.overruns.length:0],['materials','Заявки',s.requests.length],['reports','Отчёты',s.reports.length],['documents','Документы',s.docs.length],['handovers','Процентовки',s.handovers.length],['issues','Допы и усложнения',s.issues.length]].filter(([k])=>canSeePage(k));
   return `<a class="back" href="${e(address('overview'))}">${ic('arrow-l','sm')}Обзор объекта</a>
-    <div class="ph"><div><div class="eyebrow">Паспорт объекта</div><h1>${e(s.name)}</h1><p>${e(s.unit)} · ${e(s.status)}</p></div>${act?`<div class="actions">${act}</div>`:''}</div>
+    <div class="ph"><div><div class="eyebrow">Паспорт объекта</div><h1>${e(s.name)}</h1><p>${e(s.unit)} · ${e(s.workType||s.purpose)} · ${e(s.status)}</p></div>${act?`<div class="actions">${act}</div>`:''}</div>
     <div class="d-grid"><div class="d-col">
-      ${factsPanel([['Корпус / участок',e(s.unit)],['Назначение',e(s.purpose)],['Площадка',e(s.address)],['Заказчик',e(s.client)],['Статус объекта',e(s.status)],['Текущий этап',e(s.phase)],['Ответственный',e(USERS[s.team[s.lead]].name)],['Срок вехи',fmt(s.deadline)+' '+s.deadline.slice(0,4)],['Ближайшая веха',e(s.goal),1]],'Основные сведения')}
-      ${factsPanel([['Участки',e(s.zones.join(' / ')),1],['Бригады',e(s.crews.join(', ')),1]],'Участки и бригады')}
+      ${prepPanel(s)}
+      ${factsPanel([['Корпус / участок',e(s.unit)],['Направление работ',e(s.workType||s.purpose)],['Площадка',e(s.address)],['Заказчик',e(s.client)],['Статус объекта',e(s.status)],['Текущий этап',e(s.phase)],['Ответственный',e(USERS[s.team[s.lead]].name)],['Срок вехи',fmt(s.deadline)+' '+s.deadline.slice(0,4)],['Ближайшая веха',e(s.goal),1]],'Основные сведения')}
+      ${factsPanel([['Участки',e(s.zones.join(' / ')),1],['Бригады и табель',e(s.crews.join(', '))+' · чек-поинты 15 и 25 числа',1]],'Участки и бригады')}
       ${dutiesPanel(s)}
     </div><div class="d-col">
+      ${tgPanel(s)}
       <section class="panel pad"><h2 class="h3">Команда объекта</h2><div class="person-list">${teamIds.map(k=>`<div class="personrow">${ava(k,'lg')}<div><b>${e(USERS[k].name)}</b><small>${e(USERS[k].role)}</small></div></div>`).join('')}</div></section>
       <section class="panel pad"><h2 class="h3">Разделы объекта</h2><div class="site-related">${links.map(([u,l,n])=>`<a href="${e(address(u))}"><span>${l}</span><b>${n}</b></a>`).join('')}</div></section>
     </div></div>`;
@@ -1343,7 +1611,7 @@ const filters={
   reports:{all:'Все',review:'На проверке',confirmed:'В табеле',returned:'На уточнении'},
   handovers:{all:'Все',...handStages},
   documents:{all:'Все файлы',photo:'Фотографии',receipt:'Накладные',order:'Счета'},
-  issues:{all:'Все',...issueStates}
+  issues:{all:'Все',engineer_review:'У гл. инженера',owner_review:'У собственника',paid:'Оплачено',declined:'Отклонено'}
 };
 function canUseFilter(kind,key){
   if(key==='all')return true;
@@ -1375,42 +1643,58 @@ function materialTableHtml(list,aggregate){
       ${aggregate?`<td class="hm">${e(s.name)}</td>`:''}
       <td class="qty num">${showBar?`${num(got)} / ${num(r.qty)} ${e(r.unit)}<span class="bar ${late?'red':st==='complete'?'green':''}"><i style="width:${Math.round(got/r.qty*100)}%"></i></span>`:`${num(r.qty)} ${e(r.unit)}`}</td>
       <td class="num"><span class="lbl-m">к </span>${fmt(r.need)}</td>
-      <td class="st"><span class="badge ${late?'red':badgeTone[st]||''}">${e(labels[st]||st)}</span>${late?`<small class="red">просрочено ${Math.max(1,ddiff(r.need,td))} дн.</small>`:''}</td>
+      <td class="st"><span class="badge ${late?'red':badgeTone[st]||''}">${e(labels[st]||st)}</span>${deliveryBadge(r)?`<div style="margin-top:4px">${deliveryBadge(r)}</div>`:''}${r.category?`<small style="display:block;color:var(--ink-3);margin-top:2px">${e(r.category)}${r.inKp===false?' · сверх КП':''}</small>`:''}</td>
       <td>${who?`<span class="who">${ava(who)}${e(shortName(USERS[who].name))}</span>`:'<span class="muted">—</span>'}</td></tr>`;
   }).join('')}</tbody></table>`;
 }
 function materialsPage(list=[state],aggregate=false){
   const allReqs=list.flatMap(s=>s.requests);
-  const acts=(!aggregate?`<button type="button" class="btn" data-action="excel">${ic('download','sm')}Excel</button>`:'')+(!aggregate&&actor().kind==='foreman'?`<button type="button" class="btn primary" data-action="new-material">${ic('plus','sm')}Новая заявка</button>`:'');
-  return `<div class="ph"><div><h1>Материалы</h1><p>${allReqs.length} ${plural(allReqs.length,'заявка','заявки','заявок')} · ${e(state?state.name:'Все площадки')}</p></div>${acts?`<div class="actions">${acts}</div>`:''}</div>
+  const acts=(!aggregate?`<button type="button" class="btn" data-action="excel">${ic('download','sm')}Excel</button>`:`<button type="button" class="btn" data-tpl="material-req">${ic('download','sm')}Шаблон заявки</button>`)+(!aggregate&&actor().kind==='foreman'?`<button type="button" class="btn primary" data-action="new-material">${ic('plus','sm')}Новая заявка</button>`:'');
+  return `<div class="ph"><div><h1>Материалы</h1><p>${allReqs.length} ${plural(allReqs.length,'заявка','заявки','заявок')} · статус «пришло / не пришло» виден всем · ${e(state?state.name:'Все площадки')}</p></div>${acts?`<div class="actions">${acts}</div>`:''}</div>
     <div class="toolbar">${filterChipsHtml('materials',allReqs,k=>allReqs.filter(r=>matchesMaterial(r,k)).length)}${searchBoxHtml('Материал, код или участок')}</div>
     <section class="panel" id="results">${materialTableHtml(list,aggregate)}</section>`;
 }
 
 function reportTableHtml(list,aggregate){
-  const rows=list.flatMap(s=>s.reports.filter(r=>(filter==='all'||r.stage===filter)&&matchText(r.name,wid(r),r.crew,r.where,s.name)).map(r=>({s,r}))).sort((a,b)=>b.r.id-a.r.id);
+  const rows=list.flatMap(s=>s.reports.filter(r=>(filter==='all'||r.stage===filter)&&matchText(r.name,wid(r),r.crew,r.where,s.name,r.week||'')).map(r=>({s,r}))).sort((a,b)=>b.r.id-a.r.id);
   if(!rows.length)return emptySearch();
-  return `<table class="tbl"><thead><tr><th scope="col">Работа</th>${aggregate?'<th scope="col">Объект</th>':''}<th scope="col">Объём</th><th scope="col">Бригада</th><th scope="col">Дата</th><th scope="col">Статус</th></tr></thead><tbody>${rows.map(({s,r})=>{
+  return `<table class="tbl"><thead><tr><th scope="col">Работа / неделя</th>${aggregate?'<th scope="col">Объект</th>':''}<th scope="col">Факт / график</th><th scope="col">Бригада</th><th scope="col">Дата</th><th scope="col">Статус</th></tr></thead><tbody>${rows.map(({s,r})=>{
     const href=address('report/'+r.id,s.id);
-    return `<tr data-href="${e(href)}"><td class="cell-main"><a href="${e(href)}">${e(r.name)}</a><span class="sub"><span class="code">${wid(r)}</span> · ${e(r.where)}${aggregate?`<span class="lbl-m"> · ${e(s.name)}</span>`:''}</span></td>
+    return `<tr data-href="${e(href)}"><td class="cell-main"><a href="${e(href)}">${e(r.name)}</a><span class="sub"><span class="code">${wid(r)}</span>${r.week?` · ${e(r.week)}`:''} · ${e(r.where)}${r.photo?' · 📷 фото':''}${aggregate?`<span class="lbl-m"> · ${e(s.name)}</span>`:''}</span></td>
       ${aggregate?`<td class="hm">${e(s.name)}</td>`:''}
-      <td class="num">${num(r.qty)} ${e(r.unit)}</td><td class="hm">${e(r.crew)}</td><td class="num">${fmt(r.day)}</td>
+      <td class="num">${num(r.qty)}${r.planQty?` / ${num(r.planQty)}`:''} ${e(r.unit)}</td><td class="hm">${e(r.crew)}</td><td class="num">${fmt(r.day)}</td>
       <td><span class="badge ${badgeTone[r.stage]||''}">${e(labels[r.stage]||r.stage)}</span></td></tr>`;
   }).join('')}</tbody></table>`;
 }
 function reportsPage(list=[state],aggregate=false){
   const allReps=list.flatMap(s=>s.reports);
-  const acts=!aggregate&&actor().kind==='foreman'?`<button type="button" class="btn primary" data-action="new-report">${ic('plus','sm')}Новый отчёт</button>`:'';
-  return `<div class="ph"><div><h1>Отчёты о работах</h1><p>${allReps.length} ${plural(allReps.length,'отчёт','отчёта','отчётов')} · ${e(state?state.name:'Все площадки')}</p></div>${acts?`<div class="actions">${acts}</div>`:''}</div>
-    <div class="toolbar">${actor().kind==='accountant'?'<span></span>':filterChipsHtml('reports',allReps,k=>allReps.filter(r=>k==='all'||r.stage===k).length)}${searchBoxHtml('Работа, бригада или код')}</div>
+  const acts=!aggregate&&actor().kind==='foreman'?`<button type="button" class="btn primary" data-action="new-report">${ic('plus','sm')}Еженедельный отчёт</button>`:'';
+  return `<div class="ph"><div><h1>Отчёты о работах (по неделям)</h1><p>Прораб фиксирует недельный объём по графику и фото состояния · ${e(state?state.name:'Все площадки')}</p></div>${acts?`<div class="actions">${acts}</div>`:''}</div>
+    <div class="toolbar">${actor().kind==='accountant'?'<span></span>':filterChipsHtml('reports',allReps,k=>allReps.filter(r=>k==='all'||r.stage===k).length)}${searchBoxHtml('Работа, неделя, бригада')}</div>
     <section class="panel" id="results">${reportTableHtml(list,aggregate)}</section>`;
 }
 
 function periodResult(list,aggregate){
+  const mode=route().split('?')[1]||'all';
+  if(mode==='payouts'){
+    const canSeeMoney=['owner','accountant'].includes(actor().kind);
+    const items=list.flatMap(s=>((sites[s.id]?.finance?.payroll)||[]).map(p=>({s,p}))).filter(({s,p})=>matchText(p.worker,p.crew,p.volume,s.name));
+    if(!items.length)return emptySearch();
+    const total15=items.reduce((a,{p})=>a+(p.day15||0),0),total25=items.reduce((a,{p})=>a+(p.day25||0),0);
+    const bar=`<div class="pay-bar"><div><b>Чек-поинты выплат (15 и 25 число)</b><div style="font-size:12.5px;color:var(--ink-3);margin-top:2px">Сверка «кому сколько» по подтверждённым объёмам графика и ведомости</div></div><div class="seg" role="group" aria-label="Чек-поинт"><button type="button" data-pay-cycle="15" aria-pressed="${payCycle==='15'}">15-е · Аванс${canSeeMoney?' ('+byn(total15)+')':''}</button><button type="button" data-pay-cycle="25" aria-pressed="${payCycle==='25'}">25-е · Расчёт${canSeeMoney?' ('+byn(total25)+')':''}</button></div></div>`;
+    return `<div style="padding:14px 16px 0">${bar}</div><table class="tbl"><thead><tr><th scope="col">Исполнитель / бригада</th>${aggregate?'<th scope="col">Объект</th>':''}<th scope="col">Объём по графику</th>${canSeeMoney?`<th scope="col">${payCycle==='15'?'К выплате 15-го':'К выплате 25-го'}</th>`:''}<th scope="col">Сверка</th></tr></thead><tbody>${items.map(({s,p})=>{
+      const amt=payCycle==='15'?p.day15:p.day25;
+      const canVerify=['owner','accountant','engineer'].includes(actor().kind);
+      return `<tr><td class="cell-main"><b style="font-weight:560">${e(p.worker)}</b><span class="sub">${e(p.crew)}${aggregate?` · ${e(s.name)}`:''}</span></td>
+        ${aggregate?`<td class="hm">${e(s.name)}</td>`:''}
+        <td>${e(p.volume)}</td>
+        ${canSeeMoney?`<td class="num"><b>${byn(amt)}</b></td>`:''}
+        <td>${p.verified?'<span class="badge green">Сверено</span>':canVerify?`<button type="button" class="btn sm" data-pay-verify="${e(s.id)}:${e(p.id)}">Сверить</button>`:'<span class="badge amber">К сверке</span>'}</td></tr>`;
+    }).join('')}</tbody></table>`;
+  }
   const all=list.flatMap(s=>s.reports.filter(r=>r.stage==='confirmed').map(r=>({s,r})));
   const rows=all.filter(({r})=>(!periodFrom||r.day>=periodFrom)&&(!periodTo||r.day<=periodTo)&&matchText(r.name,r.crew,wid(r),r.where)).sort((a,b)=>b.r.day.localeCompare(a.r.day)||b.r.id-a.r.id);
   if(periodFrom&&periodTo&&periodFrom>periodTo)return `<div class="empty">${ic('alert')}<b>Проверьте период</b><span>Дата окончания должна быть не раньше начала периода.</span></div>`;
-  const mode=route().split('?')[1];
   if(mode==='crews'){
     const crews=[...new Set(rows.map(({r})=>r.crew))];
     if(!crews.length)return emptySearch();
@@ -1427,33 +1711,51 @@ function periodResult(list,aggregate){
 function periodPage(list=[state],aggregate=false){
   const base=aggregate?'queue/timesheet':'timesheet',mode=route().split('?')[1]||'all';
   const sum=list.flatMap(s=>s.reports.filter(r=>r.stage==='confirmed')).length;
-  const seg=`<div class="seg" aria-label="Вид табеля">${[['all','Работы'],['crews','По бригадам'],['check','Для сверки']].map(([k,l])=>`<a ${mode===k?'aria-current="page"':''} href="${e(address(base+(k==='all'?'':'?'+k)))}">${l}</a>`).join('')}</div>`;
-  return `<div class="ph"><div><h1>Табель</h1><p>${sum} ${plural(sum,'запись','записи','записей')} из подтверждённых отчётов · ${e(state?state.name:'Все площадки')}</p></div></div>
-    <div class="toolbar">${seg}${searchBoxHtml('Бригада, работа или отчёт')}</div>
-    <div class="period-tools" role="group" aria-label="Период работ"><label>С <input id="period-from" type="date" value="${e(periodFrom)}"></label><label>По <input id="period-to" type="date" value="${e(periodTo)}"></label>${(periodFrom||periodTo)?'<button type="button" class="btn sm" data-action="clear-period">Весь период</button>':''}</div>
+  const seg=`<div class="seg" aria-label="Вид табеля">${[['all','Работы'],['payouts','Выплаты 15 и 25'],['crews','По бригадам'],['check','Для сверки']].map(([k,l])=>`<a ${mode===k?'aria-current="page"':''} href="${e(address(base+(k==='all'?'':'?'+k)))}">${l}</a>`).join('')}</div>`;
+  return `<div class="ph"><div><h1>Табель · 15 и 25</h1><p>${sum} ${plural(sum,'запись','записи','записей')} из подтверждённых отчётов · сверка выплат 15 и 25 числа · ${e(state?state.name:'Все площадки')}</p></div><div class="actions"><button type="button" class="btn" data-tpl="timesheet">${ic('download','sm')}Табель (.xlsx)</button></div></div>
+    <div class="toolbar">${seg}${searchBoxHtml('Исполнитель, бригада или работа')}</div>
+    ${mode==='payouts'?'':`<div class="period-tools" role="group" aria-label="Период работ"><label>С <input id="period-from" type="date" value="${e(periodFrom)}"></label><label>По <input id="period-to" type="date" value="${e(periodTo)}"></label>${(periodFrom||periodTo)?'<button type="button" class="btn sm" data-action="clear-period">Весь период</button>':''}</div>`}
     <section class="panel" id="period-results">${periodResult(list,aggregate)}</section>`;
 }
 
 function handoverTableHtml(list,aggregate){
+  const isOwner=actor().kind==='owner';
   const rows=list.flatMap(s=>s.handovers.filter(r=>(filter==='all'||r.stage===filter)&&matchText(r.name,hid(r),s.name,r.phase)).map(r=>({s,r}))).sort((a,b)=>a.r.deadline.localeCompare(b.r.deadline)||a.r.id-b.r.id);
   if(!rows.length)return emptySearch();
-  return `<table class="tbl"><thead><tr><th scope="col">Этап сдачи</th>${aggregate?'<th scope="col">Объект</th>':''}<th scope="col">Принято</th><th scope="col">Срок</th><th scope="col">Статус</th></tr></thead><tbody>${rows.map(({s,r})=>{
+  return `<table class="tbl"><thead><tr><th scope="col">Процентовка / акт</th>${aggregate?'<th scope="col">Объект</th>':''}<th scope="col">Принято</th>${isOwner?'<th scope="col">Сумма / оплата</th>':''}<th scope="col">Срок</th><th scope="col">Статус</th></tr></thead><tbody>${rows.map(({s,r})=>{
     const href=address('handover/'+r.id,s.id),acc=acceptedWork(r);
-    return `<tr data-href="${e(href)}"><td class="cell-main"><a href="${e(href)}">${e(r.name)}</a><span class="sub"><span class="code">${hid(r)}</span> · версия ${r.version}${aggregate?`<span class="lbl-m"> · ${e(s.name)}</span>`:''}</span></td>
+    const kindLbl=r.kind==='final'?'Итоговый акт 100%':'Ежемесячная процентовка';
+    return `<tr data-href="${e(href)}"><td class="cell-main"><a href="${e(href)}">${e(r.name)}</a><span class="sub"><span class="code">${hid(r)}</span> · ${kindLbl} · v${r.version}${aggregate?`<span class="lbl-m"> · ${e(s.name)}</span>`:''}</span></td>
       ${aggregate?`<td class="hm">${e(s.name)}</td>`:''}
       <td class="qty num">${num(acc)} / ${num(r.qty)} ${e(r.unit)}<span class="bar ${r.stage==='accepted'?'green':''}"><i style="width:${Math.round(acc/r.qty*100)}%"></i></span></td>
+      ${isOwner?`<td class="num">${r.amountByn?`<b>${byn(r.amountByn)}</b><span class="sub">${r.clientPaid?'Оплачено заказчиком':'Ожидает оплаты'}</span>`:'—'}</td>`:''}
       <td class="num">${fmt(r.deadline)}</td>
       <td><span class="badge ${badgeTone[r.stage]||''}">${e(handStages[r.stage])}</span></td></tr>`;
   }).join('')}</tbody></table>`;
 }
 function handoverList(list=[state],aggregate=false){
   const all=list.flatMap(s=>s.handovers);
-  const acts=!aggregate&&hAllowed(state,null,'create')?`<button type="button" class="btn primary" data-action="h-create">${ic('plus','sm')}Новая сдача</button>`:'';
-  return `<div class="ph"><div><h1>Сдача этапов</h1><p>${all.length} ${plural(all.length,'этап','этапа','этапов')} · ${e(state?state.name:'Все площадки')}</p></div>${acts?`<div class="actions">${acts}</div>`:''}</div>
-    <div class="toolbar">${filterChipsHtml('handovers',all,k=>all.filter(h=>k==='all'||h.stage===k).length)}${searchBoxHtml('Этап, код или объект')}</div>
+  const acts=`<button type="button" class="btn" data-tpl="act">${ic('download','sm')}Шаблон акта (.docx)</button>`+(!aggregate&&hAllowed(state,null,'create')?`<button type="button" class="btn primary" data-action="h-create">${ic('plus','sm')}Новая процентовка</button>`:'');
+  return `<div class="ph"><div><h1>Процентовки и акты</h1><p>Ежемесячное закрытие объёмов (1 раз в месяц) и итоговый акт на 100% · ${e(state?state.name:'Все площадки')}</p></div><div class="actions">${acts}</div></div>
+    <div class="toolbar">${filterChipsHtml('handovers',all,k=>all.filter(h=>k==='all'||h.stage===k).length)}${searchBoxHtml('Акт, этап, код или объект')}</div>
     <section class="panel" id="results">${handoverTableHtml(list,aggregate)}</section>`;
 }
 
+const DOC_TEMPLATES=[
+  {id:'kp',name:'Коммерческое предложение (КП)',ext:'xlsx',desc:'ФОТ с маржой, основные/вспомогательные материалы, расходники ×2, логистика от поставщика, оборудование.',ownerOnly:true},
+  {id:'est3',name:'Просчёт: 3 источника (Сам / Прорабы / ИИ Минск)',ext:'xlsx',desc:'Сводная таблица объёмов работ и средних цен по Минску для проверки оценок прорабов.',ownerOnly:true},
+  {id:'contract',name:'Договор подряда (Ониксинвест)',ext:'docx',desc:'Типовой договор с условиями ежемесячной процентовки, аванса и допсоглашений.',ownerOnly:true},
+  {id:'schedule',name:'График и план работ (периодичность)',ext:'xlsx',desc:'Понедельный график, очерёдность этапов (кто с чего начинает) и чек-поинты 15/25.'},
+  {id:'material-req',name:'Заявка на материалы (по счетам)',ext:'xlsx',desc:'Таблица прораба по счетам: основные, вспомогательные, расходники, отметка «пришло / не пришло».'},
+  {id:'waybill',name:'Товарная накладная к объекту',ext:'docx',desc:'Форма приёмки поставки по заказу (заявке) с привязкой к объекту и остатку.'},
+  {id:'timesheet',name:'Табель команды (выплаты 15 и 25)',ext:'xlsx',desc:'Сверка выполненных объёмов по графику и ведомости для аванса 15-го и расчёта 25-го.'},
+  {id:'act',name:'Ежемесячная процентовка / Итоговый акт 100%',ext:'docx',desc:'Акт сдачи-приёмки выполненных работ (КС-2 / С-2б) для подписания с заказчиком.'},
+  {id:'extra',name:'Заявка на допработы и «лишние шаги»',ext:'docx',desc:'Фиксация допов и усложнений (1 лифт, плохая дорога) с цепочкой Прораб → Гл. инженер → Собственник.'}
+];
+function templatesGridHtml(){
+  const list=DOC_TEMPLATES.filter(t=>!t.ownerOnly||actor().kind==='owner');
+  return `<div class="tpl-grid">${list.map(t=>`<article class="tpl-card"><div class="tpl-top"><span class="tpl-ext">.${t.ext}</span>${t.ownerOnly?'<span class="owner-pill">Собственник</span>':''}</div><b>${e(t.name)}</b><p>${e(t.desc)}</p><div><button type="button" class="btn sm" data-tpl="${e(t.id)}">${ic('download','xs')}Скачать и редактировать</button></div></article>`).join('')}</div>`;
+}
 function docTableHtml(list,aggregate){
   const rows=list.flatMap(s=>s.docs.filter(d=>(filter==='all'||d.type===filter)&&matchText(d.name,d.number,s.name)).map(d=>({s,d}))).sort((a,b)=>b.d.day.localeCompare(a.d.day));
   if(!rows.length)return emptySearch();
@@ -1467,51 +1769,210 @@ function docTableHtml(list,aggregate){
 }
 function documentsPage(list=[state],aggregate=false){
   const all=list.flatMap(s=>s.docs);
-  return `<div class="ph"><div><h1>Документы</h1><p>Фотографии, счета и накладные по записям · ${e(state?state.name:'Все площадки')}</p></div></div>
-    <div class="toolbar">${filterChipsHtml('documents',all,k=>all.filter(d=>k==='all'||d.type===k).length)}${searchBoxHtml('Номер или название файла')}</div>
-    <section class="panel" id="results">${docTableHtml(list,aggregate)}</section>`;
+  const tplCount=DOC_TEMPLATES.filter(t=>!t.ownerOnly||actor().kind==='owner').length;
+  const seg=`<div class="seg" role="group" aria-label="Раздел документов"><button type="button" data-doc-tab="files" aria-pressed="${docTab==='files'}">Файлы (${all.length})</button><button type="button" data-doc-tab="templates" aria-pressed="${docTab==='templates'}">Шаблоны для скачивания (${tplCount})</button></div>`;
+  return `<div class="ph"><div><h1>Документы и шаблоны</h1><p>Все рабочие шаблоны можно скачать и отредактировать в Word / Excel · ${e(state?state.name:'Все площадки')}</p></div><div class="actions">${seg}</div></div>`
+    +(docTab==='templates'
+      ?templatesGridHtml()
+      :`<div class="toolbar">${filterChipsHtml('documents',all,k=>all.filter(d=>k==='all'||d.type===k).length)}${searchBoxHtml('Номер или название файла')}</div><section class="panel" id="results">${docTableHtml(list,aggregate)}</section>`);
 }
 
 function issueTableHtml(list,aggregate){
-  const rows=list.flatMap(s=>s.issues.filter(r=>(filter==='all'||r.stage===filter)&&matchText(r.name,iid(r),s.name,r.phase)).map(r=>({s,r})));
+  const isOwner=actor().kind==='owner';
+  const rows=list.flatMap(s=>s.issues.filter(r=>(filter==='all'||r.stage===filter||(filter==='engineer_review'&&r.stage==='open')||(filter==='paid'&&r.stage==='approved'))&&matchText(r.name,iid(r),s.name,r.phase,issueKinds[r.kind]||'')).map(r=>({s,r})));
   if(!rows.length)return emptySearch();
-  return `<table class="tbl"><thead><tr><th scope="col">Допработа</th>${aggregate?'<th scope="col">Объект</th>':''}<th scope="col">Этап</th><th scope="col">Дата</th><th scope="col">Решение</th></tr></thead><tbody>${rows.map(({s,r})=>{
+  return `<table class="tbl"><thead><tr><th scope="col">Допработа / лишние шаги</th>${aggregate?'<th scope="col">Объект</th>':''}<th scope="col">Тип</th>${isOwner?'<th scope="col">Сумма</th>':''}<th scope="col">Дата</th><th scope="col">Этап согласования</th></tr></thead><tbody>${rows.map(({s,r})=>{
     const href=address('issue/'+r.id,s.id);
-    return `<tr data-href="${e(href)}"><td class="cell-main"><a href="${e(href)}">${e(r.name)}</a><span class="sub"><span class="code">${iid(r)}</span> · ${e(shortName(USERS[r.who].name))}</span></td>
+    return `<tr data-href="${e(href)}"><td class="cell-main"><a href="${e(href)}">${e(r.name)}</a><span class="sub"><span class="code">${iid(r)}</span> · ${e(shortName(USERS[r.who].name))} · ${e(r.phase)}</span></td>
       ${aggregate?`<td class="hm">${e(s.name)}</td>`:''}
-      <td>${e(r.phase)}</td><td class="num">${fmt(r.day)}</td>
-      <td><span class="badge ${badgeTone[r.stage]||''}">${e(issueStates[r.stage])}</span></td></tr>`;
+      <td><span class="badge ${r.kind==='friction'?'amber':''}">${e(r.kind==='friction'?'Лишние шаги':'Допработа')}</span></td>
+      ${isOwner?`<td class="num">${r.amountByn?byn(r.amountByn):'—'}</td>`:''}
+      <td class="num">${fmt(r.day)}</td>
+      <td><span class="badge ${badgeTone[r.stage]||''}">${e(issueStates[r.stage]||r.stage)}</span></td></tr>`;
   }).join('')}</tbody></table>`;
 }
 function issueList(list=[state],aggregate=false){
   const all=list.flatMap(s=>s.issues);
-  const acts=!aggregate&&['foreman','engineer','manager','owner'].includes(actor().kind)?`<button type="button" class="btn primary" data-action="i-create">${ic('plus','sm')}Зафиксировать допработу</button>`:'';
-  return `<div class="ph"><div><h1>Допработы</h1><p>Работы вне ведомости и решения по ним</p></div>${acts?`<div class="actions">${acts}</div>`:''}</div>
-    <div class="toolbar">${filterChipsHtml('issues',all,k=>all.filter(i=>k==='all'||i.stage===k).length)}${searchBoxHtml('Работа или этап')}</div>
+  const acts=`<button type="button" class="btn" data-tpl="extra">${ic('download','sm')}Шаблон (.docx)</button>`+(!aggregate&&['foreman','engineer','manager','owner'].includes(actor().kind)?`<button type="button" class="btn primary" data-action="i-create">${ic('plus','sm')}Заявка на доп / усложнение</button>`:'');
+  return `<div class="ph"><div><h1>Допы и усложнения</h1><p>Допработы и «лишние шаги» (1 лифт, плохая дорога) · Прораб → Гл. инженер → Собственник оплачивает</p></div><div class="actions">${acts}</div></div>
+    <div class="toolbar">${filterChipsHtml('issues',all,k=>all.filter(i=>k==='all'||i.stage===k||(k==='engineer_review'&&i.stage==='open')||(k==='paid'&&i.stage==='approved')).length)}${searchBoxHtml('Доп, усложнение или этап')}</div>
     <section class="panel" id="results">${issueTableHtml(list,aggregate)}</section>`;
 }
 
 function leadPage(){
+  if(actor().kind!=='owner')return `<div class="ph"><div><h1>Доступ ограничен</h1><p>Раздел «Просчёт и КП» видит только собственник.</p></div></div>`;
   const id=route().split('?')[0].split('/')[2],all=negotiations();
   if(!id){
     const rows=all.map(r=>{
-      const href=address('queue/leads/'+r.id),s=linkedSite(r.id);
-      return `<tr data-href="${e(href)}"><td class="cell-main"><a href="${e(href)}">${e(r.name)}</a><span class="sub">${e(r.client)}</span></td><td><span class="badge ${s?'green':'amber'}">${s?'Создан объект':'Переговоры'}</span></td><td>${e(r.ref||'—')}</td><td class="num">${fmt(r.at)}</td></tr>`;
+      const href=address('queue/leads/'+r.id),s=linkedSite(r.id),c=calcKp(r);
+      return `<tr data-href="${e(href)}"><td class="cell-main"><a href="${e(href)}">${e(r.name)}</a><span class="sub">${e(r.client)} · ${e(r.direction||'Трубопровод')}</span></td><td><span class="badge ${s?'green':'amber'}">${e(s?'Объект запущен':r.stage||'Просчёт')}</span></td><td class="num"><b>${byn(c.clientTotal)}</b><span class="sub">маржа ${c.marginPct}% (${byn(c.marginByn)})</span></td><td class="num">${fmt(r.at)}</td></tr>`;
     }).join('');
-    return `<div class="ph"><div><h1>Переговоры</h1><p>${all.length} ${plural(all.length,'сделка','сделки','сделок')} в работе</p></div><div class="actions"><button type="button" class="btn primary" data-action="lead-new">${ic('plus','sm')}Новые переговоры</button></div></div>
-      <section class="panel"><table class="tbl"><thead><tr><th scope="col">Работа / заказчик</th><th scope="col">Состояние</th><th scope="col">Основание</th><th scope="col">Дата</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+    return `<div class="ph"><div><div class="eyebrow"><span class="owner-pill">${ic('lock','xs')}Видит только собственник</span></div><h1>Просчёт и КП</h1><p>Вход: проект + направление → 3 источника (сам, прорабы, ИИ Минск) → КП и договор</p></div><div class="actions"><button type="button" class="btn" data-tpl="kp">${ic('download','sm')}Шаблон КП</button><button type="button" class="btn primary" data-action="lead-new">${ic('plus','sm')}Новый просчёт</button></div></div>
+      <section class="panel"><table class="tbl"><thead><tr><th scope="col">Проект и направление</th><th scope="col">Этап</th><th scope="col">Итого КП / маржа</th><th scope="col">Дата</th></tr></thead><tbody>${rows}</tbody></table></section>`;
   }
   const r=all.find(x=>x.id===id);
-  if(!r)return `<a class="back" href="#queue/leads">${ic('arrow-l','sm')}Переговоры</a><div class="ph"><div><h1>Переговоры не найдены</h1></div></div>`;
-  const s=linkedSite(id);
-  const act=s?`<a class="btn primary" href="${e(address('project',s.id))}">Паспорт объекта ↗</a>`:`<button type="button" class="btn primary" data-action="lead-convert">Создать объект</button>`;
-  return `<a class="back" href="#queue/leads">${ic('arrow-l','sm')}Переговоры</a>
-    <div class="ph"><div><div class="eyebrow">Переговоры</div><h1>${e(r.name)}</h1><p>${e(r.client)}</p></div><div class="actions">${act}</div></div>
-    ${factsPanel([['Заказчик',e(r.client)],['Контакт',e(r.contact)],['Основание',e(r.ref||'Не указано')],['Зафиксировано',fmt(r.at)],['Коммерческие условия',e(r.terms||'Не указаны'),1]],'Основание переговоров')}`;
+  if(!r)return `<a class="back" href="#queue/leads">${ic('arrow-l','sm')}Просчёт и КП</a><div class="ph"><div><h1>Просчёт не найден</h1></div></div>`;
+  const s=linkedSite(id),c=calcKp(r),stIdx=Math.max(0,kpStages.indexOf(r.stage||'Просчёт'));
+  const nextStage=kpStages[stIdx+1];
+  const act=(s?`<a class="btn primary" href="${e(address('project',s.id))}">Паспорт объекта ↗</a>`:(nextStage?`<button type="button" class="btn primary" data-lead-stage="${e(r.id)}">Этап → ${e(nextStage)}</button>`:`<button type="button" class="btn primary" data-action="lead-convert">Запустить объект (Подготовка)</button>`))
+    +`<button type="button" class="btn" data-tpl="kp:${e(r.id)}">${ic('download','sm')}КП (.xlsx)</button>`
+    +`<button type="button" class="btn" data-tpl="contract:${e(r.id)}">${ic('download','sm')}Договор (.docx)</button>`;
+  const steps=kpStages.map((lbl,i)=>({label:lbl,meta:i===0?'3 источника':i===1?'Проверка цен':i===2?'Смета + маржа':'Подписание',state:s?'done':i<stIdx?'done':i===stIdx?'cur':''}));
+  const srcRows=(r.rows||[]).map((row,idx)=>{
+    const delta=Math.round((row.foremanRate-row.aiRate)/row.aiRate*100);
+    const deltaTag=delta>10?`<span class="badge red">+${delta}% выше рынка</span>`:delta<-8?`<span class="badge amber">${delta}% ниже рынка</span>`:`<span class="badge green">в рынке</span>`;
+    const btn=(src,val)=>`<button type="button" class="src-pick ${row.pick===src?'on':''}" data-lead-pick="${e(r.id)}:${idx}:${src}">${num(val)} BYN</button>`;
+    return `<tr><td class="cell-main"><b>${e(row.work)}</b><span class="sub">${num(row.qty)} ${e(row.unit)}</span></td>
+      <td class="num">${btn('self',row.selfRate)}</td>
+      <td class="num">${btn('foreman',row.foremanRate)}<div style="margin-top:4px">${deltaTag}</div></td>
+      <td class="num">${btn('ai',row.aiRate)}<span class="sub">Минск ср.</span></td>
+      <td class="num"><b>${byn(row.qty*(row.pick==='foreman'?row.foremanRate:row.pick==='ai'?row.aiRate:row.selfRate))}</b></td></tr>`;
+  }).join('');
+  return `<a class="back" href="#queue/leads">${ic('arrow-l','sm')}Просчёт и КП</a>
+    <div class="ph"><div><div class="eyebrow"><span class="owner-pill">${ic('lock','xs')}Только собственник</span></div><h1>${e(r.name)}</h1><p>${e(r.client)} · ${e(r.direction||'Трубопровод')} · файл: ${e(r.projectFile||'Проект.pdf')}</p></div><div class="actions">${act}</div></div>
+    <section class="panel pad" style="margin-bottom:18px">${lifeHtml(steps)}</section>
+    <section class="panel" id="kp-3src" style="margin-bottom:18px">
+      <div class="panel-h"><div><h2>Сверка объёмов и цен: 3 источника</h2><p style="font-size:12.5px;color:var(--ink-3);margin-top:2px">Направление: <b>${e(r.direction||'Трубопровод')}</b> · кликните цену (Сам / Прорабы / ИИ по Минску), чтобы включить её в ФОТ КП</p></div><button type="button" class="btn sm" data-lead-ai="${e(r.id)}">${ic('sparkles','xs')}Обновить цены ИИ (Минск)</button></div>
+      <table class="tbl"><thead><tr><th scope="col">Вид работ / объём</th><th scope="col">1. Сам</th><th scope="col">2. Прорабы (сверка)</th><th scope="col">3. ИИ (Минск)</th><th scope="col">В КП (ФОТ)</th></tr></thead><tbody>${srcRows}</tbody></table>
+    </section>
+    <div class="kp-split">
+      <section class="panel pad" id="kp-calc">
+        <div class="panel-head-inline"><h2 class="h3">Состав итогового КП</h2><button type="button" class="btn sm" data-action="lead-edit-kp">Изменить маржу и статьи</button></div>
+        <div class="kp-rows">
+          <div class="kp-row"><div><b>Работы (ФОТ + маржа ${r.kp.fotMarginPct}%)</b><small>Себестоимость ФОТ: ${byn(c.fotBase)}</small></div><b>${byn(c.fotClient)}</b></div>
+          <div class="kp-row"><div><b>Основные материалы (+${r.kp.matMarginPct}% маржи)</b><small>Счета на трубы, арматуру, базовые позиции · база ${byn(r.kp.mainMat)}</small></div><b>${byn(c.mainMatClient)}</b></div>
+          <div class="kp-row"><div><b>Вспомогательные материалы</b><small>Краска, болты, растворитель, герметики, крепёж</small></div><b>${byn(r.kp.auxMat)}</b></div>
+          <div class="kp-row"><div><b>Расходники <span class="kp-tag">×2 на просчёте</span></b><small>Перчатки, доски, валики, респираторы, очки · база ${byn(r.kp.consumablesBase)} × 2</small></div><b>${byn(c.consumablesX2)}</b></div>
+          <div class="kp-row"><div><b>Логистические расходы</b><small>${e(r.kp.logisticsNote||'Топливо, подъёмники, весы, грузовики — расчёт от поставщика')}</small></div><b>${byn(r.kp.logistics)}</b></div>
+          <div class="kp-row"><div><b>Оборудование</b><small>Насосы, коллекторы, узлы учёта по спецификации</small></div><b>${byn(r.kp.equipment)}</b></div>
+        </div>
+        <div class="kp-total"><span>Итого КП заказчику</span><span>${byn(c.clientTotal)}</span></div>
+        <div class="kp-margin"><span>Плановая маржа (после всех затрат)</span><span>${byn(c.marginByn)} (${c.marginPct}%)</span></div>
+      </section>
+      <div>${factsPanel([['Заказчик',e(r.client)],['Контакт',e(r.contact)],['Проект на входе',e(r.projectFile||'Проект.pdf')],['Направление',e(r.direction||'Трубопровод')],['Основание',e(r.ref||'—')],['Условия',e(r.terms||'—'),1]],'Карточка просчёта')}</div>
+    </div>`;
+}
+
+function siteFinanceTotals(s){
+  const f=s.finance;if(!f)return {paid:0,fot:0,mat:0,log:0,extras:0,spent:0,profit:0,overrun:0,contract:0,marginPct:0};
+  const a=f.actuals;
+  const paid=a.paidByClient;
+  const fot=a.fot15+a.fot25;
+  const mat=a.mainMat+a.auxMat+a.consumables+a.equipment;
+  const log=a.logistics;
+  const extras=a.extrasPaid||0;
+  const spent=fot+mat+log+extras;
+  const profit=paid-spent;
+  const overrun=(f.overruns||[]).reduce((sum,x)=>sum+(x.diff||0),0);
+  const contract=f.kpPlan.contractTotal;
+  const marginPct=paid?Math.round(profit/paid*100):0;
+  return {paid,fot,mat,log,extras,spent,profit,overrun,contract,marginPct};
+}
+function parabolaSvgHtml(points,mode){
+  const W=760,H=240,PL=66,PR=48,PT=22,PB=36;
+  const planKey=mode==='fot'?'planFot':mode==='mat'?'planMat':'planBal';
+  const factKey=mode==='fot'?'factFot':mode==='mat'?'factMat':'factBal';
+  const vals=points.flatMap(p=>[p[planKey],p[factKey],0]);
+  const minV=Math.min(...vals),maxV=Math.max(...vals),span=Math.max(1000,maxV-minV);
+  const padMin=minV-span*0.2,padMax=maxV+span*0.16;
+  const sx=i=>PL+(points.length>1?i/(points.length-1):0.5)*(W-PL-PR);
+  const sy=v=>PT+(padMax-v)/(padMax-padMin)*(H-PT-PB);
+  const pathOf=k=>points.map((p,i)=>(i?'L':'M')+sx(i).toFixed(1)+','+sy(p[k]).toFixed(1)).join(' ');
+  const ticks=[padMax,0,padMin].filter((v,i,a)=>i===0||Math.abs(v-a[i-1])>span*0.2);
+  return `<svg class="parabola-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Фин. парабола: план по КП против факта">
+    ${ticks.map(v=>`<line x1="${PL}" y1="${sy(v).toFixed(1)}" x2="${W-PR}" y2="${sy(v).toFixed(1)}" stroke="${v===0?'#b8b8ae':'#efefea'}" stroke-width="${v===0?1.3:1}"/>
+      <text x="${PL-8}" y="${(sy(v)+4).toFixed(1)}" text-anchor="end" fill="#6a6e65" font-size="11">${Math.round(v/1000)}k</text>`).join('')}
+    <path d="${pathOf(planKey)}" fill="none" stroke="#6a6e65" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="${pathOf(factKey)}" fill="none" stroke="#9e4928" stroke-width="2.6"/>
+    ${points.map((p,i)=>{
+      const x=sx(i),yf=sy(p[factKey]),yp=sy(p[planKey]);
+      const isBad=mode==='balance'?p.factBal<p.planBal-1500:p[factKey]>p[planKey]+400;
+      const lblY=mode==='balance'?Math.min(H-PB-6,yf+18):Math.max(14,yf-12);
+      return `<circle cx="${x.toFixed(1)}" cy="${yp.toFixed(1)}" r="3.2" fill="#6a6e65"/>
+        <circle cx="${x.toFixed(1)}" cy="${yf.toFixed(1)}" r="${isBad?5.5:4}" fill="${isBad?'#b3261e':'#9e4928'}" stroke="#fff" stroke-width="1.5"/>
+        ${isBad&&p.breach?`<text x="${x.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" fill="#b3261e" stroke="#fff" stroke-width="3.5" paint-order="stroke" font-size="10.5" font-weight="600">${e(p.breach)}</text>`:''}
+        <text x="${x.toFixed(1)}" y="${H-10}" text-anchor="middle" fill="#51554d" font-size="11">${e(p.label)}</text>`;
+    }).join('')}
+  </svg>`;
+}
+function financePage(list=[state],aggregate=false){
+  if(actor().kind!=='owner')return `<div class="ph"><div><h1>Доступ ограничен</h1><p>Финансовый блок и проёбы видит только собственник.</p></div></div>`;
+  const rawList=list.map(s=>sites[s.id]).filter(s=>s?.finance);
+  const tot=rawList.reduce((acc,s)=>{
+    const t=siteFinanceTotals(s);
+    for(const k of Object.keys(t))acc[k]=(acc[k]||0)+t[k];
+    return acc;
+  },{paid:0,fot:0,mat:0,log:0,extras:0,spent:0,profit:0,overrun:0,contract:0});
+  const mPct=tot.paid?Math.round(tot.profit/tot.paid*100):0;
+  // Aggregate checkpoints for parabola
+  const pts=aggregate
+    ?['Старт','Мес.1 · 15/25','Акт 1','Мес.2 · 15/25','Финиш 100%'].map((lbl,i)=>rawList.reduce((a,s)=>{
+        const cp=s.finance.checkpoints[Math.min(i,s.finance.checkpoints.length-1)];
+        a.planBal+=cp.planBal;a.factBal+=cp.factBal;a.planFot+=cp.planFot;a.factFot+=cp.factFot;a.planMat+=cp.planMat;a.factMat+=cp.factMat;
+        if(cp.breach)a.breach=a.breach||'Перерасход сверх КП';
+        return a;
+      },{label:lbl,planBal:0,factBal:0,planFot:0,factFot:0,planMat:0,factMat:0,breach:''}))
+    :rawList[0].finance.checkpoints;
+  const allOverruns=rawList.flatMap(s=>(s.finance.overruns||[]).map(o=>({s,o})));
+  const scopeTitle=aggregate?'Финансы компании (срез по всем объектам)':'Финансы объекта · '+state.name;
+  const siteSliceHtml=aggregate?`<section class="panel" style="margin-bottom:20px"><div class="panel-h"><h2>Срез по объектам</h2><span class="muted" style="font-size:12.5px">Плюс = оплаты заказчика · Минус = ФОТ (15/25), материалы, логистика</span></div>
+    <table class="tbl"><thead><tr><th scope="col">Объект</th><th scope="col">Оплаты (+)</th><th scope="col">ФОТ 15/25</th><th scope="col">Материалы</th><th scope="col">Логистика</th><th scope="col">Проёбы</th><th scope="col">Заработали</th></tr></thead><tbody>${rawList.map(s=>{
+      const t=siteFinanceTotals(s),href=address('finance',s.id);
+      return `<tr data-href="${e(href)}"><td class="cell-main"><a href="${e(href)}">${e(s.name)}</a><span class="sub">${e(s.workType||s.purpose)}</span></td>
+        <td class="num" style="color:var(--green)">+${byn(t.paid)}</td><td class="num">−${byn(t.fot)}</td><td class="num">−${byn(t.mat)}</td><td class="num">−${byn(t.log)}</td>
+        <td class="num">${t.overrun?`<span class="red">−${byn(t.overrun)}</span>`:'<span class="muted">0</span>'}</td>
+        <td class="num"><b style="color:${t.profit>=0?'var(--green)':'var(--red)'}">${signedByn(t.profit)}</b></td></tr>`;
+    }).join('')}</tbody></table></section>`
+    :(()=>{
+      const f=rawList[0].finance,kp=f.kpPlan,ac=f.actuals;
+      const cmpRows=[
+        ['ФОТ (выплаты 15 и 25)',kp.fot,ac.fot15+ac.fot25],
+        ['Основные материалы',kp.mainMat,ac.mainMat],
+        ['Вспомогательные материалы',kp.auxMat,ac.auxMat],
+        ['Расходники (в КП ×2)',kp.consumablesX2,ac.consumables],
+        ['Логистика от поставщика',kp.logistics,ac.logistics],
+        ['Оборудование',kp.equipment,ac.equipment]
+      ];
+      return `<section class="panel" style="margin-bottom:20px"><div class="panel-h"><h2>Отсеивание по ведомости КП: план vs факт</h2><span class="muted" style="font-size:12.5px">Контракт: ${byn(kp.contractTotal)}</span></div>
+        <table class="tbl"><thead><tr><th scope="col">Статья ведомости КП</th><th scope="col">План по КП</th><th scope="col">Факт затрат</th><th scope="col">Отклонение</th></tr></thead><tbody>${cmpRows.map(([lbl,pl,fc])=>{
+          const d=fc-pl;
+          return `<tr><td class="cell-main"><b>${e(lbl)}</b></td><td class="num">${byn(pl)}</td><td class="num">${byn(fc)}</td><td class="num">${d>0?`<span class="badge red">+${byn(d)} проёб</span>`:`<span class="badge green">${byn(d)} в плане</span>`}</td></tr>`;
+        }).join('')}</tbody></table></section>`;
+    })();
+  return `<div class="ph"><div><div class="eyebrow"><span class="owner-pill">${ic('lock','xs')}Только собственник</span></div><h1>${e(scopeTitle)}</h1><p>Затраты со старта (ФОТ 15/25, материалы, логистика) vs оплаты по актам заказчика</p></div><div class="actions">${!aggregate?`<button type="button" class="btn primary" data-action="overrun-new">${ic('plus','sm')}Зафиксировать проёб</button>`:''}</div></div>
+    <div class="fin-kpi">
+      <div><div class="fk-l">Оплаты от заказчика (+)</div><div class="fk-v pos">+${byn(tot.paid)}</div><div class="fk-s">Договоры: ${byn(tot.contract)}</div></div>
+      <div><div class="fk-l">Все затраты (−)</div><div class="fk-v">−${byn(tot.spent)}</div><div class="fk-s">ФОТ ${byn(tot.fot)} · Мат. ${byn(tot.mat)} · Лог. ${byn(tot.log)}</div></div>
+      <div><div class="fk-l">Текущий баланс / прибыль</div><div class="fk-v ${tot.profit>=0?'pos':'neg'}">${signedByn(tot.profit)}</div><div class="fk-s">${tot.profit>=0?`Рентабельность ${mPct}% от оплат`:'Кассовый разрыв до акта'}</div></div>
+      <div><div class="fk-l">Проёбы сверх КП</div><div class="fk-v ${tot.overrun?'neg':''}">${tot.overrun?'−'+byn(tot.overrun):'0 BYN'}</div><div class="fk-s">${allOverruns.length} ${plural(allOverruns.length,'отклонение','отклонения','отклонений')} по ведомости</div></div>
+    </div>
+    <section class="panel pad parabola-card" id="fin-parabola">
+      <div class="parabola-head">
+        <div><h2 style="font-size:15px;font-weight:600">Фин. парабола · где прорыв и где проёб</h2><p style="font-size:12.5px;color:var(--ink-3);margin-top:2px">Отсеивание отклонений по ведомости КП (ФОТ + материалы) на чек-поинтах 15/25 и актах</p></div>
+        <div class="seg" role="group" aria-label="Срез параболы">
+          <button type="button" data-parabola="balance" aria-pressed="${parabolaMode==='balance'}">Общий баланс</button>
+          <button type="button" data-parabola="fot" aria-pressed="${parabolaMode==='fot'}">ФОТ (15/25)</button>
+          <button type="button" data-parabola="mat" aria-pressed="${parabolaMode==='mat'}">Материалы</button>
+        </div>
+      </div>
+      <div class="parabola-wrap">${parabolaSvgHtml(pts,parabolaMode)}</div>
+      <div class="parabola-legend"><span><i class="lg-plan"></i>План по ведомости КП</span><span><i class="lg-fact"></i>Факт</span><span><i class="lg-breach"></i>Точка проёба (превышение плана КП)</span></div>
+    </section>
+    ${siteSliceHtml}
+    <section class="panel" id="overruns-panel">
+      <div class="panel-h"><h2>Журнал проёбов и перерасходов</h2><span class="muted" style="font-size:12.5px">Ведём каждый выход за смету КП</span></div>
+      ${allOverruns.length?`<table class="tbl"><thead><tr><th scope="col">Причина проёба</th>${aggregate?'<th scope="col">Объект</th>':''}<th scope="col">Статья КП</th><th scope="col">Перерасход</th><th scope="col">Решение</th></tr></thead><tbody>${allOverruns.map(({s,o})=>`<tr>
+        <td class="cell-main"><b>${e(o.reason)}</b><span class="sub">Ответственный: ${e(o.who)} · план ${byn(o.plan)} → факт ${byn(o.fact)}</span></td>
+        ${aggregate?`<td class="hm">${e(s.name)}</td>`:''}
+        <td><span class="badge amber">${e(o.cat)}</span></td>
+        <td class="num"><b class="red">−${byn(o.diff)}</b></td>
+        <td>${e(o.status)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">'+ic('check-circle')+'<b>Проёбов нет</b><span>Все затраты в пределах ведомости КП.</span></div>'}
+    </section>`;
 }
 
 function allStage(key){
   const list=visibleSites();
+  if(key==='finance')return financePage(list,true);
   if(key==='materials')return materialsPage(list,true);
   if(key==='reports')return reportsPage(list,true);
   if(key==='timesheet')return periodPage(list,true);
@@ -1561,8 +2022,8 @@ function materialView(r){
   const actionMap={
     pending:()=>permits(processRules['approve-request'],r)?`<button type="button" class="btn primary" data-action="approve-request">Согласовать</button><button type="button" class="btn" data-action="return-material">Вернуть на уточнение</button><button type="button" class="btn ghost" data-action="reject-material">Отклонить</button>`:'',
     approved:()=>permits(processRules['order'],r)?`<button type="button" class="btn primary" data-action="order">Оформить заказ</button>`:'',
-    ordered:()=>permits(processRules['receipt'],r)?`<button type="button" class="btn primary" data-action="receipt">Принять поставку</button>`:'',
-    partial:()=>permits(processRules['receipt'],r)?`<button type="button" class="btn primary" data-action="receipt">Принять остаток</button>`:'',
+    ordered:()=>permits(processRules['receipt'],r)?`<button type="button" class="btn primary" data-action="receipt">Принять поставку (пришло)</button><button type="button" class="btn" data-action="not-delivered">Отметить: не пришло</button>`:'',
+    partial:()=>permits(processRules['receipt'],r)?`<button type="button" class="btn primary" data-action="receipt">Принять остаток</button><button type="button" class="btn" data-action="not-delivered">Отметить: остаток не пришёл</button>`:'',
     returned:()=>permits(processRules['resubmit-material'],r)?`<button type="button" class="btn primary" data-action="edit-material">Исправить заявку</button>`:''
   };
   const buttons=actionMap[st]?actionMap[st]():'';
@@ -1654,16 +2115,31 @@ function handoverView(r){
 
 function issueView(r){
   if(!r)return missing();
-  const isOwner=actor().kind==='owner',dec=r.decision;
-  const buttons=isOwner&&!dec?`<button type="button" class="btn primary" data-action="i-approve">Согласовать</button><button type="button" class="btn" data-action="i-decline">Отклонить</button>`:'';
-  const next=dec
-    ?{done:true,title:issueStates[r.stage],text:isOwner&&dec.ref?`Основание: ${dec.ref}`:'Решение зафиксировано в журнале.'}
-    :{title:'Принять решение по допработе',text:r.work,canAct:Boolean(buttons),buttons,whoId:'owner',whoName:USERS.owner.name,whoRole:USERS.owner.role};
+  const role=actor().kind,isOwner=role==='owner',isEng=role==='engineer';
+  const st=r.stage==='open'?'engineer_review':r.stage==='approved'?'paid':r.stage;
+  const engAct=st==='engineer_review'&&isEng;
+  const ownAct=st==='owner_review'&&isOwner;
+  const buttons=engAct
+    ?`<button type="button" class="btn primary" data-action="i-eng-approve">Согласовать и передать собственнику</button><button type="button" class="btn" data-action="i-decline">Отклонить</button>`
+    :ownAct
+    ?`<button type="button" class="btn primary" data-action="i-approve">Согласовать и оплатить${r.amountByn?' ('+byn(r.amountByn)+')':''}</button><button type="button" class="btn" data-action="i-decline">Отклонить</button>`
+    :'';
+  const next=st==='paid'||st==='declined'
+    ?{done:true,title:issueStates[st],text:r.decision?.ref?`Основание: ${r.decision.ref}`:'Решение зафиксировано в журнале.'}
+    :st==='engineer_review'
+    ?{title:'Проверка главным инженером',text:'Гл. инженер подтверждает объём/усложнение и передаёт собственнику на оплату.',canAct:Boolean(buttons),buttons,whoId:state.team.engineer,whoName:USERS[state.team.engineer].name,whoRole:USERS[state.team.engineer].role}
+    :{title:'Согласование и оплата собственником',text:r.work,canAct:Boolean(buttons),buttons,whoId:'owner',whoName:USERS.owner.name,whoRole:USERS.owner.role};
+  const stepIdx=st==='engineer_review'?1:st==='owner_review'?2:3;
+  const steps=[
+    {label:'Заявка прораба',meta:fmt(r.day),state:'done'},
+    {label:'Главный инженер',meta:st==='engineer_review'?'на проверке':'согласовано',state:stepIdx>1?'done':'cur'},
+    {label:'Собственник · оплата',meta:st==='paid'?'оплачено':st==='declined'?'отклонено':'ожидает',state:st==='paid'?'done':stepIdx===2?'cur':'todo'}
+  ];
   return detailLayout({
-    backUrl:'issues',backLabel:'Допработы',code:iid(r),badges:`<span class="badge ${badgeTone[r.stage]||''}">${e(issueStates[r.stage])}</span>`,
-    title:r.name,sub:`${e(state.name)} · ${e(r.phase)}`,next,
-    main:[factsPanel([['Автор',e(USERS[r.who].name)],['Дата',fmt(r.day)],['Этап',e(r.phase)],['Решение',e(dec?issueStates[r.stage]:'Ожидается решение собственника')],dec&&isOwner&&dec.ref&&['Основание',e(dec.ref)],['Что выявлено',e(r.work),1]])],
-    side:[logPanel(r.history,'История')]
+    backUrl:'issues',backLabel:'Допы и усложнения',code:iid(r),badges:`<span class="badge ${r.kind==='friction'?'amber':''}">${e(issueKinds[r.kind]||'Допработа')}</span><span class="badge ${badgeTone[st]||''}">${e(issueStates[st])}</span>`,
+    title:r.name,sub:`${e(state.name)} · ${e(r.phase)}`,next,life:lifeHtml(steps),
+    main:[factsPanel([['Тип',e(issueKinds[r.kind]||'Допработа')],['Автор',e(USERS[r.who].name)],['Дата',fmt(r.day)],['Этап',e(r.phase)],r.amountByn&&(isOwner||isEng)&&['Оценка затрат',byn(r.amountByn)],['Статус',e(issueStates[st])],r.decision?.ref&&isOwner&&['Платёж / основание',e(r.decision.ref)],['Описание и «лишние шаги»',e(r.work),1]])],
+    side:[logPanel(r.history,'История согласования')]
   });
 }
 
@@ -1675,10 +2151,10 @@ function documentView(d){
   const from=rel?(isPhoto?wid(rel):rid(rel))+' · '+rel.name:'';
   const preview=isPhoto
     ?`<figure class="photo-page"><img src="${PHOTO}" alt="Фото строящегося жилого корпуса"><figcaption>${e(state.name)} · ${e(state.unit)} · Учебная фотография площадки</figcaption></figure>`
-    :`<article class="paper"><div class="paper-top"><b>ОНИКСИНВЕСТ</b><span>ОБРАЗЕЦ</span></div><h2>${e(d.name)}</h2><p>№ ${e(d.number)} от ${fmt(d.day)} ${e(d.day.slice(0,4))} г.</p><dl class="facts" style="margin-top:16px"><div><dt>Объект</dt><dd>${e(state.name+' · '+state.unit)}</dd></div>${req?.supplier?`<div><dt>Поставщик</dt><dd>${e(req.supplier)}</dd></div>`:''}</dl><div class="paper-line"><span>Наименование</span><span>Количество</span></div><div class="paper-line value"><strong>${e(req?.name||'Материал')}</strong><b>${num(d.qty)} ${e(req?.unit||'')}</b></div><small>Демонстрационный документ · данные учебные</small></article>`;
+    :`<article class="paper"><div class="paper-top"><b>ОНИКСИНВЕСТ</b><span>РЕДАКТИРУЕМЫЙ ШАБЛОН</span></div><h2>${e(d.name)}</h2><p>№ ${e(d.number)} от ${fmt(d.day)} ${e(d.day.slice(0,4))} г.</p><dl class="facts" style="margin-top:16px"><div><dt>Объект</dt><dd>${e(state.name+' · '+state.unit)}</dd></div>${req?.supplier?`<div><dt>Поставщик</dt><dd>${e(req.supplier)}</dd></div>`:''}</dl><div class="paper-line"><span>Наименование</span><span>Количество</span></div><div class="paper-line value"><strong>${e(req?.name||'Материал')}</strong><b>${num(d.qty)} ${e(req?.unit||'')}</b></div><small>Можно скачать в .docx и отредактировать</small></article>`;
   const who=USERS[d.person||state.team[d.author]];
-  return `<a class="back" href="${e(address('documents'))}">${ic('arrow-l','sm')}Документы</a>
-    <div class="ph"><div><div class="d-codes"><span class="code">${e(d.number)}</span></div><h1>${e(d.name)}</h1><p>${fmt(d.day)} · ${e(state.name)}</p></div></div>
+  return `<a class="back" href="${e(address('documents'))}">${ic('arrow-l','sm')}Документы и шаблоны</a>
+    <div class="ph"><div><div class="d-codes"><span class="code">${e(d.number)}</span></div><h1>${e(d.name)}</h1><p>${fmt(d.day)} · ${e(state.name)}</p></div>${!isPhoto?`<div class="actions"><button type="button" class="btn primary" data-tpl="waybill">${ic('download','sm')}Скачать (.docx)</button></div>`:''}</div>
     <div class="d-grid"><div class="d-col"><section class="panel">${preview}</section></div><div class="d-col">${factsPanel([['Вид',isPhoto?'Фотография':e(d.name)],['Добавил',e(who?.name||'')],['Версия','1'],['Объект',e(state.unit)],rel&&canSeePage(isPhoto?'reports':'materials')&&['Основание',`<a class="link" href="${e(address(d.source))}">${e(from)}</a>`,1]],'Карточка файла')}</div></div>`;
 }
 
@@ -1708,8 +2184,8 @@ function choiceField(name,label,values,current){
 }
 function area(name,label,value='',required=false){return `<label>${e(label)}<textarea name="${name}" rows="3" maxlength="600"${required?' required':''}>${e(value)}</textarea></label>`;}
 function workerField(r){const ch=workerOptions(state);return ch.length?choiceField('worker','Исполнитель работ',[['crew','От имени бригады'],...ch.map(k=>[k,workerNames[k]])],r?.worker||'crew'):'';}
-function newMaterial(r){showModal(r?'Исправить заявку':'Новая заявка на материалы',input('name','Материал','text',r?.name||'',{placeholder:'Например, арматура Ø12'})+`<div class="form-grid">${input('qty','Количество','number',r?.qty||'')}${choiceField('unit','Единица',units,r?.unit||'шт.')}</div>`+choiceField('where','Участок',state.zones,r?.where)+input('need','Нужно к','date',r?.need||dateOffset(5))+area('note','Примечание',r?.note),r?'Отправить повторно':'Отправить заявку',r?'resubmit-material':'create-material');}
-function newReport(r){showModal(r?'Исправить отчёт':'Новый отчёт о работах',input('name','Вид работ','text',r?.name||'',{placeholder:'Например, монтаж опалубки'})+`<div class="form-grid">${input('qty','Выполненный объём','number',r?.qty||'')}${choiceField('unit','Единица',units,r?.unit||'м²')}</div>`+choiceField('crew','Бригада',state.crews,r?.crew)+workerField(r)+choiceField('where','Участок',state.zones,r?.where)+input('day','Дата работ','date',r?.day||today())+area('note','Описание',r?.note)+(state.docs.some(d=>d.id==='site'&&d.type==='photo')?`<label class="check"><input type="checkbox" name="photo" ${r?.photo?'checked':''}> Приложить учебное фото площадки</label>`:''),r?'Отправить повторно':'Отправить на проверку',r?'resubmit-report':'create-report');}
+function newMaterial(r){showModal(r?'Исправить заявку':'Новая заявка на материалы',choiceField('category','Категория по КП',matCats,r?.category||'Основные материалы')+input('name','Материал','text',r?.name||'',{placeholder:'Например, арматура Ø12'})+`<div class="form-grid">${input('qty','Количество','number',r?.qty||'')}${choiceField('unit','Единица',units,r?.unit||'шт.')}</div>`+choiceField('where','Участок',state.zones,r?.where)+input('need','Нужно к','date',r?.need||dateOffset(5))+area('note','Примечание / счёт',r?.note),r?'Отправить повторно':'Отправить заявку',r?'resubmit-material':'create-material');}
+function newReport(r){showModal(r?'Исправить отчёт':'Еженедельный отчёт о работах',choiceField('week','Неделя месяца',['Неделя 1','Неделя 2','Неделя 3','Неделя 4'],r?.week||'Неделя 3')+input('name','Вид работ','text',r?.name||'',{placeholder:'Например, монтаж трубопровода'})+`<div class="form-grid">${input('qty','Факт объёма','number',r?.qty||'')}${choiceField('unit','Единица',units,r?.unit||'м²')}</div>`+choiceField('crew','Бригада',state.crews,r?.crew)+workerField(r)+choiceField('where','Участок',state.zones,r?.where)+input('day','Дата работ','date',r?.day||today())+area('note','Описание / фото состояния',r?.note)+(state.docs.some(d=>d.id==='site'&&d.type==='photo')?`<label class="check"><input type="checkbox" name="photo" ${r?.photo?'checked':''}> Приложить фото состояния площадки</label>`:''),r?'Отправить повторно':'Отправить на проверку',r?'resubmit-report':'create-report');}
 function objectForm(s){
   const people=role=>Object.entries(USERS).filter(([,p])=>p.kind===role).map(([k,p])=>[k,p.name]);
   const fields=input('name','Название объекта','text',s?.name||'')+input('unit','Корпус / участок','text',s?.unit||'')+input('address','Адрес площадки','text',s?.address||'')+input('client','Заказчик','text',s?.client||'')+input('purpose','Назначение','text',s?.purpose||'')+`<div class="form-grid">${choiceField('phase','Текущий этап',stageChoices,s?.phase)}${choiceField('status','Статус',siteStatusChoices(s?.status),s?.status)}</div>`+input('goal','Ближайшая веха','text',s?.goal||'')+input('deadline','Срок вехи','date',s?.deadline||dateOffset(14))+`<section class="team-fields"><h3>Команда и участки</h3><div class="fields">${choiceField('foreman','Прораб',people('foreman'),s?.team.foreman)}${choiceField('engineer','Инженер',people('engineer'),s?.team.engineer)}${choiceField('lead','Ответственный за объект',[['engineer','Назначенный инженер'],['foreman','Назначенный прораб']],s?.lead||'engineer')}`+area('zones','Участки · по одному на строке',(s?.zones||['Общая площадка']).join('\n'),true)+area('crews','Бригады · по одной на строке',(s?.crews||['Основная бригада']).join('\n'),true)+'</div></section>';
@@ -1738,15 +2214,33 @@ function handoverDialog(action){
 }
 function issueAction(action){
   if(!state||!canSeePage('issues'))return;
-  if(action==='create'&&['foreman','engineer','manager','owner'].includes(actor().kind))return showModal('Зафиксировать допработу',input('name','Работа / участок')+choiceField('phase','Этап',stageChoices,state.phase)+area('work','Что выявлено на площадке','',true)+input('evidence','Основание / замер'),'Сохранить','i-create');
-  const r=currentRecord('issue');
-  if(r?.stage==='open'&&actor().kind==='owner'&&['approve','decline'].includes(action))showModal(action==='approve'?'Согласовать допработу':'Отклонить допработу',input('ref','Основание решения'),'Сохранить решение','i-'+action,r.name);
+  if(action==='create'&&['foreman','engineer','manager','owner'].includes(actor().kind))return showModal('Заявка на доп / «лишние шаги»',choiceField('kind','Категория',[['extra','Допработа / допзакупка'],['friction','Лишние шаги (1 лифт, дорога и т.д.)']],'extra')+input('name','Что произошло / какая работа','text','',{placeholder:'Например, 1 рабочий лифт или допзакупка отводов ДУ50'})+`<div class="form-grid">${choiceField('phase','Этап',stageChoices.slice(0,4),state.phase)}${input('amountByn','Оценка затрат, BYN','number','500',{optional:true})}</div>`+area('work','Описание для гл. инженера и собственника','',true)+input('evidence','Основание / фото / замер'),'Отправить гл. инженеру','i-create');
+  const r=currentRecord('issue');if(!r)return;
+  const st=r.stage==='open'?'engineer_review':r.stage;
+  if(action==='eng-approve'&&st==='engineer_review'&&['engineer','owner'].includes(actor().kind))return showModal('Согласовать и передать собственнику',input('ref','Комментарий гл. инженера','text','Объём подтверждён на площадке')+input('amountByn','Уточнённая сумма, BYN','number',r.amountByn||500),'Передать собственнику','i-eng-approve',r.name);
+  if(action==='approve'&&st==='owner_review'&&actor().kind==='owner')return showModal('Согласовать и оплатить доп',input('ref','Номер платежа / основание','text','Платёж № '+Math.floor(400+Math.random()*500))+input('amountByn','Сумма оплаты, BYN','number',r.amountByn||500),'Оплатить и учесть в затратах','i-approve',r.name);
+  if(action==='decline'&&['engineer_review','owner_review'].includes(st)&&['engineer','owner'].includes(actor().kind))return showModal('Отклонить заявку',input('ref','Причина отклонения'),'Отклонить','i-decline',r.name);
 }
 function leadAction(action){
   if(actor().kind!=='owner'||!route().startsWith('queue/leads'))return;
-  if(action==='new')return showModal('Новые переговоры',input('name','Предмет переговоров')+input('client','Заказчик')+input('contact','Контакт заказчика')+input('ref','Документ / письмо','text','',{optional:true})+area('terms','Коммерческие условия'),'Сохранить','lead-new');
+  if(action==='new')return showModal('Новый просчёт и КП',
+    input('name','Название проекта','text','',{placeholder:'Например, Монтаж трубопровода · ЖК Маяк'})
+    +`<div class="form-grid">${input('client','Заказчик','text','',{placeholder:'ООО «СтройЗаказ»'})}${input('contact','Контакт','text','',{placeholder:'Имя · телефон'})}</div>`
+    +input('direction','Направление работ (обычное поле — можно ввести любое)','text','Трубопровод, сантехника',{placeholder:'Трубопровод, сантехника, внутренняя отделка...'})
+    +`<div class="dir-chips"><button type="button" class="dir-chip" data-dir-chip="Трубопровод, сантехника">Трубопровод</button><button type="button" class="dir-chip" data-dir-chip="Сантехника и ИТП">Сантехника</button><button type="button" class="dir-chip" data-dir-chip="Внутренняя отделка">Внутренняя отделка</button><button type="button" class="dir-chip" data-dir-chip="Отопление и вентиляция">Отопление</button></div>`
+    +input('projectFile','Файл проекта на входе','text','Проект_ОВиК.pdf',{optional:true})
+    +area('terms','Коммерческие условия и примечание','Процентовка 1 раз в месяц, 100% — итоговый акт.'),
+    'Сформировать 3 источника (с ИИ Минск)','lead-new');
   const r=negotiations().find(x=>x.id===route().split('/')[2]);
-  if(action==='convert'&&r&&!linkedSite(r.id))showModal('Объект из переговоров',input('name','Название объекта','text',r.name)+input('unit','Корпус / участок')+input('address','Адрес площадки')+input('goal','Ближайшая веха')+input('deadline','Срок вехи','date',dateOffset(14))+choiceField('foreman','Прораб',[['foreman',USERS.foreman.name],['foreman2',USERS.foreman2.name]])+choiceField('engineer','Ответственный инженер',[['engineer',USERS.engineer.name],['engineer2',USERS.engineer2.name]]),'Создать объект','lead-convert');
+  if(!r)return;
+  if(action==='edit-kp')return showModal('Состав КП и маржа',
+    `<div class="form-grid">${input('fotMarginPct','Маржа на ФОТ, %','number',r.kp.fotMarginPct)}${input('matMarginPct','Маржа на осн. материалы, %','number',r.kp.matMarginPct)}</div>`
+    +`<div class="form-grid">${input('mainMat','Основные материалы, BYN','number',r.kp.mainMat)}${input('auxMat','Вспомогательные, BYN','number',r.kp.auxMat)}</div>`
+    +`<div class="form-grid">${input('consumablesBase','Расходники (база — умножим ×2), BYN','number',r.kp.consumablesBase)}${input('logistics','Логистика от поставщика, BYN','number',r.kp.logistics)}</div>`
+    +input('equipment','Оборудование, BYN','number',r.kp.equipment)
+    +input('logisticsNote','Расшифровка логистики','text',r.kp.logisticsNote||'Топливо, подъёмники, весы, грузовики',{optional:true}),
+    'Пересчитать КП','lead-edit-kp',r.name);
+  if(action==='convert'&&!linkedSite(r.id))showModal('Запустить объект (этап Подготовка)',input('name','Название объекта','text',r.name)+input('unit','Корпус / участок','text','Основная площадка')+input('address','Адрес площадки','text','Минск')+input('goal','Ближайшая веха','text','Подготовительные работы и выход на объект')+input('deadline','Срок вехи','date',dateOffset(14))+choiceField('foreman','Прораб',[['foreman',USERS.foreman.name],['foreman2',USERS.foreman2.name]])+choiceField('engineer','Главный инженер',[['engineer',USERS.engineer.name],['engineer2',USERS.engineer2.name]]),'Создать объект','lead-convert');
 }
 
 function saveDocument(site,type,number,qty,record){
@@ -1788,8 +2282,8 @@ function applyProcess(action,data,fail){
   }
   if(edit){
     Object.assign(target,{name:data.name,qty:amount,unit:data.unit,where:data.where,note:data.note});
-    if(rule.kind==='material')target.need=data.need;
-    else Object.assign(target,{day:data.day,crew:data.crew,worker:workerOptions(state).includes(data.worker)?data.worker:undefined,photo:data.photo==='on'});
+    if(rule.kind==='material'){target.need=data.need;if(data.category){target.category=data.category;target.inKp=data.category!=='Допзакупка (сверх КП)';}}
+    else Object.assign(target,{day:data.day,crew:data.crew,week:data.week||target.week||'Неделя 3',worker:workerOptions(state).includes(data.worker)?data.worker:undefined,photo:data.photo==='on'});
   }
   let log=rule.log,note=data.reason||'';
   if(action==='order'){target.supplier=data.supplier;saveDocument(draft,'order',data.number,target.qty,target);note=data.supplier+' · '+data.number;}
@@ -1827,13 +2321,51 @@ function saveIssue(action,data,fail){
   if(!state||!canSeePage('issues'))return;
   const draft=structuredClone(sites[state.id]);
   if(action==='create'){
-    if(!['foreman','engineer','manager','owner'].includes(actor().kind)||!data.name||!data.work||!stageChoices.includes(data.phase)||!data.evidence)return fail('Проверьте данные допработы.');
-    const r={id:nextId(draft.issues),name:data.name,phase:data.phase,work:data.work,who:personId,day:today(),due:dateOffset(2),stage:'open',decision:null,history:[]};
-    addLog(r,'Допработа зафиксирована',data.evidence);draft.issues.unshift(r);return finishSite(draft,'Допработа зафиксирована','issue/'+r.id);
+    if(!['foreman','engineer','manager','owner'].includes(actor().kind)||!data.name||!data.work||!data.evidence)return fail('Проверьте данные заявки.');
+    const amt=Math.max(0,Math.round(Number(data.amountByn)||0));
+    const r={id:nextId(draft.issues),kind:data.kind==='friction'?'friction':'extra',name:data.name,phase:data.phase||state.phase,work:data.work,amountByn:amt,who:personId,day:today(),due:dateOffset(2),stage:'engineer_review',decision:null,history:[]};
+    addLog(r,r.kind==='friction'?'Усложнение («лишние шаги») зафиксировано':'Заявка на допработу создана',data.evidence+(amt?' · '+byn(amt):''));
+    draft.issues.unshift(r);
+    draft.tgLog.push({at:dateNow(),author:USERS[personId].name,text:`Новая заявка ${iid(r)} (${r.kind==='friction'?'лишние шаги':'допработа'}): ${r.name}`});
+    return finishSite(draft,'Заявка отправлена главному инженеру','issue/'+r.id);
   }
   const cur=currentRecord('issue'),r=cur&&draft.issues.find(x=>x.id===cur.id);
-  if(!r||r.stage!=='open'||actor().kind!=='owner'||!['approve','decline'].includes(action)||!data.ref)return fail('Для решения нужны полномочия и основание.');
-  r.stage=action==='approve'?'approved':'declined';r.decision={ref:data.ref,person:personId,at:dateNow()};addLog(r,issueStates[r.stage],data.ref);finishSite(draft,'Решение сохранено');
+  if(!r)return fail('Запись не найдена.');
+  const st=r.stage==='open'?'engineer_review':r.stage;
+  if(action==='eng-approve'&&st==='engineer_review'&&['engineer','owner'].includes(actor().kind)){
+    if(data.amountByn)r.amountByn=Math.max(0,Math.round(Number(data.amountByn)||0));
+    r.stage='owner_review';
+    addLog(r,'Согласовано гл. инженером → передано собственнику',data.ref||'');
+    return finishSite(draft,'Передано собственнику на оплату');
+  }
+  if(action==='approve'&&st==='owner_review'&&actor().kind==='owner'&&data.ref){
+    const amt=Math.max(0,Math.round(Number(data.amountByn)||r.amountByn||0));
+    r.amountByn=amt;r.stage='paid';r.decision={ref:data.ref+(amt?' · '+byn(amt):''),person:personId,at:dateNow()};
+    addLog(r,'Оплачено собственником',r.decision.ref);
+    if(draft.finance){
+      draft.finance.actuals.extrasPaid=(draft.finance.actuals.extrasPaid||0)+amt;
+      draft.finance.overruns.unshift({id:'ov-'+Date.now(),cat:r.kind==='friction'?'ФОТ · Лишние шаги':'Допработа',plan:0,fact:amt,diff:amt,reason:r.name,who:shortName(USERS[r.who].name),status:'Оплачено собственником'});
+    }
+    draft.tgLog.push({at:dateNow(),author:USERS[personId].name,text:`Оплачено ${iid(r)}: ${r.name} (${byn(amt)})`});
+    return finishSite(draft,'Оплачено и учтено в финансах объекта');
+  }
+  if(action==='decline'&&['engineer_review','owner_review'].includes(st)&&['engineer','owner'].includes(actor().kind)&&data.ref){
+    r.stage='declined';r.decision={ref:data.ref,person:personId,at:dateNow()};
+    addLog(r,'Отклонено',data.ref);
+    return finishSite(draft,'Заявка отклонена');
+  }
+  return fail('Для решения нужны полномочия и основание.');
+}
+function saveOverrun(data,fail){
+  if(!state||actor().kind!=='owner')return;
+  const diff=Math.round(Number(data.diff)||0);
+  if(!data.reason||diff<=0)return fail('Укажите причину и сумму перерасхода.');
+  const draft=structuredClone(sites[state.id]);
+  draft.finance.overruns.unshift({id:'ov-'+Date.now(),cat:data.cat||'Материалы',plan:Math.round(Number(data.plan)||0),fact:Math.round(Number(data.plan)||0)+diff,diff,reason:data.reason,who:data.who||'И. Серов',status:data.status||'Учтено в марже'});
+  if(data.cat==='ФОТ')draft.finance.actuals.fot25+=diff;
+  else if(data.cat==='Логистика')draft.finance.actuals.logistics+=diff;
+  else draft.finance.actuals.consumables+=diff;
+  finishSite(draft,'Проёб зафиксирован в финансах объекта');
 }
 function saveAssignments(data,fail){
   if(!state||actor().kind!=='manager')return;
@@ -1848,7 +2380,7 @@ function saveAssignments(data,fail){
   finishSite(draft,'Назначения сохранены');
 }
 function storeFormSite(mode,data,fail){
-  if(actor().kind!=='manager'||(mode==='edit-site'&&!state))return;
+  if(!['manager','owner'].includes(actor().kind)||(mode==='edit-site'&&!state))return;
   if(!siteStatusChoices(mode==='edit-site'?state.status:null).includes(data.status)||!stageChoices.includes(data.phase))return fail('Проверьте этап и статус объекта.');
   if(USERS[data.foreman]?.kind!=='foreman'||USERS[data.engineer]?.kind!=='engineer'||!['foreman','engineer'].includes(data.lead))return fail('Выберите участников команды.');
   const lines=x=>[...new Set(x.split('\n').map(v=>v.trim()).filter(Boolean))];
@@ -1863,27 +2395,146 @@ function storeFormSite(mode,data,fail){
 function saveLead(mode,data,fail){
   if(actor().kind!=='owner'||!route().startsWith('queue/leads'))return;
   if(mode==='lead-new'){
-    const id=crypto.randomUUID(),r={id,name:data.name,client:data.client,contact:data.contact,ref:data.ref,terms:data.terms,at:today(),revision:1};
-    try{localStorage.setItem(LEAD_PREFIX+id,JSON.stringify(r));}catch{volatileLeads[id]=r;storageMessage='Переговоры сохранены в этой вкладке.';}
-    modal.close();go('queue/leads/'+id);return;
+    const id=crypto.randomUUID(),dir=data.direction||'Трубопровод, сантехника';
+    const r={id,name:data.name,client:data.client,contact:data.contact,direction:dir,projectFile:data.projectFile||'Проект.pdf',stage:'Просчёт',ref:'Входящий проект',terms:data.terms,at:today(),revision:1,
+      rows:aiMinskRowsFor(dir),kp:{fotMarginPct:25,mainMat:18000,matMarginPct:6,auxMat:3100,consumablesBase:1200,logistics:2200,logisticsNote:'Топливо, доставка от поставщика, разгрузка',equipment:4500}};
+    persistLead(r);modal.close();go('queue/leads/'+id);reveal('Просчёт создан: добавлены средние цены по Минску (ИИ)');return;
   }
   const r=negotiations().find(x=>x.id===route().split('/')[2]);
-  if(!r||linkedSite(r.id)||USERS[data.foreman]?.kind!=='foreman'||USERS[data.engineer]?.kind!=='engineer')return fail('Проверьте исходную запись и назначения.');
+  if(!r)return fail('Просчёт не найден.');
+  if(mode==='lead-edit-kp'){
+    r.kp={fotMarginPct:Math.max(0,Number(data.fotMarginPct)||0),matMarginPct:Math.max(0,Number(data.matMarginPct)||0),mainMat:Math.max(0,Number(data.mainMat)||0),auxMat:Math.max(0,Number(data.auxMat)||0),consumablesBase:Math.max(0,Number(data.consumablesBase)||0),logistics:Math.max(0,Number(data.logistics)||0),equipment:Math.max(0,Number(data.equipment)||0),logisticsNote:data.logisticsNote||''};
+    persistLead(r);modal.close();render();reveal('КП пересчитано');return;
+  }
+  if(linkedSite(r.id)||USERS[data.foreman]?.kind!=='foreman'||USERS[data.engineer]?.kind!=='engineer')return fail('Проверьте исходную запись и назначения.');
   const id='from-'+r.id;
   try{const stored=JSON.parse(localStorage.getItem(KEY_PREFIX+id)||'null');if(validSite(stored)){sites[id]=stampAuthors(stored);modal.close();location.hash=address('project',id);return;}}catch{}
-  const cand=cjmSite(profile(id,data.name,data.unit,data.address,r.client,r.name,stageChoices[0],data.goal,data.deadline,{manager:'manager',foreman:data.foreman,engineer:data.engineer,buyer:'buyer'},[data.unit],['Основная бригада'],Date.now()));
+  const cand=cjmSite(profile(id,data.name,data.unit,data.address,r.client,r.direction||r.name,'Подготовка',data.goal,data.deadline,{manager:'manager',foreman:data.foreman,engineer:data.engineer,buyer:'buyer'},[data.unit],['Основная бригада'],Date.now()));
+  const c=calcKp(r);
+  cand.workType=r.direction||r.name;
+  cand.finance.kpPlan={fot:c.fotBase,mainMat:r.kp.mainMat,auxMat:r.kp.auxMat,consumablesBase:r.kp.consumablesBase,consumablesX2:c.consumablesX2,logistics:r.kp.logistics,equipment:r.kp.equipment,contractTotal:c.clientTotal};
   cand.originLead=r.id;if(!save(cand))return;
-  sites[id]=cand;modal.close();location.hash=address('project',id);reveal('Объект создан');
+  sites[id]=cand;modal.close();location.hash=address('project',id);reveal('Объект запущен в этап «Подготовка»');
 }
-function exportMaterials(){
-  const sheetRows=[['Объект','Заявка','Материал','Секция','Количество','Ед.','Получено','Осталось','Нужно к','Состояние'],...state.requests.map(r=>[state.name+' · '+state.unit,rid(r),r.name,r.where,r.qty,r.unit,received(r),remaining(r),r.need,labels[status(r)]])];
+function buildXlsx(sheetName,sheetRows,widths,filename){
   const xml=v=>e(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
   const sheet=sheetRows.map((fs,i)=>`<row r="${i+1}">${fs.map((v,c)=>{const a=String.fromCharCode(65+c)+(i+1);return typeof v==='number'?`<c r="${a}"><v>${v}</v></c>`:`<c r="${a}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`;}).join('')}</row>`).join('');
+  const cols=(widths||[]).map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('');
   const ss='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
-  const files={'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>','_rels/.rels':`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,'xl/workbook.xml':`<workbook xmlns="${ss}" xmlns:r="${rel}"><sheets><sheet name="Материалы" sheetId="1" r:id="rId1"/></sheets></workbook>`,'xl/_rels/workbook.xml.rels':`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`,'xl/worksheets/sheet1.xml':`<worksheet xmlns="${ss}"><cols><col min="1" max="1" width="38" customWidth="1"/><col min="2" max="2" width="13" customWidth="1"/><col min="3" max="4" width="32" customWidth="1"/><col min="5" max="9" width="14" customWidth="1"/><col min="10" max="10" width="24" customWidth="1"/></cols><sheetData>${sheet}</sheetData></worksheet>`};
+  const files={'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>','_rels/.rels':`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,'xl/workbook.xml':`<workbook xmlns="${ss}" xmlns:r="${rel}"><sheets><sheet name="${xml(sheetName)}" sheetId="1" r:id="rId1"/></sheets></workbook>`,'xl/_rels/workbook.xml.rels':`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`,'xl/worksheets/sheet1.xml':`<worksheet xmlns="${ss}">${cols?`<cols>${cols}</cols>`:''}<sheetData>${sheet}</sheetData></worksheet>`};
   const zip=fflate.zipSync(Object.fromEntries(Object.entries(files).map(([n,d])=>[n,fflate.strToU8(d)])));
   const url=URL.createObjectURL(new Blob([zip],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
-  const a=document.createElement('a');a.href=url;a.download=state.name+' — '+state.unit+' — материалы.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);reveal('Файл Excel сформирован');
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function buildDocx(title,lines,filename){
+  const xml=v=>e(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+  const p=(txt,bold=false,sz=22)=>`<w:p><w:r><w:rPr>${bold?'<w:b/>':''}<w:sz w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${xml(txt)}</w:t></w:r></w:p>`;
+  const body=p('ОНИКСИНВЕСТ · РЕДАКТИРУЕМЫЙ ШАБЛОН',true,20)+p(title,true,30)+lines.map(l=>p(l,false,22)).join('')+'<w:sectPr/>';
+  const wns='http://schemas.openxmlformats.org/wordprocessingml/2006/main',pkg='http://schemas.openxmlformats.org/package/2006/relationships',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const files={
+    '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+    '_rels/.rels':`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="word/document.xml"/></Relationships>`,
+    'word/_rels/document.xml.rels':`<Relationships xmlns="${pkg}"/>`,
+    'word/document.xml':`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="${wns}"><w:body>${body}</w:body></w:document>`
+  };
+  const zip=fflate.zipSync(Object.fromEntries(Object.entries(files).map(([n,d])=>[n,fflate.strToU8(d)])));
+  const url=URL.createObjectURL(new Blob([zip],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadTemplate(spec){
+  const [tplId,arg]=String(spec).split(':');
+  const lead=arg?negotiations().find(x=>x.id===arg):negotiations()[0];
+  const s=state||sites.north;
+  if(tplId==='kp'){
+    const c=calcKp(lead);
+    buildXlsx('КП Ониксинвест',[
+      ['Статья коммерческого предложения','Примечание','Сумма, BYN'],
+      ['Проект / направление',lead.name+' · '+(lead.direction||'Трубопровод'),''],
+      ['Работы (ФОТ + маржа '+lead.kp.fotMarginPct+'%)','Себестоимость ФОТ '+c.fotBase+' BYN',c.fotClient],
+      ['Основные материалы (+'+lead.kp.matMarginPct+'%)','Трубы, арматура, базовые счета',c.mainMatClient],
+      ['Вспомогательные материалы','Краска, болты, растворитель, герметик',lead.kp.auxMat],
+      ['Расходники (×2 на просчёте)','Перчатки, доски, валики, респираторы, очки · база '+lead.kp.consumablesBase,c.consumablesX2],
+      ['Логистические расходы',lead.kp.logisticsNote||'Топливо, подъёмники, грузовики от поставщика',lead.kp.logistics],
+      ['Оборудование','Спецификация оборудования',lead.kp.equipment],
+      ['ИТОГО КП ЗАКАЗЧИКУ','Плановая маржа '+c.marginByn+' BYN ('+c.marginPct+'%)',c.clientTotal]
+    ],[36,48,18],'Ониксинвест — Шаблон КП.xlsx');
+    return reveal('Шаблон КП (.xlsx) скачан — можно редактировать в Excel');
+  }
+  if(tplId==='est3'){
+    buildXlsx('Просчёт 3 источника',[
+      ['Вид работ','Объём','Ед.','1. Сам (BYN)','2. Прорабы (BYN)','3. ИИ Минск (BYN)','Выбранная ставка'],
+      ...(lead.rows||[]).map(x=>[x.work,x.qty,x.unit,x.selfRate,x.foremanRate,x.aiRate,x.pick==='foreman'?x.foremanRate:x.pick==='ai'?x.aiRate:x.selfRate])
+    ],[38,10,10,16,18,18,18],'Ониксинвест — Просчёт 3 источника (Минск).xlsx');
+    return reveal('Шаблон просчёта (.xlsx) скачан');
+  }
+  if(tplId==='schedule'){
+    buildXlsx('График работ',[
+      ['Этап / работа','Ответственный','Очерёдность (кто с чего начинает)','Неделя 1','Неделя 2','Неделя 3','Неделя 4'],
+      ['Подготовительные работы и комплектация','Собственник + Гл. инженер','1. Выезд и стартовые счета','План','Факт','',''],
+      ['Прокладка магистральных трубопроводов','Прораб + Бригада Волкова','2. Секция А → Секция Б','','План','План',''],
+      ['Монтаж узлов и сантехники','Прораб + Монтажное звено','3. После магистрали','','','План','План'],
+      ['Ежемесячная процентовка и сверка 15/25','ПТО + Собственник','Чек-поинты 15 и 25 числа','','Аванс 15','','Акт + Расчёт 25']
+    ],[36,24,32,12,12,12,14],'Ониксинвест — График и план работ.xlsx');
+    return reveal('Шаблон графика (.xlsx) скачан');
+  }
+  if(tplId==='material-req'){
+    buildXlsx('Заявка по счетам',[
+      ['Объект','Категория','Наименование','Кол-во','Ед.','Счёт поставщика','Статус (Пришло / Не пришло)','Накладная'],
+      ...s.requests.map(r=>[s.name,r.category||'Основные материалы',r.name,r.qty,r.unit,r.supplier||'По счёту',status(r)==='complete'?'Пришло':'Не пришло / частично',r.receipts.map(x=>x.number).join(', ')])
+    ],[24,22,32,10,8,22,22,16],'Ониксинвест — Заявка на материалы.xlsx');
+    return reveal('Шаблон заявки на материалы (.xlsx) скачан');
+  }
+  if(tplId==='timesheet'){
+    const pr=sites[s.id]?.finance?.payroll||[];
+    buildXlsx('Табель 15 и 25',[
+      ['Исполнитель','Бригада','Объём по графику','Аванс 15-го (BYN)','Расчёт 25-го (BYN)','Сверка'],
+      ...pr.map(p=>[p.worker,p.crew,p.volume,p.day15,p.day25,p.verified?'Сверено':'К сверке'])
+    ],[22,24,28,18,18,14],'Ониксинвест — Табель (выплаты 15 и 25).xlsx');
+    return reveal('Шаблон табеля 15/25 (.xlsx) скачан');
+  }
+  if(tplId==='contract'){
+    buildDocx('ДОГОВОР СТРОИТЕЛЬНОГО СУБПОДРЯДА',[
+      'Объект: '+lead.name,'Заказчик: '+lead.client,'Направление работ: '+(lead.direction||'Трубопровод, сантехника'),
+      '1. Предмет договора: выполнение строительно-монтажных работ согласно утверждённой ведомости КП.',
+      '2. Порядок расчётов: ежемесячная процентовка (подписание актов 1 раз в месяц), итоговый акт — 100% выполнения.',
+      '3. Дополнительные работы и усложнения («лишние шаги» — неработающий лифт, подъездные пути и др.) согласуются отдельно.',
+      'Подписи сторон: ________________ / Ониксинвест        ________________ / '+lead.client
+    ],'Ониксинвест — Шаблон договора.docx');
+    return reveal('Шаблон договора (.docx) скачан — можно редактировать в Word');
+  }
+  if(tplId==='waybill'){
+    buildDocx('ТОВАРНАЯ НАКЛАДНАЯ К ОБЪЕКТУ',[
+      'Объект: '+s.name+' · '+s.unit,'Адрес: '+s.address,'Дата: '+today(),
+      'Заявка / заказ: '+(s.requests[0]?rid(s.requests[0])+' · '+s.requests[0].name:'_______________'),
+      'Статус приёмки прорабом: [ ] Пришло полностью   [ ] Частично   [ ] Не пришло',
+      'Принял прораб: ________________________   Сдал водитель/поставщик: ________________________'
+    ],'Ониксинвест — Шаблон накладной.docx');
+    return reveal('Шаблон накладной (.docx) скачан');
+  }
+  if(tplId==='act'){
+    buildDocx('АКТ СДАЧИ-ПРИЁМКИ ВЫПОЛНЕННЫХ РАБОТ (ПРОЦЕНТОВКА / 100%)',[
+      'Объект: '+s.name+' · '+s.unit,'Заказчик: '+s.client,'Отчётный период: '+today().slice(0,7),
+      'Тип акта: [ ] Ежемесячная процентовка   [ ] Итоговый акт (100%)',
+      'Выполнено по графику и ведомости КП: ___________________________________________',
+      'Сумма к оплате заказчиком (BYN): ___________________   Замечания: ___________________',
+      'Подрядчик (Ониксинвест): ______________    Заказчик: ______________'
+    ],'Ониксинвест — Шаблон акта (процентовка).docx');
+    return reveal('Шаблон акта / процентовки (.docx) скачан');
+  }
+  buildDocx('ЗАЯВКА НА ДОПРАБОТЫ И «ЛИШНИЕ ШАГИ» (УСЛОЖНЕНИЯ)',[
+    'Объект: '+s.name+' · '+s.unit,'Дата: '+today(),
+    'Категория: [ ] Допработа / допзакупка   [ ] Лишние шаги (1 лифт, плохая дорога, простой)',
+    'Описание ситуации и дополнительных трудозатрат: _______________________________________',
+    'Цепочка согласования:',
+    '1. Прораб (подал): __________________   2. Главный инженер (подтвердил): __________________',
+    '3. Собственник (согласовал и оплатил, BYN): __________________'
+  ],'Ониксинвест — Заявка на допы и лишние шаги.docx');
+  reveal('Шаблон заявки на допработы (.docx) скачан');
+}
+function exportMaterials(){
+  const sheetRows=[['Объект','Заявка','Категория','Материал','Секция','Количество','Ед.','Получено','Осталось','Нужно к','Пришло / статус'],...state.requests.map(r=>[state.name+' · '+state.unit,rid(r),r.category||'Основные',r.name,r.where,r.qty,r.unit,received(r),remaining(r),r.need,labels[status(r)]])];
+  buildXlsx('Материалы',sheetRows,[34,12,20,30,26,12,8,12,12,14,22],state.name+' — '+state.unit+' — материалы.xlsx');
+  reveal('Файл Excel сформирован');
 }
 
 async function withSiteWrite(run,form=null){
@@ -1909,14 +2560,36 @@ function handle(action){
   const r=currentRecord('material'),work=currentRecord('report');
   if(action==='close'){modal.close();return;}
   if(action==='reset-all'){closePop(false);showModal('Сбросить все данные демо?','<p>Все учебные площадки вернутся к исходным записям.</p>','Сбросить','reset-all');return;}
-  if(['new-site','edit-site'].includes(action)&&actor().kind==='manager'){objectForm(action==='edit-site'?state:null);return;}
+  if(['new-site','edit-site'].includes(action)&&['manager','owner'].includes(actor().kind)){objectForm(action==='edit-site'?state:null);return;}
   if(action==='clear-period'){periodFrom='';periodTo='';render();return;}
   if(action.startsWith('lead-'))return leadAction(action.slice(5));
   if(!state||!assigned(state))return;
+  if(action==='tg-ping'){
+    const draft=structuredClone(sites[state.id]);
+    draft.tgLog.push({at:dateNow(),author:USERS[personId].name+' ('+USERS[personId].role+')',text:`Сводка по «${draft.name}»: заявок ${draft.requests.length}, отчётов ${draft.reports.length}, допов ${draft.issues.length}`});
+    return finishSite(draft,'Сводка отправлена в Telegram-группу «'+draft.tgChat+'»');
+  }
+  if(action==='not-delivered'){
+    const r=currentRecord('material');if(!r)return;
+    const draft=structuredClone(sites[state.id]),target=draft.requests.find(x=>x.id===r.id);
+    target.notDeliveredNote='Прораб отметил: материал не пришёл ('+fmt(today())+')';
+    addLog(target,'Отмечено: не пришло','Статус «Не пришло» виден всей команде и отправлен в Telegram-группу');
+    draft.tgLog.push({at:dateNow(),author:USERS[personId].name,text:`⚠ Не пришло: ${target.name} (${rid(target)}) на «${draft.name}»`});
+    return finishSite(draft,'Статус «Не пришло» зафиксирован и виден всем');
+  }
+  if(action==='overrun-new'&&actor().kind==='owner'){
+    return showModal('Зафиксировать проёб / перерасход',
+      choiceField('cat','Статья ведомости КП',['ФОТ','Материалы','Расходники','Логистика','ФОТ · Лишние шаги'],'Материалы')
+      +`<div class="form-grid">${input('plan','План по КП, BYN','number','2000',{optional:true})}${input('diff','Перерасход (проёб), BYN','number','650')}</div>`
+      +input('who','Ответственный','text','И. Серов')
+      +choiceField('status','Решение',['Учтено в марже','Выставить доп заказчику','Удержать / разобрать на сверке'],'Учтено в марже')
+      +area('reason','Что пошло не так (причина отклонения от КП)','',true),
+      'Зафиксировать проёб','overrun-new',state.name);
+  }
   if(action==='assignments')return assignmentEditor();
   if(action.startsWith('i-'))return issueAction(action.slice(2));
   if(action.startsWith('h-'))return handoverDialog(action.slice(2));
-  if(action==='reset'&&actor().kind==='manager'){closePop(false);showModal('Сбросить операции объекта?','<p>Заявки, отчёты, допработы, сдачи и документы площадки «'+e(state.name)+'» вернутся к исходным записям.</p>','Сбросить операции','reset');return;}
+  if(action==='reset'&&['manager','owner'].includes(actor().kind)){closePop(false);showModal('Сбросить операции объекта?','<p>Заявки, отчёты, допработы, сдачи и документы площадки «'+e(state.name)+'» вернутся к исходным записям.</p>','Сбросить операции','reset');return;}
   if(action==='excel'){if(canSeePage('materials'))exportMaterials();return;}
   const rule=commandFor(action);if(!rule)return;
   const create=rule.from.includes('new'),record=create?null:currentRecord(rule.kind);
@@ -1953,6 +2626,7 @@ function submitForm(form){
   if(mode==='new-site'||mode==='edit-site')return storeFormSite(mode,data,fail);
   if(!assigned(state))return;
   if(mode==='assignments')return saveAssignments(data,fail);
+  if(mode==='overrun-new')return saveOverrun(data,fail);
   if(mode.startsWith('i-'))return saveIssue(mode.slice(2),data,fail);
   if(mode.startsWith('h-'))return saveHandover(mode.slice(2),data,fail);
   if(mode==='reset'&&actor().kind==='manager'){
@@ -2036,9 +2710,10 @@ feedbackDialog.addEventListener('submit',ev=>{
 /* ---------- Interactive onboarding tour & scenario picker ---------- */
 const tourDialog=$('#tour-dialog'), tourLayer=$('#tour-layer');
 const TOUR_META={
+  owner_cycle:{route:['Собственник · КП','Собственник · Финансы','Шаблоны'],summary:'Покажем контур собственника: просчёт из 3 источников (сам, прорабы, средние по Минску от ИИ), расходники ×2, фин. параболу по объектам с проёбами и скачиваемые шаблоны документов.'},
   materials:{route:['Прораб','Руководитель','Снабжение','Прораб'],summary:'Пройдём полный цикл одной заявки: создание, согласование, оформление заказа и две частичные приёмки (60 + 40 шт.), чтобы увидеть, как система ведёт остаток и накладные.'},
-  reports:{route:['Прораб','Инженер','Бухгалтер'],summary:'Зафиксируем объём выполненных работ на площадке, подтвердим его у инженера и проследим, как запись попадает в табель бухгалтера со ссылкой на исходный отчёт.'},
-  handover:{route:['Прораб','ПТО','Инженер','ПТО'],summary:'Заказчик принял 96 из 120 м² и оставил замечание на 24 м². Пройдём устранение замечания, обновление комплекта, внутреннюю проверку, повторную передачу и финальную приёмку.'}
+  reports:{route:['Прораб','Главный инженер','Бухгалтер'],summary:'Зафиксируем объём выполненных работ на площадке, подтвердим его у главного инженера и проследим, как запись попадает в табель бухгалтера со ссылкой на исходный отчёт.'},
+  handover:{route:['Прораб','ПТО','Главный инженер','ПТО'],summary:'Заказчик принял 96 из 120 м² и оставил замечание на 24 м². Пройдём устранение замечания, обновление комплекта, внутреннюю проверку, повторную передачу и финальную приёмку.'}
 };
 const tourStoreKey=trialRun?'onyxinvest.tourState.'+trialRun:'';
 let tourState={seen:{},stageKey:'',stopIdx:0,activeTarget:null,paused:false};
@@ -2049,7 +2724,7 @@ function launchTrial(kind){
   if(!Object.hasOwn(trialCatalog,kind))return;
   const id=crypto.randomUUID();
   const url=new URL(location.href);url.search='';url.searchParams.set('trial',kind);url.searchParams.set('run',id);
-  url.hash=kind==='materials'?'s/north/materials':kind==='reports'?'s/north/reports':'s/north/handover/14';
+  url.hash=kind==='owner_cycle'?'queue/leads/bc-prospekt':kind==='materials'?'s/north/materials':kind==='reports'?'s/north/reports':'s/north/handover/14';
   location.assign(url);
 }
 function normalDesk(){const url=new URL(location.href);url.hash='desk';url.search='';return url.href;}
@@ -2079,6 +2754,37 @@ function openDemoPicker(){
 function currentTourStage(){
   if(!trial)return null;
   const s=sites.north,r=trialRecord(),foreman=s.team.foreman;
+  if(trialKind==='owner_cycle'){
+    const h=location.hash;
+    if(h.includes('queue/documents')||h.includes('/documents')){
+      if(docTab==='templates')return {key:'done',done:true,who:'owner',view:'queue/documents',title:'Обзор собственника завершён',text:'Все 9 шаблонов (.xlsx и .docx) готовы к скачиванию и редактированию, просчёт из 3 источников и фин. парабола с проёбами скрыты от остальных ролей.'};
+      return {
+      key:'o-docs',num:3,total:3,who:'owner',view:'queue/documents',
+      intro:{title:'Шаблоны всех документов',text:'Каждый документ (КП, договор, график, заявка, накладная, табель 15/25, процентовка, допы) лежит как шаблон — его можно скачать в .xlsx / .docx и отредактировать.',roleNote:'Скачает готовый редактируемый шаблон.',cta:'Посмотреть шаблоны'},
+      stops:[
+        {kind:'data',selector:'.ph',title:'Документы и шаблоны',text:'Переключите вкладку на «Шаблоны для скачивания», чтобы скачать любой документ в Word или Excel.'},
+        {kind:'click',selector:'[data-doc-tab="templates"]',title:'Откройте библиотеку шаблонов',text:'Нажмите «Шаблоны для скачивания» — появятся все 9 шаблонов Ониксинвест.'}
+      ]
+    };}
+    if(h.includes('finance'))return {
+      key:'o-fin',num:2,total:3,who:'owner',view:'queue/finance',
+      intro:{title:'Финансы и фин. парабола',text:'Теперь посмотрим сводку финансов по компании и объектам: оплаты от заказчика (+), затраты со старта (−), фин. параболу по чек-поинтам 15/25 и журнал проёбов.',roleNote:'Проверит прибыль и отклонения по ведомости КП.',cta:'Открыть финансы'},
+      stops:[
+        {kind:'data',selector:'#fin-parabola',title:'Фин. парабола · План по КП vs Факт',text:'Пунктир — план по ведомости КП, сплошная линия — факт. Красные точки показывают, где произошёл проёб по ФОТ или материалам.'},
+        {kind:'data',selector:'#overruns-panel',title:'Журнал проёбов и перерасходов',text:'Здесь ведётся каждый выход за смету (расходники сверх ×2, простой из-за 1 лифта, повторная доставка) с суммой и решением.'},
+        {kind:'click',selector:'a[href="#queue/documents"]',title:'Перейдите к шаблонам документов',text:'Нажмите «Документы и шаблоны» в левом меню — покажем скачиваемые шаблоны .xlsx и .docx.'}
+      ]
+    };
+    return {
+      key:'o-kp',num:1,total:3,who:'owner',view:'queue/leads/bc-prospekt',isFirst:true,
+      intro:{title:'Просчёт и КП (видит только собственник)',text:TOUR_META.owner_cycle.summary,roleNote:'Сверит 3 источника цен (сам, прорабы, ИИ Минск) и состав КП.',cta:'Начать обзор собственника'},
+      stops:[
+        {kind:'data',selector:'#kp-3src',title:'3 источника: Сам, Прорабы и ИИ (Минск)',text:'Таблица сразу подсвечивает, где прорабы оценили выше средних цен по Минску (+18%), и позволяет кликом выбрать ставку в КП.'},
+        {kind:'data',selector:'#kp-calc',title:'Состав КП: ФОТ с маржой, расходники ×2, логистика',text:'Основные материалы (с маржой), вспомогательные, расходники автоматически умножаются ×2 на просчёте, плюс логистика от поставщика и оборудование.'},
+        {kind:'click',selector:'a[href="#queue/finance"]',title:'Откройте блок «Финансы»',text:'Нажмите «Финансы» в левом меню — перейдём к фин. параболе и журналу проёбов.'}
+      ]
+    };
+  }
   if(trialKind==='materials'){
     if(!r)return {
       key:'m-new',num:1,total:5,who:foreman,view:'materials',isFirst:true,
@@ -2432,6 +3138,7 @@ function render(){
   $('#store-state').textContent=storageMessage;$('#store-state').hidden=!storageMessage;
   const views={
     overview,project,
+    finance:()=>financePage([state],false),
     materials:()=>materialsPage([state],false),
     reports:()=>reportsPage([state],false),
     timesheet:()=>periodPage([state],false),
@@ -2465,6 +3172,39 @@ document.addEventListener('click',async ev=>{
   if(d.person){closePop(false);setNav(false);choosePerson(d.person);render();reveal(`Вы смотрите как ${actor().name} · ${actor().role}`);return;}
   if(d.as){choosePerson(d.as);render();reveal(`Вы смотрите как ${actor().name} · ${actor().role}`);return;}
   if(d.homeMode){homeMode=d.homeMode;openStage=null;render();return;}
+  if(d.tpl){downloadTemplate(d.tpl);return;}
+  if(d.docTab){docTab=d.docTab;render();return;}
+  if(d.parabola){parabolaMode=d.parabola;render();return;}
+  if(d.payCycle){payCycle=d.payCycle;render();return;}
+  if(d.dirChip){const inp=modal.querySelector('input[name="direction"]');if(inp){inp.value=d.dirChip;inp.focus();}return;}
+  if(d.payVerify){
+    const [sid,pid]=d.payVerify.split(':'),raw=sites[sid];
+    if(raw?.finance?.payroll){
+      const draft=structuredClone(raw),row=draft.finance.payroll.find(x=>x.id===pid);
+      if(row){row.verified=true;if(save(draft)){sites[sid]=draft;if(state?.id===sid)state=siteForViewer(draft);render();reveal('Выплата '+row.worker+' сверена по графику');}}
+    }
+    return;
+  }
+  if(d.prepToggle&&state){
+    const draft=structuredClone(sites[state.id]),item=draft.prep.find(p=>p.id===d.prepToggle);
+    if(item){item.done=!item.done;finishSite(draft,item.done?'Этап подготовки отмечен выполненным':'Отметка снята');}
+    return;
+  }
+  if(d.leadPick&&actor().kind==='owner'){
+    const [lid,idx,src]=d.leadPick.split(':'),r=negotiations().find(x=>x.id===lid);
+    if(r?.rows?.[Number(idx)]){r.rows[Number(idx)].pick=src;persistLead(r);render();reveal('Источник цены обновлён — КП пересчитано');}
+    return;
+  }
+  if(d.leadStage&&actor().kind==='owner'){
+    const r=negotiations().find(x=>x.id===d.leadStage);
+    if(r){const next=kpStages[kpStages.indexOf(r.stage||'Просчёт')+1];if(next){r.stage=next;persistLead(r);render();reveal('Этап просчёта: '+next);}}
+    return;
+  }
+  if(d.leadAi&&actor().kind==='owner'){
+    const r=negotiations().find(x=>x.id===d.leadAi);
+    if(r){r.rows=aiMinskRowsFor(r.direction);persistLead(r);render();reveal('Средние цены по Минску (ИИ) обновлены для «'+(r.direction||'Трубопровод')+'»');}
+    return;
+  }
   if(d.hf){queueScope=d.hf;showAllTasks=false;render();return;}
   if('more' in d){showAllTasks=!showAllTasks;render();return;}
   if(d.proc){activeProc=d.proc;openStage=null;render();return;}
