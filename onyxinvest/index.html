@@ -121,7 +121,7 @@ details[open] .more .ic{transform:rotate(180deg)}
 .drop{border:1.5px dashed var(--line);border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px;color:var(--muted);background:var(--bg)}
 .drop .ic{color:var(--faint)}
 .file{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
-.file .fx{width:34px;height:40px;border-radius:6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#fff;flex:none;position:relative}
+.fx,.file .fx{width:34px;height:40px;border-radius:6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#fff;flex:none;position:relative}
 .fx.xlsx{background:#3F7A5C}.fx.docx{background:#3E6597}.fx.pdf{background:#A8452F}
 .fx::before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 9px 9px 0;border-color:transparent var(--surface) rgba(255,255,255,.35) transparent}
 .file .fn{min-width:0;flex:1}
@@ -174,9 +174,24 @@ details[open] .more .ic{transform:rotate(180deg)}
 .feed .fi.acc{background:var(--accent-soft);color:var(--accent)}
 
 /* ---------- objects ---------- */
-.client{margin-bottom:26px}
-.client-h{display:flex;align-items:baseline;gap:10px;margin:0 2px 10px}
-.client-h h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:620}
+.client{margin-bottom:14px}
+.client-h{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;margin:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.client-h:hover{background:var(--bg);border-color:var(--line)}
+.client.open .client-h{background:transparent;border-color:transparent;padding:6px 4px 10px;border-radius:8px}
+.client.open .client-h:hover{background:rgba(20,21,19,.03)}
+.client-h h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:640}
+.client-h .cprev{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0;font-size:12.5px;color:var(--ink-2)}
+.client-h .cprev-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
+.cut-chev{display:inline-flex;align-items:center;justify-content:center;color:var(--faint);transition:transform .18s ease;flex:none}
+.open>.client-h .cut-chev,.card-h.cut-h.open .cut-chev,.cut-more.open .cut-chev{transform:rotate(90deg);color:var(--ink-2)}
+.card-h.cut-h{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line-soft);text-align:left;cursor:pointer;transition:background .15s}
+.card-h.cut-h:hover{background:var(--bg)}
+.card-h.cut-h:not(.open){border-bottom-color:transparent;border-radius:var(--r)}
+.cut-h-l{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.cut-h-r{display:flex;align-items:center;gap:8px;flex:none}
+.cut-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 16px;border:0;border-top:1px solid var(--line-soft);background:var(--bg);color:var(--muted);font-size:12.5px;font-weight:580;cursor:pointer;transition:background .15s,color .15s}
+.cut-more:hover{background:var(--sunken);color:var(--ink)}
+.tbl-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line-soft);background:var(--bg);border-radius:0 0 var(--r) var(--r)}
 .ocard{padding:16px 16px 14px;cursor:pointer;transition:box-shadow .15s,border-color .15s;display:flex;flex-direction:column;gap:12px}
 .ocard:hover{border-color:#D9D6CF;box-shadow:0 4px 18px -6px rgba(20,21,19,.12)}
 .ocard .ot{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
@@ -341,10 +356,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .okbox{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line-soft);margin-top:14px;font-size:13px;color:var(--muted)}
 
 /* templates */
-.tpl{padding:16px;display:flex;flex-direction:column;gap:12px}
-.tpl .tt{display:flex;gap:12px;align-items:flex-start}
-.tpl .tt b{font-weight:610;display:block}
-.tpl .tt span{font-size:12.5px;color:var(--muted)}
+.tpl{padding:16px;display:flex;flex-direction:column;gap:14px}
+.tpl .tt{display:flex;gap:14px;align-items:flex-start}
+.tpl .tt .tmeta{min-width:0;flex:1}
+.tpl .tt b{font-weight:610;display:block;margin-bottom:3px;line-height:1.3}
+.tpl .tt span{font-size:12.5px;color:var(--muted);display:block;line-height:1.4}
 .tpl .tb{display:flex;gap:8px;margin-top:auto;align-items:center}
 
 /* telegram */
@@ -1136,7 +1152,7 @@ const FEED0=[
 
 /* ---------- state ---------- */
 const S={r:'director',v:'home',o:null,t:null,s:'week',p:null,sheet:null,ed:null,modal:null,fab:false,tp:'nakl',lib:'tpl'};
-let MAT=[],WORKS_BY_OBJ={},TABEL_BY_OBJ={},BRIG_DATA={},FAILS=[],DOPY=[],RATES=[],MARKUPS={},KP_SHEETS={},GPR_DATA={},LOGISTICS={},PHOTOS={},PROG={},TPL=[],TPL_TABLES={},TPL_DOCS={},TOPIC_MSGS={},FEED=[],LAWYER=true,KPSRC='ai',DOPTAB='dopy',TABDAY='15',REQ_KIND='extra',ATTACHED={},CMT_OPEN=false,RET_OPEN=null,CONFIRM_SUBMIT=null,VIEW_WEEK={},BRIG_UPLOADED={},LAST_UNDO=null;
+let MAT=[],WORKS_BY_OBJ={},TABEL_BY_OBJ={},BRIG_DATA={},FAILS=[],DOPY=[],RATES=[],MARKUPS={},KP_SHEETS={},GPR_DATA={},LOGISTICS={},PHOTOS={},PROG={},TPL=[],TPL_TABLES={},TPL_DOCS={},TOPIC_MSGS={},FEED=[],LAWYER=true,KPSRC='ai',DOPTAB='dopy',TABDAY='15',REQ_KIND='extra',ATTACHED={},CMT_OPEN=false,RET_OPEN=null,CONFIRM_SUBMIT=null,VIEW_WEEK={},BRIG_UPLOADED={},LAST_UNDO=null,CUTS={};
 const clone=x=>JSON.parse(JSON.stringify(x));
 function resetData(){
  OBJ=clone(OBJ0);ACCESS.director=OBJ.map(o=>o.id);ACCESS.engineer=['mfc56','obj53','toc','park27','k9'];ACCESS.foreman=['mfc56','obj53'];
@@ -1147,6 +1163,7 @@ function resetData(){
  PHOTOS=clone(PHOTOS0);PROG={obj53:{submitted:true,accepted:true,comments:[]},mfc56:{submitted:false,accepted:false,comments:[]}};
  TPL=clone(TPL0);TPL_TABLES=clone(TPL_TABLES0);TPL_DOCS=clone(TPL_DOCS0);TOPIC_MSGS=clone(TOPIC_MSGS0);FEED=clone(FEED0);
  LAWYER=true;KPSRC='ai';DOPTAB='dopy';TABDAY='15';REQ_KIND='extra';ATTACHED={};CMT_OPEN=false;RET_OPEN=null;CONFIRM_SUBMIT=null;VIEW_WEEK={};BRIG_UPLOADED={};LAST_UNDO=null;
+ CUTS={dir_pay:true,dir_pay_all:false,dir_feed:false,dir_feed_all:false,dir_acts:false,dir_dec:false,clients:{}};
  if(S.s==='calm'){['m1','m7'].forEach(id=>{const m=MAT.find(x=>x.id===id);if(m){m.st='paid';m.eta='19 дек'}})}
  if(S.s==='overdue'){const m=MAT.find(x=>x.id==='m1');if(m){m.due='Просрочено 3 дня';m.over=1;m.note='Логистика ~1 месяц — сдача 5.6 сдвигается на апрель'}}
 }
@@ -1155,7 +1172,7 @@ const can=v=>NAV[S.r].includes(v);
 const myObj=()=>OBJ.filter(o=>ACCESS[S.r].includes(o.id));
 const isDir=()=>S.r==='director';
 const progOf=id=>PROG[id]||(PROG[id]={submitted:false,accepted:false,comments:[]});
-function addFeed(icName,c,h,t,m){FEED.unshift({ic:icName,c,h,t,m});if(FEED.length>8)FEED.length=8}
+function addFeed(icName,c,h,t,m){FEED.unshift({ic:icName,c,h,t,m});if(FEED.length>8)FEED.length=8;CUTS.dir_feed=true}
 function clearFocus(el){
  try{if(el&&el.blur)el.blur();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}
  requestAnimationFrame(()=>{try{if(document.activeElement&&document.activeElement!==document.body&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))document.activeElement.blur()}catch(e){}});
@@ -1272,34 +1289,57 @@ function homeDirector(date){
  const pays=MAT.filter(m=>m.st==='pay'||(m.st==='paid'&&m.justPaid));
  const open=pays.filter(m=>m.st==='pay');
  const total=open.reduce((a,m)=>a+m.sum,0);
+ const actsSum=ACTS.reduce((a,x)=>a+x.sum,0);
  const bals=cashBalances(gapOn()?CASH.week:CASH.calm);
  const gap=bals.find(c=>c.bal<0);
+ const payOpen=CUTS.dir_pay!==false,payAll=!!CUTS.dir_pay_all;
+ const feedOpen=!!CUTS.dir_feed,feedAll=!!CUTS.dir_feed_all;
+ const actsOpen=!!CUTS.dir_acts,decOpen=!!CUTS.dir_dec;
+ const visPays=payAll?pays:pays.slice(0,2);
+ const hiddenPays=pays.slice(2);
+ const hiddenPaysSum=hiddenPays.filter(m=>m.st==='pay').reduce((a,m)=>a+m.sum,0);
+ const feedList=FEED.slice(0,6);
+ const visFeed=feedAll?feedList:feedList.slice(0,2);
  return `
  <div class="ph"><div><div class="muted sm">${date}</div><div class="greet" style="margin-top:6px"><h1>Добрый день, Евгений</h1>
   ${gap?`<a class="gap-pill" data-go="finance">${ic('alert','s')} Кассовый разрыв · март ${sgn(gap.bal)} BYN ${ic('right','xs')}</a>`:''}</div></div></div>
  <div class="g2">
   <div class="stack">
    <section class="card" id="card-dir-pay">
-    <div class="card-h"><div><h2>Задачи на оплату</h2><div class="muted" style="margin-top:2px">Проверены главным инженером · нажмите на счёт для просмотра</div></div>${open.length?`<span class="pill acc">${open.length}</span>`:''}</div>
-    <div class="divl">${pays.length?pays.map(payRow).join(''):`<div class="empty">${ic('check')} Все счета оплачены</div>`}</div>
-    ${open.length?`<div class="sumline"><span class="muted">К оплате</span><b class="num">${money(total)}</b></div>`:''}
+    <button type="button" class="card-h cut-h ${payOpen?'open':''}" data-toggle-cut="dir_pay">
+     <div class="cut-h-l"><span class="cut-chev">${ic('right','s')}</span><div><h2>Задачи на оплату</h2><div class="muted" style="margin-top:2px">${payOpen?'Проверены главным инженером · нажмите на счёт для просмотра':(open.length?`К оплате ${money(total)}`:'Все счета оплачены')}</div></div></div>
+     <div class="cut-h-r">${open.length?`<span class="pill acc">${open.length}</span>`:'<span class="pill ok">0</span>'}</div>
+    </button>
+    ${payOpen?`<div class="divl">${visPays.length?visPays.map(payRow).join(''):`<div class="empty">${ic('check')} Все счета оплачены</div>`}</div>
+    ${hiddenPays.length?`<button type="button" class="cut-more ${payAll?'open':''}" data-toggle-cut="dir_pay_all"><span class="cut-chev">${ic('right','xs')}</span>${payAll?'Свернуть список':`Показать ещё ${hiddenPays.length} ${plural(hiddenPays.length,['задачу','задачи','задач'])}${hiddenPaysSum?' · '+money(hiddenPaysSum):''}`}</button>`:''}
+    ${open.length?`<div class="sumline"><span class="muted">К оплате всего</span><b class="num">${money(total)}</b></div>`:''}`:''}
    </section>
    <section class="card" id="card-dir-feed">
-    <div class="card-h"><h2>События на объектах</h2><span class="muted">лента</span></div>
-    <div class="divl">${FEED.slice(0,5).map(f=>`<div class="feed"><span class="fi ${f.c}">${ic(f.ic,'s')}</span><div><b>${esc(f.h)}</b> ${esc(f.t)}<div class="muted sm">${esc(f.m)}</div></div></div>`).join('')}</div>
+    <button type="button" class="card-h cut-h ${feedOpen?'open':''}" data-toggle-cut="dir_feed">
+     <div class="cut-h-l"><span class="cut-chev">${ic('right','s')}</span><div><h2>События на объектах</h2>${!feedOpen&&feedList[0]?`<div class="muted" style="margin-top:2px">${esc(feedList[0].h)} ${esc(feedList[0].t)}</div>`:''}</div></div>
+     <div class="cut-h-r"><span class="pill line">${feedList.length}</span></div>
+    </button>
+    ${feedOpen?`<div class="divl">${visFeed.map(f=>`<div class="feed"><span class="fi ${f.c}">${ic(f.ic,'s')}</span><div><b>${esc(f.h)}</b> ${esc(f.t)}<div class="muted sm">${esc(f.m)}</div></div></div>`).join('')}</div>
+    ${feedList.length>2?`<button type="button" class="cut-more ${feedAll?'open':''}" data-toggle-cut="dir_feed_all"><span class="cut-chev">${ic('right','xs')}</span>${feedAll?'Свернуть события':`Показать ещё ${feedList.length-2} ${plural(feedList.length-2,['событие','события','событий'])}`}</button>`:''}`:''}
    </section>
   </div>
   <div class="stack">
-   <section class="card">
-    <div class="card-h"><div><h2>Акты и закрытие месяца</h2><div class="muted" style="margin-top:2px">По календарю из ГПР</div></div></div>
-    <div class="divl">${ACTS.map(a=>`<div class="act" style="cursor:pointer" data-obj="${a.obj}" data-tab="plan"><div class="date"><b>${a.d}</b><span>${a.m}</span></div><div style="flex:1;min-width:0"><div style="font-weight:600">${a.t} ${ochip(a.obj)} ${a.pill?`<span class="pill acc">${a.pill}</span>`:''}</div><div class="muted sm">${a.s}</div></div><div class="num" style="font-weight:650;white-space:nowrap">${money(a.sum)}</div></div>`).join('')}</div>
+   <section class="card" id="card-dir-acts">
+    <button type="button" class="card-h cut-h ${actsOpen?'open':''}" data-toggle-cut="dir_acts">
+     <div class="cut-h-l"><span class="cut-chev">${ic('right','s')}</span><div><h2>Акты и закрытие месяца</h2><div class="muted" style="margin-top:2px">${actsOpen?'По календарю из ГПР':`${ACTS.length} ${plural(ACTS.length,['акт','акта','актов'])} · ${money(actsSum)}`}</div></div></div>
+     <div class="cut-h-r"><span class="pill line">${ACTS.length}</span></div>
+    </button>
+    ${actsOpen?`<div class="divl">${ACTS.map(a=>`<div class="act" style="cursor:pointer" data-obj="${a.obj}" data-tab="plan"><div class="date"><b>${a.d}</b><span>${a.m}</span></div><div style="flex:1;min-width:0"><div style="font-weight:600">${a.t} ${ochip(a.obj)} ${a.pill?`<span class="pill acc">${a.pill}</span>`:''}</div><div class="muted sm">${a.s}</div></div><div class="num" style="font-weight:650;white-space:nowrap">${money(a.sum)}</div></div>`).join('')}</div>`:''}
    </section>
-   <section class="card">
-    <div class="card-h"><h2>Ждут вашего решения</h2></div>
-    <div class="divl">
+   <section class="card" id="card-dir-dec">
+    <button type="button" class="card-h cut-h ${decOpen?'open':''}" data-toggle-cut="dir_dec">
+     <div class="cut-h-l"><span class="cut-chev">${ic('right','s')}</span><div><h2>Ждут вашего решения</h2>${!decOpen?`<div class="muted" style="margin-top:2px">Договор ТОЦ у юриста · Великий камень (АПТ1)</div>`:''}</div></div>
+     <div class="cut-h-r"><span class="pill acc">2</span></div>
+    </button>
+    ${decOpen?`<div class="divl">
      <div class="feed click" data-obj="toc" data-tab="kp"><span class="fi">${ic('shield','s')}</span><div style="flex:1"><b>Договор ТОЦ у юриста</b><div class="muted sm">С 8 дек · ответ до 12 дек</div></div><span class="link">Открыть ${ic('right','xs')}</span></div>
      <div class="feed click" data-obj="k9" data-tab="kp"><span class="fi acc">${ic('spark','s')}</span><div style="flex:1"><b>Великий камень (АПТ1): просчёт готов к сверке</b><div class="muted sm">Проект 1702/25-1-АПТ1 (22 листа), ${logFor('k9').invs.length} счёта от прорабов</div></div><span class="link">Открыть ${ic('right','xs')}</span></div>
-    </div>
+    </div>`:''}
    </section>
   </div>
  </div>`;
@@ -1400,20 +1440,36 @@ function vObjects(){
  const objs=myObj();
  const contracts=objs.filter(o=>!o.lead).length,leads=objs.filter(o=>o.lead).length;
  const groups={};objs.forEach(o=>(groups[o.client]=groups[o.client]||[]).push(o));
+ const entries=Object.entries(groups);
+ CUTS.clients=CUTS.clients||{};
+ const isClientOpen=(c,idx)=>CUTS.clients[c]!=null?CUTS.clients[c]:(entries.length<=2||idx===0);
+ const allOpen=entries.every(([c],idx)=>isClientOpen(c,idx));
  const sub=isDir()?`${objs.length} ${plural(objs.length,['объект','объекта','объектов'])} · ${contracts} по договорам, ${leads} в просчёте`:`${objs.length} ${plural(objs.length,['объект','объекта','объектов'])} назначено вам`;
  return `
  <div class="ph"><div><h1>Объекты</h1><div class="sub">${sub}</div></div>
-  ${isDir()?`<button class="btn pri" id="btn-new-obj" data-sheet="newobj">${ic('plus')} Новый объект</button>`:''}</div>
- ${Object.entries(groups).map(([c,os])=>`
-  <section class="client"><div class="client-h"><h2>${esc(c)}</h2><span class="faint sm">${os.length} ${plural(os.length,['объект','объекта','объектов'])}</span></div>
-  <div class="card divl">${os.map(o=>{const pct=WORKS_BY_OBJ[o.id]?objPct(o.id):o.pct;const pl=WORKS_BY_OBJ[o.id]?objPlan(o.id):o.plan;return `
-   <article class="orow" data-obj="${o.id}">
-    <div class="on"><b>${esc(o.name)}</b><div class="meta">${esc(o.scope)}</div></div>
-    <div class="os">${stageBar(o,false)}<div class="stage-txt" style="margin-top:7px"><b style="color:var(--ink);font-weight:600">${PHASES[phaseOf(o.stage)].name}</b> · ${STAGES[o.stage-1]}</div></div>
-    <div class="onx">${esc(o.next)}</div>
-    <div class="oend">${o.lead?'<span class="pill acc">Новый</span>':pct!=null?`<span class="pill ${pct>=pl?'ok':'line'} num" title="Процентовка / план">${pct}%</span>`:''}<div class="avs">${av(o.eng)}${av(o.fm)}</div></div>
-    <span class="ochev">${ic('right','s')}</span>
-   </article>`}).join('')}</div></section>`).join('')}`;
+  <div class="row" style="gap:8px">${entries.length>1?`<button class="btn ghost sm" data-toggle-all-clients="${allOpen?'0':'1'}">${allOpen?'Свернуть все':'Развернуть все'}</button>`:''}${isDir()?`<button class="btn pri" id="btn-new-obj" data-sheet="newobj">${ic('plus')} Новый объект</button>`:''}</div></div>
+ ${entries.map(([c,os],idx)=>{
+  const open=isClientOpen(c,idx);
+  const prevNames=os.map(o=>o.name).join(', ');
+  const badge=os.some(o=>o.lead)?'<span class="pill acc">Новый</span>':`<span class="pill line">${PHASES[phaseOf(os[0].stage)].name}</span>`;
+  return `
+  <section class="client ${open?'open':''}">
+   <button type="button" class="client-h" data-toggle-client="${esc(c)}">
+    <span class="cut-chev">${ic('right','s')}</span>
+    <h2>${esc(c)}</h2>
+    <span class="faint sm">${os.length} ${plural(os.length,['объект','объекта','объектов'])}</span>
+    ${!open?`<span class="cprev"><span class="cprev-t hide-m">${esc(prevNames)}</span>${badge}</span>`:''}
+   </button>
+   ${open?`<div class="card divl">${os.map(o=>{const pct=WORKS_BY_OBJ[o.id]?objPct(o.id):o.pct;const pl=WORKS_BY_OBJ[o.id]?objPlan(o.id):o.plan;return `
+    <article class="orow" data-obj="${o.id}">
+     <div class="on"><b>${esc(o.name)}</b><div class="meta">${esc(o.scope)}</div></div>
+     <div class="os">${stageBar(o,false)}<div class="stage-txt" style="margin-top:7px"><b style="color:var(--ink);font-weight:600">${PHASES[phaseOf(o.stage)].name}</b> · ${STAGES[o.stage-1]}</div></div>
+     <div class="onx">${esc(o.next)}</div>
+     <div class="oend">${o.lead?'<span class="pill acc">Новый</span>':pct!=null?`<span class="pill ${pct>=pl?'ok':'line'} num" title="Процентовка / план">${pct}%</span>`:''}<div class="avs">${av(o.eng)}${av(o.fm)}</div></div>
+     <span class="ochev">${ic('right','s')}</span>
+    </article>`}).join('')}</div>`:''}
+  </section>`;
+ }).join('')}`;
 }
 
 /* ---------- object workspace ---------- */
@@ -1836,10 +1892,10 @@ function vTemplates(){
  const showRates=isDir()&&S.lib==='rates';
  return `
  <div class="ph"><div><h1>Библиотека</h1><div class="sub">${isDir()?'Шаблоны документов, справочник ставок ФОТ и наценки компании':'Рабочие шаблоны для редактирования и скачивания'}</div></div>
-  ${isDir()?(showRates?`<button class="btn pri" data-act="addrate">${ic('plus')} Добавить расценку</button>`:`<button class="btn pri" data-sheet="addtpl">${ic('upload')} Добавить шаблон</button>`):''}</div>
+  ${isDir()&&!showRates?`<button class="btn pri" data-sheet="addtpl">${ic('upload')} Добавить шаблон</button>`:''}</div>
  ${isDir()?`<div class="row" style="margin-bottom:18px"><div class="seg"><button class="${!showRates?'on':''}" data-lib="tpl">Шаблоны документов<span class="c">${list.length}</span></button><button class="${showRates?'on':''}" data-lib="rates">Ставки ФОТ и наценки<span class="c">${RATES.length}</span></button></div></div>`:''}
  ${showRates?libRatesView():`
-  <div class="g3">${list.map(t=>`<article class="card tpl"><div class="tt"><div class="file" style="border:0;padding:0;box-shadow:none"><div class="fx ${t.ext}">${t.ext.toUpperCase()}</div></div><div style="min-width:0"><b>${esc(t.name)}</b><span>${esc(t.desc)}</span></div></div>
+  <div class="g3">${list.map(t=>`<article class="card tpl"><div class="tt"><div class="fx ${t.ext}">${t.ext.toUpperCase()}</div><div class="tmeta"><b>${esc(t.name)}</b><span>${esc(t.desc)}</span></div></div>
    <div class="tb"><span class="faint xs" style="flex:1">${esc(t.used)}</span><button class="btn sm" data-open-tpl-ed="${t.id}">${ic('pen')} Править</button><button class="btn sm ghost" data-prev="${t.id}" aria-label="Просмотр">${ic('eye')}</button><button class="btn sm ghost" data-dl="${t.id}" aria-label="Скачать">${ic('download')}</button></div></article>`).join('')}</div>`}`;
 }
 function libRatesView(){
@@ -1857,6 +1913,7 @@ function libRatesView(){
    <div class="tscroll"><table class="tbl" style="min-width:540px"><thead><tr><th>Вид работ</th><th style="width:90px">Ед.</th><th class="r" style="width:130px">Бригаде, BYN</th><th class="r" style="width:130px">Клиенту, BYN</th><th style="width:42px"></th></tr></thead><tbody>
    ${RATES.map((r,i)=>`<tr><td><input class="inp" style="height:32px;border-color:transparent;background:transparent;padding:0 6px" data-rate-w="${i}" value="${esc(r.w)}" placeholder="Название работы"></td><td><input class="inp" style="height:32px;border-color:transparent;background:transparent;padding:0 6px" data-rate-u="${i}" value="${esc(r.u)}" placeholder="ед."></td><td class="r"><input class="cell" data-rate="${i}" value="${nf2.format(r.c)}" inputmode="decimal" aria-label="Ставка ${esc(r.w)}"></td><td class="r" id="rp${i}" style="font-weight:600">${nf2.format(r.c*MARKUPS.work)}</td><td><button class="ed-del" data-del-rate="${i}" aria-label="Удалить">${ic('x','xs')}</button></td></tr>`).join('')}
    </tbody></table></div>
+   <div class="tbl-foot"><button class="btn sm pri" id="btn-add-rate" data-act="addrate">${ic('plus')} Добавить расценку</button><span class="muted xs">${RATES.length} ${plural(RATES.length,['позиция','позиции','позиций'])}</span></div>
   </section>
  </div>`;
 }
@@ -2499,9 +2556,23 @@ document.addEventListener('drop',e=>{
 });
 
 document.addEventListener('click',e=>{
- const el=e.target.closest('[data-go],[data-go-rates],[data-go-topic],[data-obj],[data-tab],[data-act],[data-role],[data-scen],[data-src],[data-dt],[data-tday],[data-prev],[data-pdf-prev],[data-inv-prev],[data-photo-prev],[data-tp],[data-scroll-topics],[data-sheet],[data-dl],[data-dl-obj-kp],[data-dl-obj-gpr],[data-dl-obj-tabel],[data-lib],[data-ed-kind],[data-open-ed],[data-open-tpl-ed],[data-ed-add],[data-ed-del],[data-del-rate],[data-bot-act],[data-attach],[data-file-pick],[data-attach-proj],[data-attach-multi],[data-toggle-scope],[data-reqkind],[data-wk],[data-wstep],[data-tour-open],[data-tour-start],[data-tour-close],[data-tour-next],[data-tour-end]');
+ const el=e.target.closest('[data-go],[data-go-rates],[data-go-topic],[data-obj],[data-tab],[data-act],[data-role],[data-scen],[data-src],[data-dt],[data-tday],[data-prev],[data-pdf-prev],[data-inv-prev],[data-photo-prev],[data-tp],[data-scroll-topics],[data-sheet],[data-dl],[data-dl-obj-kp],[data-dl-obj-gpr],[data-dl-obj-tabel],[data-lib],[data-ed-kind],[data-open-ed],[data-open-tpl-ed],[data-ed-add],[data-ed-del],[data-del-rate],[data-bot-act],[data-attach],[data-file-pick],[data-attach-proj],[data-attach-multi],[data-toggle-scope],[data-toggle-cut],[data-toggle-client],[data-toggle-all-clients],[data-reqkind],[data-wk],[data-wstep],[data-tour-open],[data-tour-start],[data-tour-close],[data-tour-next],[data-tour-end]');
  if(!el)return;
  const d=el.dataset;
+ if(d.toggleCut){CUTS[d.toggleCut]=!CUTS[d.toggleCut];render();clearFocus(el);return}
+ if(d.toggleClient){
+  const objs=myObj();const keys=[];objs.forEach(o=>{if(!keys.includes(o.client))keys.push(o.client)});
+  CUTS.clients=CUTS.clients||{};
+  const idx=keys.indexOf(d.toggleClient);
+  const cur=CUTS.clients[d.toggleClient]!=null?CUTS.clients[d.toggleClient]:(keys.length<=2||idx===0);
+  CUTS.clients[d.toggleClient]=!cur;
+  render();clearFocus(el);return;
+ }
+ if(d.toggleAllClients!=null){
+  const open=d.toggleAllClients==='1';
+  CUTS.clients={};myObj().forEach(o=>{CUTS.clients[o.client]=open});
+  render();clearFocus(el);return;
+ }
  if(d.tourOpen){S.fab=false;render();openTourPicker();clearFocus(el);return}
  if(d.tourClose){document.getElementById('tour-dialog').close();clearFocus(el);return}
  if(d.tourStart){startTour(d.tourStart);clearFocus(el);return}
