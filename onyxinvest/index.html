@@ -1284,7 +1284,7 @@ function homeDirector(date){
     <div class="divl">${pays.length?pays.map(payRow).join(''):`<div class="empty">${ic('check')} Все счета оплачены</div>`}</div>
     ${open.length?`<div class="sumline"><span class="muted">К оплате</span><b class="num">${money(total)}</b></div>`:''}
    </section>
-   <section class="card">
+   <section class="card" id="card-dir-feed">
     <div class="card-h"><h2>События на объектах</h2><span class="muted">лента</span></div>
     <div class="divl">${FEED.slice(0,5).map(f=>`<div class="feed"><span class="fi ${f.c}">${ic(f.ic,'s')}</span><div><b>${esc(f.h)}</b> ${esc(f.t)}<div class="muted sm">${esc(f.m)}</div></div></div>`).join('')}</div>
    </section>
@@ -1382,7 +1382,7 @@ function homeForeman(date){
    </section>
   </div>
   <div class="stack">
-   <section class="card">
+   <section class="card" id="card-fm-quick">
     <div class="card-h"><h2>Быстрые действия</h2></div>
     <div class="card-b" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
      ${[['req','file','Заявка на материалы','по счёту поставщика'],['pay','card','Задача на оплату','через гл. инженера'],['log','mic','Логистика и аренда','добавить в просчёт'],['fail','book','Записать проёб','ошибка на объекте']].map(a=>`<button class="src" data-sheet="${a[0]}"><span class="srcico ${a[0]==='log'?'ai':''}">${ic(a[1],'s')}</span><b style="font-weight:620">${a[2]}</b><span class="sb">${a[3]}</span></button>`).join('')}
@@ -1553,7 +1553,8 @@ function kpLimited(o,state){
   ${state!=='signed'?`<section class="card"><div class="card-h"><h2>Файлы проекта</h2></div><div class="card-b">${fileRow('pdf',o.pdfName||'Проект.pdf',o.pdfMeta||'Спецификация и чертежи','','kp','',o.id)}</div></section>`:''}
   <section class="card"><div class="card-h"><div><h2>Данные для просчёта</h2><div class="muted" style="margin-top:2px">Прикрепите счета поставщиков и укажите логистику — они попадут в расчёт КП</div></div></div>
    <div class="card-b">
-    <div class="drop ${attList.length?'attached':''}" style="margin-bottom:10px" data-attach-multi="kplim_list_${o.id}" data-fname="Счёт_поставщика_${o.short}_${attList.length+1}.pdf">${ic(attList.length?'check':'upload')}<div><b style="color:var(--ink);font-weight:600">${attList.length?`Прикреплено файлов: ${attList.length} (нажмите, чтобы добавить ещё)`:'Прикрепить счёт поставщика'}</b><div class="sm">${attList.length?attList.join(', '):'Фото или PDF из Viber / Telegram / почты'}</div></div></div>
+    <div class="drop ${attList.length?'attached':''}" id="drop-kplim-inv" style="margin-bottom:6px" data-file-pick="kplim_list_${o.id}" data-multi="1">${ic(attList.length?'check':'upload')}<div><b style="color:var(--ink);font-weight:600">${attList.length?`Прикреплено файлов: ${attList.length} (нажмите, чтобы добавить ещё)`:'Выбрать счёт поставщика (PDF / фото)'}</b><div class="sm">${attList.length?attList.join(', '):'Выберите файл с компьютера или перетащите сюда'}</div></div></div>
+    <div class="drop-row" style="margin-bottom:14px"><button type="button" class="drop-sub" data-attach-multi="kplim_list_${o.id}">или подставить пример счёта поставщика (.pdf)</button></div>
     <div class="g2e" style="margin-bottom:14px">
      <div class="field" style="margin:0"><label>Логистика · топливо, подъёмники, грузовики</label><div class="taw"><textarea class="ta" id="kplim-log" style="min-height:76px" placeholder="Например: газель 4 рейса по 180, топливо ~250, подъёмник 2 нед"></textarea><button class="mic" data-act="dictate" data-target="kplim-log" title="Надиктовать">${ic('mic','s')}</button></div></div>
      <div class="field" style="margin:0"><label>Аренда оборудования</label><div class="taw"><textarea class="ta" id="kplim-rent" style="min-height:76px" placeholder="Леса, лестницы, инструмент…"></textarea><button class="mic" data-act="dictate" data-target="kplim-rent" title="Надиктовать">${ic('mic','s')}</button></div></div>
@@ -1607,7 +1608,7 @@ function actCalendar(o,g){
  const {mTot}=gprTotals(g);
  const d=isDir();
  const stList=o.id==='mfc56'?[['Оплачен 5 дек','ok'],['Выставить','cur'],['Оплата ~15 фев',''],['Оплата 10 апр','warn'],['Оплата ~15 апр','']]:g.months.map((_,i)=>i===g.cur?['Текущий','cur']:['По графику','']);
- return `<section class="card"><div class="card-h"><div><h2>${d?'План поступлений и календарь актов':'Календарь актов'}</h2><div class="muted" style="margin-top:2px">Строится из ГПР автоматически</div></div></div>
+ return `<section class="card" id="card-act-cal"><div class="card-h"><div><h2>${d?'План поступлений и календарь актов':'Календарь актов'}</h2><div class="muted" style="margin-top:2px">Строится из ГПР автоматически</div></div></div>
   <div class="card-b"><div class="acal">${g.months.map((mn,i)=>{const st=stList[i]||['По графику',''];const sh=mn.split(' ')[0];return `<div class="m ${st[1]==='cur'?'cur':''} ${d&&st[1]==='warn'?'warn':''}"><b>${esc(sh)}</b><span class="muted">Акт 25 ${esc(monGen(mn))}</span>${d?`<span class="v">${nf0.format(mTot[i]||0)}</span><span class="${st[1]==='ok'?'':'muted'}" style="${st[1]==='ok'?'color:var(--green)':st[1]==='warn'?'color:var(--red);font-weight:600':''}">${st[0]}</span>`:''}</div>`}).join('')}</div></div></section>`;
 }
 function brigades(o,g){
@@ -1682,8 +1683,8 @@ function tabProgress(o){
     <div class="pb">${editable?`<div class="rwrap"><input type="range" min="0" max="100" value="${f}" data-w="${o.id}|${i}" style="--v:${f}%" aria-label="${esc(w.n)}"><u style="left:calc(${wp}% - 1px)"></u></div>`:`<div class="pbar"><i class="${f<wp-5?'lag':''}" style="width:${f}%"></i><u style="left:${wp}%"></u></div>`}</div>
     <div class="pval">${editable?`<span class="pstep"><button type="button" data-wstep="${o.id}|${i}|-1" aria-label="Меньше">−</button><b id="pv${i}" style="min-width:34px;text-align:center">${f}%</b><button type="button" data-wstep="${o.id}|${i}|1" aria-label="Больше">+</button></span>`:`<b>${f}%</b>`} <span class="muted">/ ${wp}%</span></div></div>`}).join('')}</div>
    <div class="card-b" style="border-top:1px solid var(--line-soft)">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3>Фото выполненных работ (${phs.length})</h3>${editable?`<button class="btn sm" data-act="addphoto" data-id="${o.id}">${ic('camera')} Добавить фото</button>`:''}</div>
-    <div class="gal">${phs.map((p,i)=>`<div class="ph-t" data-photo-prev="${esc(o.name+' · '+p)}" data-photo-idx="${i%6}" style="background:linear-gradient(${140+i*17}deg,${bgA[i%6]},${bgB[i%6]})">${scene(i%6)}<span>${esc(p)}</span></div>`).join('')}</div>
+    <div class="row" style="justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px"><h3>Фото выполненных работ (${phs.length})</h3>${editable?`<div class="row" style="gap:6px"><button class="btn sm" id="btn-add-photo" data-act="addphoto" data-id="${o.id}">${ic('camera')} Добавить фото</button><button class="btn ghost sm" data-file-pick="photo_${o.id}" data-photo-obj="${o.id}">${ic('upload')} С диска</button></div>`:''}</div>
+    <div class="gal">${phs.map((p,i)=>{const isObj=typeof p==='object';const lbl=isObj?p.t:p;const img=isObj&&p.img;return `<div class="ph-t" data-photo-prev="${esc(o.name+' · '+lbl)}" data-photo-idx="${i%6}" ${img?`data-photo-img="${esc(img)}"`:''} style="background:${img?`url('${esc(img)}') center/cover`:`linear-gradient(${140+i*17}deg,${bgA[i%6]},${bgB[i%6]})`}">${img?'':scene(i%6)}<span>${esc(lbl)}</span></div>`}).join('')}</div>
     ${pr.comments.length?`<div class="stack" style="gap:6px;margin-top:12px">${pr.comments.map(c=>`<div class="cmt-box"><b>${esc(c.by)}</b> <span class="muted xs">${esc(c.when)}</span><div style="margin-top:3px">${esc(c.txt)}</div></div>`).join('')}</div>`:''}
     <div class="lockline" style="margin-top:14px">${ic('lock','s')}<span>${editable?'После сдачи процентовку и фото нельзя изменить задним числом. Корректировки оформляются допом.':'Недели 47–'+(pr.submitted?'50':'49')+' зафиксированы — правка задним числом закрыта.'}</span></div>
     ${editable?(CONFIRM_SUBMIT===o.id?`<div class="row" style="justify-content:flex-end;margin-top:14px;gap:8px;flex-wrap:wrap"><span class="muted sm">Точно сдать неделю 50? После сдачи правки закрыты.</span><button class="btn sm" data-act="submitcancel">Отмена</button><button class="btn pri" id="btn-submit-confirm" data-act="submitproc" data-id="${o.id}">${ic('check')} Да, сдать и зафиксировать</button></div>`:`<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn pri lg" id="btn-submit-proc" data-act="submitask" data-id="${o.id}">${ic('check')} Сдать процентовку</button></div>`):''}
@@ -1789,7 +1790,7 @@ function vFinance(){
     <div class="sm" style="margin-top:8px;color:var(--ink-2)">Варианты закрытия: выставить акт 5.3 за февраль до 20 февраля или перенести закупку чугуна для 27 Паркинга на апрель.</div></div></div>`:`<div class="okbox">${ic('check')}<span>Кассовых разрывов в прогнозе нет · минимальный остаток на счёте — март, +${nf0.format(cash[3].bal)} BYN</span></div>`}
    <details><summary class="more" style="padding-left:0">${ic('down','s')} Таблица по месяцам (с остатком на счёте)</summary><div class="tscroll"><table class="tbl" style="min-width:500px"><thead><tr><th>Месяц</th><th class="r">Поступления</th><th class="r">Расходы</th><th class="r">Итог месяца</th><th class="r">Остаток на счёте</th></tr></thead><tbody>${cash.map(c=>`<tr><td>${c.m}</td><td class="r">${nf0.format(c.i)}</td><td class="r">${nf0.format(c.o)}</td><td class="r" style="${c.net<0?'color:var(--red)':''}">${sgn(c.net)}</td><td class="r" style="font-weight:650;${c.bal<0?'color:var(--red)':''}">${sgn(c.bal)}</td></tr>`).join('')}</tbody></table></div></details>
    </div></section>
-  <section class="card"><div class="card-h"><h2>По объектам</h2><span class="muted">BYN · нажмите на строку для разбора</span></div>
+  <section class="card" id="card-fin-port"><div class="card-h"><h2>По объектам</h2><span class="muted">BYN · нажмите на строку для разбора</span></div>
    <div class="tscroll"><table class="tbl port" style="min-width:820px"><thead><tr><th>Объект</th><th class="hide-m">Заказчик</th><th class="r hide-m">Договор</th><th class="r hide-m">Выставлено</th><th class="r hide-m">Получено</th><th class="r hide-m">Себест. факт</th><th class="r">Маржа план</th><th class="r">Март</th></tr></thead><tbody>
    ${PORT.map(p=>{const o=byId(p.id);const m=gapOn()?p.mar:(p.id==='mfc56'?-1200:p.mar);const fc=p.cost+extraPaidFor(p.id);return `<tr style="cursor:pointer" data-obj="${o.id}" data-tab="fin"><td style="font-weight:580">${esc(o.name)}</td><td class="muted hide-m">${esc(o.client)}</td><td class="r hide-m">${nf0.format(p.dog)}</td><td class="r hide-m">${p.act?nf0.format(p.act):'—'}</td><td class="r hide-m">${p.got?nf0.format(p.got):'—'}</td><td class="r hide-m">${fc?nf0.format(fc):'—'}</td><td class="r">${p.mg}%</td><td class="r" style="font-weight:600;${m<0?'color:var(--red)':''}">${m?sgn(m):'0'}</td></tr>`}).join('')}
    <tr class="tot"><td>Итого</td><td class="hide-m"></td><td class="r hide-m">${nf0.format(totDog)}</td><td class="r hide-m">${nf0.format(totAct)}</td><td class="r hide-m">${nf0.format(totGot)}</td><td class="r hide-m">${nf0.format(totCost)}</td><td class="r">34%</td><td class="r" style="${gapOn()?'color:var(--red)':''}">${sgn(PORT.reduce((a,p)=>a+(gapOn()?p.mar:(p.id==='mfc56'?-1200:p.mar)),0))}</td></tr>
@@ -1918,7 +1919,7 @@ function modalHTML(){
  }
  return `<div class="dh"><h2 style="flex:1">${esc(md.title||'Фото с объекта')}</h2><button class="btn ghost sm" data-act="close" aria-label="Закрыть">${ic('x')}</button></div>
   <div class="db" style="background:var(--bg);display:flex;align-items:center;justify-content:center">
-   <div style="width:100%;aspect-ratio:4/3;border-radius:12px;background:linear-gradient(145deg,#D9D3C7,#918775);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:18px;color:#fff;font-weight:600">${scene(md.idx??2)}<span style="position:relative;z-index:2;background:rgba(20,21,19,.55);padding:6px 12px;border-radius:8px">${esc(md.title||'Фото')} · 10 дек 2026</span></div>
+   <div style="width:100%;aspect-ratio:4/3;border-radius:12px;background:${md.img?`url('${esc(md.img)}') center/cover`:'linear-gradient(145deg,#D9D3C7,#918775)'};position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:18px;color:#fff;font-weight:600">${md.img?'':scene(md.idx??2)}<span style="position:relative;z-index:2;background:rgba(20,21,19,.55);padding:6px 12px;border-radius:8px">${esc(md.title||'Фото')} · 10 дек 2026</span></div>
   </div>
   <div class="df"><button class="btn pri" data-act="close">Закрыть</button></div>`;
 }
@@ -2124,7 +2125,7 @@ function sheetHTML(k){
  const attReq=ATTACHED['sheet_'+k];
  const clients=[...new Set(OBJ.map(o=>o.client))];
  const T={
-  req:['Заявка на материалы',`${objSel}<div class="field"><label>Счёт поставщика</label><div class="drop ${attReq?'attached':''}" data-attach="sheet_req" data-fname="Счёт_поставщика_10-12.pdf">${ic(attReq?'check':'upload')}<div><b style="color:var(--ink);font-weight:600">${attReq||'Фото или PDF счёта'}</b><div class="sm">${attReq?'Файл прикреплён':'Нажмите, чтобы прикрепить из Viber / Telegram'}</div></div></div></div><div class="field"><label>Материал</label><input class="inp" id="f1" placeholder="Например, Труба ПП д25 в изоляции"></div><div class="field"><label>Поставщик и номер счёта</label><input class="inp" id="f4" placeholder="Например, АкваТерм · счёт № 412"></div><div class="g2e" style="gap:10px"><div class="field"><label>Кол-во</label><input class="inp" id="f2" placeholder="30 м.п."></div><div class="field"><label>Сумма по счёту, BYN</label><input class="inp" id="f3" placeholder="1 240" inputmode="decimal"></div></div><div class="g2e" style="gap:10px"><div class="field"><label>Нужно на объекте к</label><input class="inp" id="f5" placeholder="15 дек"></div><div class="field"><label>Тип закупки</label><div class="seg"><button type="button" class="${REQ_KIND==='extra'?'on':''}" data-reqkind="extra">Допзакупка</button><button type="button" class="${REQ_KIND==='plan'?'on':''}" data-reqkind="plan">План</button></div></div></div>`,'Отправить инженеру'],
+  req:['Заявка на материалы',`${objSel}<div class="field"><label>Счёт поставщика</label><div class="drop ${attReq?'attached':''}" id="drop-req-inv" data-file-pick="sheet_req">${ic(attReq?'check':'upload')}<div><b style="color:var(--ink);font-weight:600">${attReq||'Выбрать фото или PDF счёта'}</b><div class="sm">${attReq?'Файл прикреплён':'Выберите файл с компьютера или перетащите сюда'}</div></div></div><div class="drop-row"><button type="button" class="drop-sub" id="btn-sample-inv" data-attach="sheet_req" data-fname="Счёт_Сантехкомплект_1288.pdf">или подставить пример счёта (.pdf)</button></div></div><div class="field"><label>Материал</label><input class="inp" id="f1" placeholder="Например, Труба ПП д25 в изоляции"></div><div class="field"><label>Поставщик и номер счёта</label><input class="inp" id="f4" placeholder="Например, АкваТерм · счёт № 412"></div><div class="g2e" style="gap:10px"><div class="field"><label>Кол-во</label><input class="inp" id="f2" placeholder="30 м.п."></div><div class="field"><label>Сумма по счёту, BYN</label><input class="inp" id="f3" placeholder="1 240" inputmode="decimal"></div></div><div class="g2e" style="gap:10px"><div class="field"><label>Нужно на объекте к</label><input class="inp" id="f5" placeholder="15 дек"></div><div class="field"><label>Тип закупки</label><div class="seg"><button type="button" class="${REQ_KIND==='extra'?'on':''}" data-reqkind="extra">Допзакупка</button><button type="button" class="${REQ_KIND==='plan'?'on':''}" data-reqkind="plan">План</button></div></div></div>`,'Отправить инженеру'],
   pay:['Задача на оплату',`${objSel}<div class="field"><label>Что оплатить</label><input class="inp" id="f1" placeholder="Например, Аренда лесов 40 м² на месяц"></div><div class="field"><label>Сумма, BYN</label><input class="inp" id="f3" placeholder="640" inputmode="decimal"></div><div class="field"><label>Счёт</label><div class="drop ${attReq?'attached':''}" data-attach="sheet_pay" data-fname="Счёт_аренда_лесов.pdf">${ic(attReq?'check':'clip')}<div class="sm">${attReq||'Нажмите, чтобы прикрепить счёт'}</div></div></div>`,'Отправить на проверку'],
   log:['Логистика и аренда',`${objSel}<div class="field"><label>Надиктуйте или напишите как есть</label><div class="taw"><textarea class="ta" id="f1" style="min-height:110px" placeholder="Например: газель 4 рейса по 180, топливо ~250, подъёмник 2 нед"></textarea><button type="button" class="mic" data-act="dictate" data-target="f1" aria-label="Надиктовать">${ic('mic','s')}</button></div></div>`,'Сохранить в просчёт'],
   fail:['Записать проёб',`${objSel}<div class="field"><label>Что случилось — коротко</label><input class="inp" id="f1" placeholder="Например, не заказали переходы д100/80"></div><div class="field"><label>Суть и как не повторить</label><div class="taw"><textarea class="ta" id="f2" placeholder="Что произошло и что делать в следующий раз"></textarea><button type="button" class="mic" data-act="dictate" data-target="f2" aria-label="Надиктовать">${ic('mic','s')}</button></div></div>`,'Записать'],
@@ -2139,65 +2140,76 @@ function sheetHTML(k){
 const TOURS=[
  {
   id:'new_obj_e2e',ic:'spark',title:'Новый объект: от загрузки PDF до КП и ГПР',
-  sub:'Полный цикл: создание объекта с загрузкой PDF → просчёт ИИ → счета прораба → редактор КП → договор → ГПР инженера',
-  route:'Директор → Прораб → Директор → Гл. инженер · 10 шагов',
+  sub:'Полный цикл: PDF-проект → 3 источника просчёта → счета прораба → редактор КП → договор → ГПР и календарь актов',
+  route:'Директор → Прораб → Директор → Гл. инженер · 12 шагов',
   steps:[
-   {type:'intro',title:'Новый объект: от PDF до ГПР',body:'Пройдём полный сквозной путь нового заказа с нуля: Директор создаёт объект и загружает PDF-проект с компьютера (или пример), ИИ формирует просчёт, Прораб добавляет счета и логистику, Директор правит КП в редакторе и подписывает договор, а Главный инженер утверждает ГПР.',role:'director'},
-   {type:'action',role:'director',v:'objects',sel:'#btn-new-obj',wait:'sheet_newobj',title:'Шаг 1 · Создать новый объект',body:'Нажмите «+ Новый объект», чтобы завести заказчика и загрузить проектную документацию.'},
-   {type:'action',role:'director',sel:'#drop-newobj-pdf',altSel:'#btn-sample-pdf',wait:'pdf_attached',title:'Шаг 2 · Загрузить проект PDF',body:'Нажмите на зону загрузки, чтобы выбрать реальный PDF-файл со своего компьютера (или нажмите «подставить пример PDF» ниже).',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2');if(f1&&!f1.value.trim())f1.value='ООО «БелЛогистик»';if(f2&&!f2.value.trim())f2.value='Складской блок Б · ОВиК и АПТ';const b=document.getElementById('btn-sample-pdf');if(b)b.click()}},
-   {type:'action',role:'director',sel:'#btn-sheet-ok',wait:'obj_created',title:'Шаг 3 · Сохранить и перейти к просчёту',body:'Укажите заказчика и название объекта (если ещё не ввели) и нажмите «Создать объект» — он сразу откроется на этапе просчёта.',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2');if(f1&&!f1.value.trim())f1.value='ООО «БелЛогистик»';if(f2&&!f2.value.trim())f2.value='Складской блок Б · ОВиК и АПТ';const b=document.getElementById('btn-sheet-ok');if(b)b.click()}},
-   {type:'action',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-ai-calc',wait:'aicalc',title:'Шаг 4 · Сформировать просчёт ИИ по PDF',body:'Нажмите «Сформировать просчёт ИИ» — система извлечёт перечень работ и объёмы из загруженного PDF и подставит ставки из Библиотеки.'},
-   {type:'handoff',title:'Переключаемся на Прораба',body:'Черновик ИИ готов. Теперь прораб Илья Серов видит новый объект и добавляет в просчёт счета поставщиков и логистику.',role:'foreman'},
-   {type:'action',role:'foreman',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-send-kplim',wait:'kplim_sent',title:'Шаг 5 · Прораб передаёт счета и логистику',body:'При желании прикрепите счёт или нажмите микрофон диктовки, затем нажмите «Отправить в просчёт» — данные уйдут Директору.',onNext:()=>{const lt=document.getElementById('kplim-log'),rt=document.getElementById('kplim-rent');if(lt&&!lt.value.trim())lt.value='Газель 4 рейса по 180, топливо ~250, подъёмник 2 нед.';if(rt&&!rt.value.trim())rt.value='Леса 40 м² на месяц.';const b=document.getElementById('btn-send-kplim');if(b)b.click()}},
-   {type:'handoff',title:'Возвращаемся к Директору',body:'Прораб передал логистику и счета. Директор открывает встроенный редактор ведомости, проверяет маржу и подписывает договор.',role:'director'},
-   {type:'action',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-open-kp-ed',wait:'ed_open',title:'Шаг 6 · Встроенный редактор ведомости КП',body:'Нажмите «Открыть таблицу в редакторе» — здесь живые формулы ×2 на ФОТ, +30% на материалы и НДС 20%.'},
-   {type:'action',role:'director',sel:'#btn-ed-save',wait:'ed_save',title:'Шаг 7 · Сохранить правки ведомости',body:'Измените любое количество или цену в ячейках и нажмите «Сохранить изменения» — итог КП пересчитается.'},
-   {type:'action',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-sign-contract',wait:'contract_signed',title:'Шаг 8 · Подписать договор и передать в ГПР',body:'Можете скачать готовое КП (.xlsx), а затем нажмите «Подписать договор → к ГПР» — объект перейдёт в этап подготовки и появится в финансах.'},
-   {type:'handoff',title:'Переключаемся на Главного инженера',body:'Договор подписан! Теперь Павел Морозов формирует и утверждает График производства работ (ГПР) по новому объекту.',role:'engineer'},
-   {type:'action',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#btn-gpr-ai',wait:'gprai',title:'Шаг 9 · Черновик ГПР по договору',body:'Нажмите «Черновик ИИ» — система разобьёт сумму подписанного договора по месяцам и сразу построит календарь актов.'},
-   {type:'action',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#btn-gpr-approve',wait:'gprapprove',title:'Шаг 10 · Утвердить ГПР объекта',body:'Нажмите «Утвердить ГПР» — график зафиксирован, объект полностью готов к выходу бригад!'},
+   {type:'intro',title:'Новый объект: от PDF до ГПР',body:'Пройдём полный сквозной путь нового заказа с нуля: Директор создаёт объект и загружает PDF-проект, ИИ формирует просчёт, Прораб добавляет счета и логистику, Директор правит КП в редакторе и подписывает договор, а Главный инженер утверждает ГПР и календарь актов.',role:'director'},
+   {type:'action',role:'director',v:'objects',sel:'#btn-new-obj',wait:'sheet_newobj',title:'Шаг 1 · Создать новый объект',body:'Нажмите «+ Новый объект» в списке объектов по заказчикам, чтобы завести новый запрос.'},
+   {type:'action',role:'director',sel:'#drop-newobj-pdf',altSel:'#btn-sample-pdf',wait:'pdf_attached',title:'Шаг 2 · Загрузить проект PDF',body:'Выберите реальный PDF-файл со своего компьютера (или нажмите «подставить пример PDF» ниже).',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2');if(f1&&!f1.value.trim())f1.value='ООО «БелЛогистик»';if(f2&&!f2.value.trim())f2.value='Складской блок Б · ОВиК и АПТ';const b=document.getElementById('btn-sample-pdf');if(b)b.click()}},
+   {type:'action',role:'director',sel:'#btn-sheet-ok',wait:'obj_created',title:'Шаг 3 · Сохранить и перейти к просчёту',body:'Нажмите «Создать объект» — карточка сразу откроется на этапе 1 «Просчёт и КП» с привязанным PDF.',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2');if(f1&&!f1.value.trim())f1.value='ООО «БелЛогистик»';if(f2&&!f2.value.trim())f2.value='Складской блок Б · ОВиК и АПТ';const b=document.getElementById('btn-sheet-ok');if(b)b.click()}},
+   {type:'action',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-ai-calc',wait:'aicalc',title:'Шаг 4 · Сформировать просчёт ИИ по PDF',body:'Нажмите «Сформировать просчёт ИИ» — система извлечёт работы и объёмы из PDF по ставкам из Библиотеки.'},
+   {type:'spot',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#card-kp-src',title:'Шаг 5 · Обзор: 3 источника в одной таблице',body:'Здесь рядом сведены ИИ, правки Директора и данные Прорабов. Расхождения подсвечиваются значком «≠», а ставки берутся из раздела «Библиотека».'},
+   {type:'handoff',title:'Переключаемся на Прораба',body:'Черновик ИИ готов. Прораб Илья Серов видит новый объект (без маржи и цен КП) и добавляет счета поставщиков и логистику.',role:'foreman'},
+   {type:'action',role:'foreman',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-send-kplim',wait:'kplim_sent',title:'Шаг 6 · Прораб передаёт счета и логистику',body:'Можете прикрепить реальный PDF счёта или нажать микрофон диктовки, затем нажмите «Отправить в просчёт».',onNext:()=>{const lt=document.getElementById('kplim-log'),rt=document.getElementById('kplim-rent');if(lt&&!lt.value.trim())lt.value='Газель 4 рейса по 180, топливо ~250, подъёмник 2 нед.';if(rt&&!rt.value.trim())rt.value='Леса 40 м² на месяц.';const b=document.getElementById('btn-send-kplim');if(b)b.click()}},
+   {type:'handoff',title:'Возвращаемся к Директору',body:'Логистика и счета прораба уже в просчёте. Директор открывает встроенный редактор ведомости и фиксирует итоговую сумму КП.',role:'director'},
+   {type:'action',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-open-kp-ed',wait:'ed_open',title:'Шаг 7 · Встроенный редактор ведомости КП',body:'Нажмите «Открыть таблицу в редакторе» — откроется таблица с живыми формулами ×2 на ФОТ, +30% на материалы и НДС 20%.'},
+   {type:'action',role:'director',sel:'#btn-ed-save',wait:'ed_save',title:'Шаг 8 · Сохранить правки ведомости',body:'Измените любое количество или цену прямо в ячейках и нажмите «Сохранить изменения» — итог КП пересчитается.'},
+   {type:'action',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-sign-contract',wait:'contract_signed',title:'Шаг 9 · КП, выгрузка .xlsx и договор',body:'Кнопка выше выгружает готовое КП в Excel. Нажмите «Подписать договор → к ГПР» — объект перейдёт на этап подготовки и попадёт в Финансы компании.'},
+   {type:'handoff',title:'Переключаемся на Главного инженера',body:'Договор подписан! Павел Морозов формирует и утверждает График производства работ (ГПР) по новому объекту.',role:'engineer'},
+   {type:'action',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#btn-gpr-ai',wait:'gprai',title:'Шаг 10 · Черновик ГПР по договору',body:'Нажмите «Черновик ИИ» — система разобьёт сумму подписанного договора на 5 месяцев.'},
+   {type:'action',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#btn-gpr-approve',wait:'gprapprove',title:'Шаг 11 · Утвердить ГПР объекта',body:'Нажмите «Утвердить ГПР» — график зафиксирован для прорабов и Директора.'},
+   {type:'spot',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#card-act-cal',title:'Шаг 12 · Обзор: Календарь актов и бригады',body:'Из утверждённого ГПР автоматически построился календарь ежемесячных актов (а Директор в этом блоке дополнительно видит план поступлений по месяцам).'},
   ]
  },
  {
-  id:'mat_chain',ic:'truck',title:'Закупка материала: от заявки до зелёной строки',
-  sub:'Сквозной цикл: прораб создаёт заявку по счёту → гл. инженер проверяет → Директор оплачивает → приёмка на объекте',
-  route:'Прораб → Гл. инженер → Директор → Прораб · 5 шагов',
+  id:'mat_chain',ic:'truck',title:'Закупка материала: от счёта прораба до зелёной строки',
+  sub:'Сквозной цикл: прораб загружает счёт и создаёт заявку → гл. инженер проверяет → Директор оплачивает → приёмка и зелёная строка на объекте',
+  route:'Прораб → Гл. инженер → Директор → Прораб · 8 шагов',
   steps:[
-   {type:'intro',title:'Закупка материала с нуля',body:'Прораб создаёт новую заявку на материал по счёту поставщика, Главный инженер проверяет её, Директор оплачивает, а Прораб отмечает приёмку — строка становится зелёной у всех.',role:'foreman'},
-   {type:'action',role:'foreman',v:'home',sel:'[data-sheet="req"]',wait:'sheet_req',title:'Шаг 1 · Прораб создаёт заявку',body:'Нажмите «Заявка на материалы» в блоке быстрых действий.'},
-   {type:'action',role:'foreman',sel:'#btn-sheet-ok',wait:'mat_created',title:'Шаг 2 · Прикрепить счёт и отправить инженеру',body:'Заполните материал и сумму (или нажмите «Далее →» для автозаполнения) и отправьте заявку главному инженеру.',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2'),f3=document.getElementById('f3'),f4=document.getElementById('f4');if(f1&&!f1.value.trim())f1.value='Клапан обратный фланцевый Ду100';if(f2&&!f2.value.trim())f2.value='6 шт';if(f3&&!f3.value.trim())f3.value='2 460';if(f4&&!f4.value.trim())f4.value='Сантехкомплект · счёт № 1288';const b=document.getElementById('btn-sheet-ok');if(b)b.click()}},
-   {type:'handoff',title:'Переключаемся на Главного инженера',body:'Новая заявка прораба сразу попала в очередь проверки Павла Морозова.',role:'engineer'},
-   {type:'action',role:'engineer',v:'home',sel:()=>`[data-act="verify"][data-id="${TOUR.ctx.matId||'m6'}"]`,wait:()=>'verify_'+(TOUR.ctx.matId||'m6'),title:'Шаг 3 · Главный инженер проверяет заявку',body:'Нажмите «Проверено →» напротив только что созданной заявки — она сразу уйдёт Директору задачей на оплату.'},
-   {type:'handoff',title:'Переключаемся на Директора',body:'Павел проверил счёт. Теперь у Евгения в «Центре действий» появилась новая задача на оплату.',role:'director'},
-   {type:'action',role:'director',v:'home',sel:()=>`[data-act="pay"][data-id="${TOUR.ctx.matId||'m6'}"]`,wait:()=>'pay_'+(TOUR.ctx.matId||'m6'),title:'Шаг 4 · Директор оплачивает счёт',body:'Нажмите «Оплатить» — статус мгновенно обновится у инженера и прораба.'},
-   {type:'handoff',title:'Переключаемся на Прораба',body:'Счёт оплачен, материал доставлен на площадку. Отметим приёмку по накладной.',role:'foreman'},
-   {type:'action',role:'foreman',v:'home',sel:()=>`[data-act="arrive"][data-id="${TOUR.ctx.matId||'m6'}"]`,wait:()=>'arrive_'+(TOUR.ctx.matId||'m6'),title:'Шаг 5 · Прораб отмечает «Пришло ✓»',body:'Нажмите «Пришло ✓» — строка станет зелёной с привязанной накладной.'},
+   {type:'intro',title:'Закупка материала: полный маршрут',body:'Пройдём путь новой закупки от экрана прораба на телефоне до зелёной строки с накладной в карточке объекта: Прораб прикрепляет счёт → Гл. инженер проверяет → Директор оплачивает → Прораб принимает поставку.',role:'foreman'},
+   {type:'spot',role:'foreman',v:'home',sel:'#card-fm-quick',title:'Шаг 1 · Обзор: рабочий экран прораба',body:'На главном экране у прораба только его задачи на сегодня: недельная процентовка, ожидаемые поставки, быстрые действия и статусы заявок.'},
+   {type:'action',role:'foreman',v:'home',sel:'[data-sheet="req"]',wait:'sheet_req',title:'Шаг 2 · Создать заявку на материалы',body:'Нажмите «Заявка на материалы» — откроется форма заявки по счёту поставщика.'},
+   {type:'action',role:'foreman',sel:'#drop-req-inv',altSel:'#btn-sample-inv',wait:'inv_attached',title:'Шаг 3 · Прикрепить счёт поставщика',body:'Выберите реальный файл счёта (PDF или фото) с компьютера или нажмите «подставить пример счёта» ниже.',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2'),f3=document.getElementById('f3'),f4=document.getElementById('f4');if(f1&&!f1.value.trim())f1.value='Клапан обратный фланцевый Ду100';if(f2&&!f2.value.trim())f2.value='6 шт';if(f3&&!f3.value.trim())f3.value='2 460';if(f4&&!f4.value.trim())f4.value='Сантехкомплект · счёт № 1288';const b=document.getElementById('btn-sample-inv');if(b)b.click()}},
+   {type:'action',role:'foreman',sel:'#btn-sheet-ok',wait:'mat_created',title:'Шаг 4 · Отправить заявку главному инженеру',body:'Проверьте материал и сумму (или нажмите «Далее →» для автозаполнения) и отправьте заявку на проверку.',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2'),f3=document.getElementById('f3'),f4=document.getElementById('f4');if(f1&&!f1.value.trim())f1.value='Клапан обратный фланцевый Ду100';if(f2&&!f2.value.trim())f2.value='6 шт';if(f3&&!f3.value.trim())f3.value='2 460';if(f4&&!f4.value.trim())f4.value='Сантехкомплект · счёт № 1288';const b=document.getElementById('btn-sheet-ok');if(b)b.click()}},
+   {type:'handoff',title:'Переключаемся на Главного инженера',body:'Заявка прораба сразу попала в очередь проверки Павла Морозова. Нажав на счёт, инженер может его открыть, вернуть с комментарием или подтвердить.',role:'engineer'},
+   {type:'action',role:'engineer',v:'home',sel:()=>`[data-act="verify"][data-id="${TOUR.ctx.matId||'m6'}"]`,wait:()=>'verify_'+(TOUR.ctx.matId||'m6'),title:'Шаг 5 · Главный инженер проверяет заявку',body:'Нажмите «Проверено →» напротив новой заявки — она сразу уйдёт Директору задачей на оплату.'},
+   {type:'handoff',title:'Переключаемся на Директора',body:'Павел проверил счёт. У Евгения в «Центре действий» появилась новая задача на оплату, а итоговая сумма «К оплате» пересчиталась.',role:'director'},
+   {type:'action',role:'director',v:'home',sel:()=>`[data-act="pay"][data-id="${TOUR.ctx.matId||'m6'}"]`,wait:()=>'pay_'+(TOUR.ctx.matId||'m6'),title:'Шаг 6 · Директор оплачивает счёт',body:'Нажмите «Оплатить» — статус «Оплачено» сразу увидят и инженер, и прораб, а сумма учтётся в финансах.'},
+   {type:'handoff',title:'Переключаемся на Прораба',body:'Счёт оплачен, машина приехала на площадку. Отметим приёмку материала по накладной.',role:'foreman'},
+   {type:'action',role:'foreman',v:'home',sel:()=>`[data-act="arrive"][data-id="${TOUR.ctx.matId||'m6'}"]`,wait:()=>'arrive_'+(TOUR.ctx.matId||'m6'),title:'Шаг 7 · Приёмка на объекте («Пришло ✓»)',body:'Нажмите «Пришло ✓» в блоке «Ожидаем поставку» — материал примется с привязкой накладной.'},
+   {type:'spot',role:'foreman',v:'object',o:()=>TOUR.ctx.matObj||'mfc56',t:'materials',sel:'#card-obj-mat',title:'Итог · Зелёная строка в материалах объекта',body:'Вот результат в карточке объекта: вся цепочка (Заявка → Проверено → Оплачено → Пришло) прозрачна, а принятая позиция выделена зелёным с номером накладной.'},
   ]
  },
  {
-  id:'proc_fin',ic:'chart',title:'Выполнение: процентовка, приёмка, табель и разрыв',
-  sub:'Сдача недельной процентовки прорабом → приёмка инженером → табель 15/25 и кассовый разрыв у Директора',
-  route:'Прораб → Гл. инженер → Директор · 4 шага',
+  id:'proc_fin',ic:'chart',title:'Выполнение: фото, процентовка, табель 15/25 и разрыв',
+  sub:'Прораб добавляет фото и фиксирует неделю → инженер принимает → Директор смотрит табель 15/25, кассовый разрыв и свод по объектам',
+  route:'Прораб → Гл. инженер → Директор · 6 шагов',
   steps:[
-   {type:'intro',title:'От недельной процентовки до прогноза кассы',body:'Прораб сдает еженедельную процентовку по МФЦ 5.6 (она фиксируется без правок задним числом), Главный инженер принимает её, а Директор смотрит табель 15/25 и кассовый разрыв в марте.',role:'foreman'},
-   {type:'action',role:'foreman',v:'object',o:'mfc56',t:'progress',sel:'#btn-submit-proc',wait:'submitproc',title:'Шаг 1 · Прораб сдаёт процентовку недели 50',body:'Нажмите «Сдать процентовку» — неделя 50 зафиксируется без возможности правок задним числом.'},
-   {type:'handoff',title:'Переключаемся на Главного инженера',body:'Процентовка недели 50 сдана прорабом и поступила Павлу на проверку.',role:'engineer'},
-   {type:'action',role:'engineer',v:'object',o:'mfc56',t:'progress',sel:'#btn-accept-proc',wait:'acceptproc',title:'Шаг 2 · Главный инженер принимает процентовку',body:'Нажмите «Принять процентовку», чтобы подтвердить объёмы недели 50.'},
-   {type:'handoff',title:'Переключаемся на Директора',body:'Объёмы приняты. Теперь Директор проверяет табель выплат 15/25 и общий денежный поток компании.',role:'director'},
-   {type:'spot',role:'director',v:'object',o:'mfc56',t:'progress',sel:'#card-tabel',title:'Шаг 3 · Табель и выплаты 15 / 25',body:'Директор видит часы, ставки и суммы к выплате к 15 и 25 числу с выгрузкой в Excel. Для прораба и инженера деньги скрыты.'},
-   {type:'spot',role:'director',v:'finance',sel:'#card-fin-cash',title:'Шаг 4 · Кассовый разрыв в марте',body:'График заранее подсвечивает дефицит −10 400 BYN на счёте в марте из-за зарплат 15/25 и оплаты февральского акта 5.6 только 10 апреля.'},
+   {type:'intro',title:'От недельной процентовки до прогноза кассы',body:'Пройдём еженедельный цикл стройки: Прораб прикрепляет фото с площадки и фиксирует процентовку недели 50, Главный инженер принимает объёмы, а Директор проверяет табель 15/25 и прогноз кассового разрыва компании.',role:'foreman'},
+   {type:'action',role:'foreman',v:'object',o:'mfc56',t:'progress',sel:'#btn-add-photo',wait:'photo_added',title:'Шаг 1 · Прикрепить фото с площадки',body:'Нажмите «Добавить фото» (или «С диска» рядом, чтобы загрузить реальное фото). Вы также можете подвигать ползунки % или поправить часы в табеле ниже.'},
+   {type:'action',role:'foreman',v:'object',o:'mfc56',t:'progress',sel:'#btn-submit-proc',wait:'submitproc',title:'Шаг 2 · Сдать и зафиксировать неделю 50',body:'Нажмите «Сдать процентовку» — неделя 50 заблокируется без возможности правок задним числом (архив недель 47–49 виден справа сверху).'},
+   {type:'handoff',title:'Переключаемся на Главного инженера',body:'Процентовка недели 50 с новым фото поступила Павлу на проверку. Он может оставить комментарий прорабу или принять объёмы.',role:'engineer'},
+   {type:'action',role:'engineer',v:'object',o:'mfc56',t:'progress',sel:'#btn-accept-proc',wait:'acceptproc',title:'Шаг 3 · Главный инженер принимает процентовку',body:'Нажмите «Принять процентовку», чтобы подтвердить объёмы недели 50 по МФЦ 5.6.'},
+   {type:'handoff',title:'Переключаемся на Директора',body:'Объёмы приняты. Посмотрим, как те же данные превращаются в выплаты 15/25 и финансовый прогноз у собственника.',role:'director'},
+   {type:'spot',role:'director',v:'object',o:'mfc56',t:'progress',sel:'#card-tabel',title:'Шаг 4 · Обзор: Табель и выплаты 15 / 25',body:'Директор видит часы бригад, ставки и суммы к выплате к 15 и 25 числу с выгрузкой в Excel. Для прораба и инженера колонки с деньгами скрыты.'},
+   {type:'spot',role:'director',v:'finance',sel:'#card-fin-cash',title:'Шаг 5 · Обзор: Кассовый разрыв в марте',body:'График с учётом остатка на счёте заранее предупреждает о дефиците −10 400 BYN в марте из-за зарплат 15/25 и оплаты февральского акта 5.6 только 10 апреля.'},
+   {type:'spot',role:'director',v:'finance',sel:'#card-fin-port',title:'Шаг 6 · Обзор: Свод по объектам',body:'Ниже — маржа, выставленные/полученные акты и влияние каждого объекта на март. Нажатие на любую строку открывает детальную экономику этого объекта.'},
   ]
  },
  {
-  id:'bot_retro',ic:'send',title:'Ошибка на объекте и накладная из Telegram-бота',
-  sub:'Прораб фиксирует «проёб» с площадки → Директор подтверждает фото накладной в Telegram-боте',
-  route:'Прораб → Директор · 3 шага',
+  id:'bot_retro',ic:'send',title:'Допы, журнал «Проёбы» и Telegram-бот',
+  sub:'Допработы клиенту (лифт/дорога) → запись «проёба» прорабом → лента Директора → подтверждение фото-накладной из Telegram',
+  route:'Прораб → Директор · 7 шагов',
   steps:[
-   {type:'intro',title:'Журнал ошибок и Telegram-бот',body:'Прораб записывает ошибку с объекта в журнал «Проёбы» (она сразу попадает в ленту Директора), а затем Директор подтверждает распознанную накладную из супергруппы «OOO ONIKSINVEST».',role:'foreman'},
-   {type:'action',role:'foreman',v:'home',sel:'[data-sheet="fail"]',wait:'sheet_fail',title:'Шаг 1 · Записать ошибку с площадки',body:'Нажмите «Записать проёб» в быстрых действиях прораба.'},
-   {type:'action',role:'foreman',sel:'#btn-sheet-ok',wait:'fail_created',title:'Шаг 2 · Сохранить в журнал объекта',body:'Введите короткую суть или нажмите «Далее →» — запись появится в журнале МФЦ 5.6 и в ленте Директора.',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2');if(f1&&!f1.value.trim())f1.value='Не проверили высоту гильз на 4 этаже';if(f2&&!f2.value.trim())f2.value='Пересверливали 3 прохода, потеряли полдня. Сверять отметки с АР до монтажа.';const b=document.getElementById('btn-sheet-ok');if(b)b.click()}},
-   {type:'handoff',title:'Переключаемся на Директора · Telegram-бот',body:'Ошибка записана в ленту. Теперь посмотрим, как Telegram-бот забирает фото товарной накладной из топика «Накладные».',role:'director'},
-   {type:'action',role:'director',v:'telegram',tp:'nakl',sel:'[data-bot-act="confirm_nakl"]',wait:'bot_done',title:'Шаг 3 · Подтвердить накладную из Telegram',body:'Нажмите «Подтвердить: Пришло + накладная» — бот отметит материал на МФЦ 5.6 как прибывший и привяжет номер ТН.'},
+   {type:'intro',title:'Допы клиенту, «Проёбы» и Telegram-бот',body:'Посмотрим, как команда фиксирует непредвиденные работы («лишние шаги» на площадке) и ошибки в журнале «Проёбы», как они сразу попадают на экран Директора, и как бот разбирает накладные из Telegram-группы.',role:'foreman'},
+   {type:'spot',role:'foreman',v:'object',o:'mfc56',t:'extras',sel:'#card-dopy',title:'Шаг 1 · Обзор: Допы на оплату клиенту',body:'Здесь фиксируются «лишние шаги» по вине площадки (один рабочий лифт, плохая дорога) — прораб предлагает доп, а Директор ставит оценку и выставляет заказчику.'},
+   {type:'action',role:'foreman',v:'object',o:'mfc56',t:'extras',sel:'#btn-tab-fails',wait:'tab_fails',title:'Шаг 2 · Перейти в журнал «Проёбы»',body:'Нажмите «Журнал «Проёбы»», чтобы открыть ретро-лог ошибок объекта.'},
+   {type:'action',role:'foreman',v:'object',o:'mfc56',t:'extras',sel:'#btn-add-fail',wait:'sheet_fail',title:'Шаг 3 · Записать ошибку с площадки',body:'Нажмите «+ Записать» — любой участник может зафиксировать урок, чтобы не повторять его на следующих объектах.'},
+   {type:'action',role:'foreman',sel:'#btn-sheet-ok',wait:'fail_created',title:'Шаг 4 · Сохранить запись',body:'Введите короткую суть или нажмите «Далее →» — запись сохранится в объекте и сразу появится в ленте Директора.',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2');if(f1&&!f1.value.trim())f1.value='Не проверили высоту гильз на 4 этаже';if(f2&&!f2.value.trim())f2.value='Пересверливали 3 прохода, потеряли полдня. Сверять отметки с АР до монтажа.';const b=document.getElementById('btn-sheet-ok');if(b)b.click()}},
+   {type:'handoff',title:'Переключаемся на Директора',body:'Запись прораба уже ушла в общую ленту событий. Посмотрим главный экран Директора, а затем перейдём в Telegram-бот.',role:'director'},
+   {type:'spot',role:'director',v:'home',sel:'#card-dir-feed',title:'Шаг 5 · Обзор: живая лента Директора',body:'Только что записанная прорабом ошибка сразу появилась первой строкой в «Событиях на объектах» — без звонков и пересылок в мессенджерах.'},
+   {type:'spot',role:'director',v:'telegram',tp:'nakl',sel:'#card-tg-topics',title:'Шаг 6 · Обзор: топики группы OOO ONIKSINVEST',body:'Бот подключён к реальным топикам вашей супергруппы (5.6, 5.3, Накладные, Процентование, Задачи очень важные) и привязывает сообщения к нужным объектам.'},
+   {type:'action',role:'director',v:'telegram',tp:'nakl',sel:'[data-bot-act="confirm_nakl"]',wait:'bot_done',title:'Шаг 7 · Подтвердить накладную из Telegram',body:'Нажмите «Подтвердить: Пришло + накладная» — бот отметит «Затворы дисковые Ду100» на МФЦ 5.6 как прибывшие с номером ТН № 0045829.'},
   ]
  },
 ];
@@ -2434,10 +2446,29 @@ function applyPickedFile(file,ctx){
  if(!file||!ctx)return;
  const fn=file.name;
  const meta=formatBytes(file.size);
+ if(ctx.photoObj){
+  const url=URL.createObjectURL(file);
+  PHOTOS[ctx.photoObj]=PHOTOS[ctx.photoObj]||[];
+  PHOTOS[ctx.photoObj].push({t:fn.replace(/\.[^.]+$/,'').slice(0,22),img:url});
+  saveLocal();render();toast('Фото загружено: '+fn);tourNotify('photo_added');return;
+ }
  if(ctx.projObj){
   const o=byId(ctx.projObj);
   if(o){o.pdfName=fn;o.pdfMeta=`${o.client} · ${meta||'загружен 10 дек'}`;saveLocal();render();toast('Загружен PDF: '+fn);tourNotify('pdf_attached')}
   return;
+ }
+ if(ctx.multi){
+  ATTACHED[ctx.key]=ATTACHED[ctx.key]||[];
+  ATTACHED[ctx.key].push(fn);
+  const drop=ctx.dropEl||document.querySelector(`[data-file-pick="${ctx.key}"]`);
+  if(drop){
+   drop.classList.add('attached');
+   const b=drop.querySelector('b'),sm=drop.querySelector('.sm'),ico=drop.querySelector('.ic');
+   if(b)b.textContent=`Прикреплено файлов: ${ATTACHED[ctx.key].length} (нажмите, чтобы добавить ещё)`;
+   if(sm)sm.textContent=ATTACHED[ctx.key].join(', ');
+   if(ico)ico.outerHTML=ic('check');
+  }
+  toast('Счёт прикреплён: '+fn);return;
  }
  ATTACHED[ctx.key]=fn;
  ATTACHED[ctx.key+'_meta']=meta;
@@ -2446,11 +2477,12 @@ function applyPickedFile(file,ctx){
   drop.classList.add('attached');
   const b=drop.querySelector('b'),sm=drop.querySelector('.sm'),ico=drop.querySelector('.ic');
   if(b)b.textContent=fn;
-  if(sm)sm.textContent=meta?`PDF загружен (${meta}) — готов к разбору ИИ`:'Файл загружен — готов к разбору ИИ';
+  if(sm)sm.textContent=meta?`Файл загружен (${meta})`:'Файл загружен';
   if(ico)ico.outerHTML=ic('check');
  }
  toast('Файл загружен: '+fn);
- tourNotify('pdf_attached');
+ if(ctx.key==='sheet_newobj')tourNotify('pdf_attached');
+ if(ctx.key==='sheet_req')tourNotify('inv_attached');
 }
 document.getElementById('real-file-inp')?.addEventListener('change',e=>{
  const f=e.target.files&&e.target.files[0];
@@ -2485,9 +2517,9 @@ document.addEventListener('click',e=>{
   TOUR.idx++;runTourStep();clearFocus(el);return
  }
  if(d.filePick){
-  FILE_PICK_CTX={key:d.filePick,projObj:d.projObj||null,dropEl:el};
+  FILE_PICK_CTX={key:d.filePick,projObj:d.projObj||null,photoObj:d.photoObj||null,multi:!!d.multi,dropEl:el};
   const inp=document.getElementById('real-file-inp');
-  if(inp)inp.click();
+  if(inp){inp.accept=d.photoObj?'image/*':'.pdf,.xlsx,.docx,image/*';inp.click()}
   return;
  }
  if(d.dl){downloadTpl(d.dl);return}
@@ -2496,7 +2528,7 @@ document.addEventListener('click',e=>{
  if(d.dlObjTabel){downloadObjTabel(d.dlObjTabel);return}
  if(d.pdfPrev){S.modal={type:'pdf',id:d.pdfPrev};S.p=null;S.sheet=null;S.ed=null;render();return}
  if(d.invPrev){S.modal={type:'inv',id:d.invPrev};S.p=null;S.sheet=null;S.ed=null;render();return}
- if(d.photoPrev){S.modal={type:'photo',title:d.photoPrev,idx:d.photoIdx!=null?+d.photoIdx:2};S.p=null;S.sheet=null;S.ed=null;render();return}
+ if(d.photoPrev){S.modal={type:'photo',title:d.photoPrev,idx:d.photoIdx!=null?+d.photoIdx:2,img:d.photoImg||''};S.p=null;S.sheet=null;S.ed=null;render();return}
  if(d.goRates){S.lib='rates';go({v:'templates',o:null,t:null,fab:false,p:null,sheet:null,ed:null,modal:null});return}
  if(d.goTopic){const tp=TOPICS.find(x=>x.name===d.goTopic);if(tp)S.tp=tp.id;go({v:'telegram',o:null,t:null,fab:false,p:null,sheet:null,ed:null,modal:null});return}
  if(d.lib){S.lib=d.lib;writeHash();render();return}
@@ -2527,6 +2559,7 @@ document.addEventListener('click',e=>{
   }
   toast('Файл прикреплён: '+fn);
   if(d.attach==='sheet_newobj')tourNotify('pdf_attached');
+  if(d.attach==='sheet_req')tourNotify('inv_attached');
   return;
  }
  if(d.attachProj){const o=byId(d.attachProj);if(o){o.pdfName=d.fname||'Проект.pdf';o.pdfMeta='Загружен 10 дек · 22 листа';saveLocal();render();toast('Проект прикреплён: '+o.pdfName);tourNotify('pdf_attached')}return}
@@ -2534,11 +2567,14 @@ document.addEventListener('click',e=>{
   ATTACHED[d.attachMulti]=ATTACHED[d.attachMulti]||[];
   const fn=`Счёт_поставщика_${byId(S.o)?.short||'объект'}_${ATTACHED[d.attachMulti].length+1}.pdf`;
   ATTACHED[d.attachMulti].push(fn);
-  el.classList.add('attached');
-  const b=el.querySelector('b'),sm=el.querySelector('.sm'),ico=el.querySelector('.ic');
-  if(b)b.textContent=`Прикреплено файлов: ${ATTACHED[d.attachMulti].length} (нажмите, чтобы добавить ещё)`;
-  if(sm)sm.textContent=ATTACHED[d.attachMulti].join(', ');
-  if(ico)ico.outerHTML=ic('check');
+  const drop=el.classList.contains('drop')?el:document.querySelector(`[data-file-pick="${d.attachMulti}"]`);
+  if(drop){
+   drop.classList.add('attached');
+   const b=drop.querySelector('b'),sm=drop.querySelector('.sm'),ico=drop.querySelector('.ic');
+   if(b)b.textContent=`Прикреплено файлов: ${ATTACHED[d.attachMulti].length} (нажмите, чтобы добавить ещё)`;
+   if(sm)sm.textContent=ATTACHED[d.attachMulti].join(', ');
+   if(ico)ico.outerHTML=ic('check');
+  }
   toast('Прикреплён: '+fn);return;
  }
  if(d.toggleScope){const [oid,sc]=d.toggleScope.split('|');const o=byId(oid);if(o){o.scopes=o.scopes||[];const idx=o.scopes.indexOf(sc);if(idx>=0)o.scopes.splice(idx,1);else o.scopes.push(sc);saveLocal();render()}return}
@@ -2582,7 +2618,7 @@ document.addEventListener('click',e=>{
   case 'acceptproc':{const pr=progOf(d.id);pr.accepted=true;CMT_OPEN=false;syncObjProgress(d.id);saveLocal();render();toast('Процентовка принята');tourNotify('acceptproc');break}
   case 'togglecmt':CMT_OPEN=!CMT_OPEN;render();requestAnimationFrame(()=>{const i=document.getElementById('eng-cmt-inp');if(i)i.focus()});break;
   case 'savecmt':{const v=(document.getElementById('eng-cmt-inp')||{}).value?.trim();if(v){progOf(d.id).comments.push({by:ROLES[S.r].name,when:'сейчас',txt:v});CMT_OPEN=false;saveLocal();render();toast('Комментарий сохранён')}break}
-  case 'addphoto':{PHOTOS[d.id]=PHOTOS[d.id]||[];PHOTOS[d.id].push('Фото '+(PHOTOS[d.id].length+1)+' · 10 дек');saveLocal();render();toast('Фото добавлено к неделе 50');break}
+  case 'addphoto':{PHOTOS[d.id]=PHOTOS[d.id]||[];PHOTOS[d.id].push('Фото '+(PHOTOS[d.id].length+1)+' · 10 дек');saveLocal();render();toast('Фото добавлено к неделе 50');tourNotify('photo_added');break}
   case 'dictate':{const ta=document.getElementById(d.target);if(ta){const add=DICTATE_SAMPLES[d.target]||' Уточнение добавлено голосом.';ta.value=ta.value?(ta.value+add):add.trim();ta.dispatchEvent(new Event('input',{bubbles:true}));toast('Диктовка добавлена в поле')}break}
   case 'aicalc':{const kp=kpFor(d.id);kp.updated='только что';if(!kp.rows.length){kp.rows=[{n:'Монтаж трубопроводов стальных д57–150',cat:'work',u:'м.п.',ai:240,qty:240,cost:65,fm:'—'},{n:'Монтаж воздуховодов из оц. стали',cat:'work',u:'м²',ai:160,qty:160,cost:48,fm:'—'},{n:'Установка запорной арматуры и узлов управления',cat:'work',u:'шт',ai:18,qty:18,cost:165,fm:'—'},{n:'Основные материалы по спецификации PDF',cat:'mat',u:'компл.',ai:1,qty:1,cost:28400,fm:'—'},{n:'Вспомогательные материалы и изоляция',cat:'aux',u:'компл.',ai:1,qty:1,cost:5600,fm:'—'},{n:'Крепёж и расходники',cat:'cons',u:'компл.',ai:1,qty:1,cost:2800,fm:'—'},{n:'Логистика и аренда оборудования',cat:'log',u:'компл.',ai:1,qty:1,cost:3200,fm:'—'}];kp.aiCount=kp.rows.length}else if(!kp.rows.find(r=>r.n.includes('Опрессовка'))){kp.rows.push({n:'Гидравлические испытания и опрессовка',cat:'work',u:'компл.',ai:1,qty:1,cost:1850,fm:'—'});kp.aiCount=(kp.aiCount||kp.rows.length-1)+1}const o=byId(d.id);if(o&&o.stage<2)o.stage=2;saveLocal();render();toast('ИИ сформировал ведомость по PDF');tourNotify('aicalc');break}
   case 'signcontract':{
@@ -2640,7 +2676,7 @@ document.addEventListener('click',e=>{
     const mid='n'+Date.now();const sup=(document.getElementById('f4')||{}).value?.trim();const need=(document.getElementById('f5')||{}).value?.trim();
     MAT.unshift({id:mid,obj:oid,name:(document.getElementById('f1')||{}).value?.trim()||'Клапан обратный фланцевый Ду100',qty:(document.getElementById('f2')||{}).value?.trim()||'компл.',kind:k==='req'?REQ_KIND:'rent',inv:sup||ATTACHED['sheet_'+k]||'Счёт прикреплён',needBy:need||'',sum:parseFloat(((document.getElementById('f3')||{}).value||'0').replace(/\s/g,'').replace(',','.'))||1240,st:'check',by:ROLES[S.r].name});
     delete ATTACHED['sheet_'+k];
-    TOUR.ctx.matId=mid;
+    TOUR.ctx.matId=mid;TOUR.ctx.matObj=oid;
     S.sheet=null;saveLocal();render();toast(k==='req'?'Заявка отправлена гл. инженеру':'Задача отправлена гл. инженеру');tourNotify('mat_created');break;
    }
    S.sheet=null;saveLocal();render();toast({log:'Логистика сохранена в просчёт',dopy:'Доп добавлен в реестр',addtpl:'Шаблон добавлен в Библиотеку'}[k]||'Сохранено');break;}
