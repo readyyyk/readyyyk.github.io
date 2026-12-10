@@ -589,6 +589,105 @@ button:focus:not(:focus-visible){outline:none;box-shadow:none}
   .mtab .mbadge{position:absolute;top:2px;right:calc(50% - 18px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
 }
 @media (min-width:861px){.only-m{display:none!important}}
+
+/* ---------- New Object Intake Page, Custom Combobox, Drafts & Excel/Doc Views ---------- */
+.btn.acc{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.acc:hover{filter:brightness(.94)}
+.btn.acc-soft{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent-bd)}
+.btn.acc-soft:hover{background:rgba(184,117,58,.18)}
+
+/* Home Quick Actions widget */
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.qa-btn{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.qa-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.qa-btn.pri{border-color:var(--accent-bd);background:linear-gradient(180deg,rgba(184,117,58,.08),rgba(184,117,58,.03))}
+.qa-btn .qa-ic{width:34px;height:34px;border-radius:10px;background:var(--sunken);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.qa-btn.pri .qa-ic{background:var(--accent);color:#fff}
+.qa-btn b{display:block;font-size:13.5px;font-weight:620;color:var(--ink)}
+.qa-btn span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+
+/* Drafts bar & list */
+.draft-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px}
+.draft-list{border-top:1px solid var(--line-soft)}
+.draft-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line-soft);transition:background .15s}
+.draft-item:last-child{border-bottom:0}
+.draft-item.on{background:var(--accent-soft)}
+.draft-item .dm{min-width:0;flex:1;cursor:pointer}
+.draft-item .dm b{display:block;font-size:13.5px;font-weight:610;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.draft-item .dm span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.draft-acts{display:flex;align-items:center;gap:4px;flex:none}
+.draft-acts button{height:28px;min-width:28px;padding:0 7px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink-2);font-size:11.5px;font-weight:580;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.draft-acts button:hover{border-color:var(--accent);color:var(--ink)}
+.draft-acts button.danger:hover{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.draft-acts button:disabled{opacity:.35;pointer-events:none}
+
+/* Gated 4-step workflow */
+.wiz-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.wiz-step{display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.wiz-step:hover:not(:disabled){border-color:var(--accent)}
+.wiz-step.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.wiz-step.done{border-color:var(--green-bd)}
+.wiz-step:disabled,.wiz-step.locked{opacity:.48;cursor:not-allowed;background:var(--bg);border-style:dashed}
+.wiz-num{width:24px;height:24px;border-radius:50%;background:var(--sunken);color:var(--muted);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.wiz-step.on .wiz-num{background:var(--accent);color:#fff}
+.wiz-step.done .wiz-num{background:var(--green-soft);color:var(--green)}
+.wiz-t{min-width:0;flex:1}
+.wiz-t b{display:block;font-size:12.5px;font-weight:640;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wiz-t span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wiz-locked-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.wiz-locked-row{display:flex;align-items:center;gap:10px;padding:11px 16px;border:1px dashed var(--line);border-radius:var(--r);background:var(--bg);color:var(--faint);font-size:13px;font-weight:580;user-select:none}
+
+/* Custom searchable combobox (replaces native browser datalist) */
+.combo{position:relative}
+.combo-inp-wrap{position:relative;display:flex;align-items:center}
+.combo-inp-wrap .inp{padding-right:34px}
+.combo-caret{position:absolute;right:10px;color:var(--faint);pointer-events:none;display:inline-flex;transition:transform .15s}
+.combo.open .combo-caret{transform:rotate(90deg);color:var(--accent-ink)}
+.combo-menu{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:45;background:var(--surface);border:1px solid var(--line);border-radius:11px;box-shadow:var(--sh-pop);max-height:220px;overflow-y:auto;padding:4px;display:none}
+.combo.open .combo-menu{display:block}
+.combo-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:13.5px;text-align:left;cursor:pointer}
+.combo-opt:hover,.combo-opt.hi{background:var(--accent-soft)}
+.combo-opt .cs{font-size:11.5px;color:var(--muted);flex:none}
+.combo-create{display:flex;align-items:center;gap:6px;width:100%;padding:8px 10px;margin-top:2px;border:0;border-top:1px solid var(--line-soft);border-radius:0 0 8px 8px;background:var(--bg);color:var(--accent-ink);font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+.combo-create:hover{background:var(--accent-soft)}
+
+/* Step 3 sub-tabs & inline one-click editable table */
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.subtab{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.subtab:hover:not(:disabled){border-color:var(--accent)}
+.subtab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.subtab:disabled{opacity:.42;cursor:not-allowed}
+.inline-ed input,.inline-ed select{border-color:transparent;background:transparent;transition:border-color .12s,background .12s}
+.inline-ed input:hover,.inline-ed select:hover{border-color:var(--line);background:var(--surface)}
+.inline-ed input:focus,.inline-ed select:focus{border-color:var(--accent);background:#fff}
+.inline-ed.editing input,.inline-ed.editing select{border-color:var(--accent-bd);background:#fff}
+.inline-ed.editing tr:hover{background:rgba(184,117,58,.04)}
+
+/* Excel & Document style views (real-time synced with Step 3) */
+.xls-sheet{background:#fff;border:1px solid #C8C4BA;border-radius:10px;overflow:hidden}
+.xls-bar{display:flex;align-items:center;gap:10px;padding:7px 12px;background:#F3F5F2;border-bottom:1px solid #D5D8D2;font-size:12px;color:#355D44;font-weight:600}
+.xls-fx{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#4B554E;background:#fff;border:1px solid #D5D8D2;border-radius:5px;padding:2px 8px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xls-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;background:#fff}
+.xls-tbl th{background:#F4F5F3;border:1px solid #D8DCD6;padding:5px 8px;font-size:11px;font-weight:620;color:#5A625C;text-align:center}
+.xls-tbl td{border:1px solid #E2E5E0;padding:6px 8px;color:#1D201D}
+.xls-tbl td.rn{background:#F4F5F3;color:#78807A;text-align:center;width:30px;font-size:11px;font-weight:600}
+.xls-tbl td.r{text-align:right;white-space:nowrap}
+.xls-tbl tr.tot td{background:#EDF5F0;font-weight:700;color:#1F4A33}
+.xls-tbl tr.sub td{background:#FAF9F6;font-weight:600}
+.doc-sheet{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 28px;box-shadow:0 2px 10px rgba(20,21,19,.05);font-size:12.5px;line-height:1.6;color:#1F201E}
+.doc-sheet .doc-top{display:flex;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1.5px solid #1F201E;margin-bottom:14px}
+.doc-sheet h3{font-size:14px;font-weight:700;text-align:center;margin:10px 0 12px;text-transform:uppercase;letter-spacing:.03em}
+.doc-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:14px;padding-top:12px;border-top:1px solid #DDD}
+
+.parse-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--accent-bd);margin-bottom:16px}
+.parse-box .pk{font-size:11px;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.05em;font-weight:650}
+.parse-box .pv{font-size:13px;font-weight:620;color:var(--ink);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media (max-width:860px){
+  .wiz-steps{grid-template-columns:1fr 1fr}
+  .doc-meta-grid{grid-template-columns:1fr}
+  .doc-sheet{padding:16px}
+}
 </style>
 <script>/*
 MIT License
@@ -713,6 +812,7 @@ const NAV={
 const VIEWS={
  home:{name:'Центр действий',short:'Центр',ic:'inbox'},
  objects:{name:'Объекты',short:'Объекты',ic:'building'},
+ newobj:{name:'Новый проект',short:'Новый',ic:'plus'},
  finance:{name:'Финансы компании',short:'Финансы',ic:'chart'},
  templates:{name:'Библиотека',short:'Библиотека',ic:'book'},
  telegram:{name:'Telegram-бот',short:'Бот',ic:'send'},
@@ -1153,8 +1253,13 @@ const FEED0=[
 
 /* ---------- state ---------- */
 const S={r:'director',v:'home',o:null,t:null,s:'week',p:null,sheet:null,ed:null,modal:null,fab:false,tp:'nakl',lib:'tpl'};
-let MAT=[],WORKS_BY_OBJ={},TABEL_BY_OBJ={},BRIG_DATA={},FAILS=[],DOPY=[],RATES=[],MARKUPS={},KP_SHEETS={},GPR_DATA={},LOGISTICS={},PHOTOS={},PROG={},TPL=[],TPL_TABLES={},TPL_DOCS={},TOPIC_MSGS={},FEED=[],LAWYER=true,KPSRC='ai',DOPTAB='dopy',TABDAY='15',REQ_KIND='extra',ATTACHED={},CMT_OPEN=false,RET_OPEN=null,CONFIRM_SUBMIT=null,VIEW_WEEK={},BRIG_UPLOADED={},LAST_UNDO=null,CUTS={};
+let MAT=[],WORKS_BY_OBJ={},TABEL_BY_OBJ={},BRIG_DATA={},FAILS=[],DOPY=[],RATES=[],MARKUPS={},KP_SHEETS={},GPR_DATA={},LOGISTICS={},PHOTOS={},PROG={},TPL=[],TPL_TABLES={},TPL_DOCS={},TOPIC_MSGS={},FEED=[],LAWYER=true,KPSRC='ai',DOPTAB='dopy',TABDAY='15',REQ_KIND='extra',ATTACHED={},CMT_OPEN=false,RET_OPEN=null,CONFIRM_SUBMIT=null,VIEW_WEEK={},BRIG_UPLOADED={},LAST_UNDO=null,CUTS={},DRAFTS=[],DRAFT_UI={open:false,tab:'active',activeId:null,comboOpen:false},KP_VIEW_MODE='erp',KP_DOC_TAB='kp';
 const clone=x=>JSON.parse(JSON.stringify(x));
+function makeSeedDrafts(){
+ return [
+  {id:'dr_seed_1',createdAt:'9 дек, 14:20',updatedAt:'9 дек, 16:45',archived:false,scrollY:0,step:2,subTab:'dir',editMode:false,kpView:'erp',docTab:'kp',fileName:'БЦ_Кристалл_ОВиК_стадия_С.pdf',fileMeta:'18 листов · 3,1 МБ',parsedInfo:{source:'PDF спецификация',sheets:'18 листов',scopes:['Вентиляция','Трубопровод / сантехника'],note:'Найдены разделы ОВ и ВК, 4 вентустановки, воздуховоды 280 м²'},client:'ООО «КристаллДевелопмент»',name:'БЦ «Кристалл» · ОВиК и ВК',scope:'Вентиляция, трубопроводы',scopes:['Вентиляция','Трубопровод / сантехника'],eng:'Павел Морозов',fm:'Илья Серов',projectCreated:false,objId:null,prompt:'',aiHistory:[],rows:[],dirApproved:false,passedToForeman:false,fmInvs:[],fmLog:'',fmRent:'',contractNo:'№ 10.12-26',requisites:'УНП 192440118 · р/с BY12 ALFA 3012 2001 9821 0027 0000',lawyer:false,contractFile:'',signed:false},
+ ];
+}
 function resetData(){
  OBJ=clone(OBJ0);ACCESS.director=OBJ.map(o=>o.id);ACCESS.engineer=['mfc56','obj53','toc','park27','k9'];ACCESS.foreman=['mfc56','obj53'];
  PORT=clone(PORT0);
@@ -1165,11 +1270,12 @@ function resetData(){
  TPL=clone(TPL0);TPL_TABLES=clone(TPL_TABLES0);TPL_DOCS=clone(TPL_DOCS0);TOPIC_MSGS=clone(TOPIC_MSGS0);FEED=clone(FEED0);
  LAWYER=true;KPSRC='ai';DOPTAB='dopy';TABDAY='15';REQ_KIND='extra';ATTACHED={};CMT_OPEN=false;RET_OPEN=null;CONFIRM_SUBMIT=null;VIEW_WEEK={};BRIG_UPLOADED={};LAST_UNDO=null;
  CUTS={dir_pay:true,dir_pay_all:false,dir_feed:false,dir_feed_all:false,dir_acts:false,dir_dec:false,clients:{}};
+ DRAFTS=makeSeedDrafts();DRAFT_UI={open:false,tab:'active',activeId:null,comboOpen:false};KP_VIEW_MODE='erp';KP_DOC_TAB='kp';
  if(S.s==='calm'){['m1','m7'].forEach(id=>{const m=MAT.find(x=>x.id===id);if(m){m.st='paid';m.eta='19 дек'}})}
  if(S.s==='overdue'){const m=MAT.find(x=>x.id==='m1');if(m){m.due='Просрочено 3 дня';m.over=1;m.note='Логистика ~1 месяц — сдача 5.6 сдвигается на апрель'}}
 }
 const gapOn=()=>S.s!=='calm';
-const can=v=>NAV[S.r].includes(v);
+const can=v=>NAV[S.r].includes(v)||(v==='newobj'&&isDir());
 const myObj=()=>OBJ.filter(o=>ACCESS[S.r].includes(o.id));
 const isDir=()=>S.r==='director';
 const progOf=id=>PROG[id]||(PROG[id]={submitted:false,accepted:false,comments:[]});
@@ -1198,16 +1304,23 @@ function readHash(){
  if(q.get('tp'))S.tp=q.get('tp');
  if(q.get('dt'))DOPTAB=q.get('dt');
  if(q.get('lib'))S.lib=q.get('lib');
+ if(q.get('draft'))DRAFT_UI.activeId=q.get('draft');
  if(q.get('sheet'))S.sheet=q.get('sheet');
 }
 function writeHash(){
  const q=new URLSearchParams({r:S.r,v:S.v,s:S.s});
  if(S.v==='object'&&S.o){q.set('o',S.o);if(S.t)q.set('t',S.t)}
+ if(S.v==='newobj'&&DRAFT_UI.activeId)q.set('draft',DRAFT_UI.activeId);
  if(S.v==='telegram')q.set('tp',S.tp);
  if(S.v==='templates'&&isDir()&&S.lib==='rates')q.set('lib','rates');
  history.replaceState(null,'','#'+q.toString());
 }
-function go(p){Object.assign(S,p);guard();writeHash();render();window.scrollTo(0,0)}
+function go(p){
+ if(S.v==='newobj'){const d=activeDraft();if(d){d.scrollY=window.scrollY;saveLocal()}}
+ Object.assign(S,p);guard();writeHash();render();
+ if(S.v==='newobj'){const d=activeDraft();requestAnimationFrame(()=>window.scrollTo(0,d&&d.scrollY?d.scrollY:0))}
+ else window.scrollTo(0,0);
+}
 function guard(){
  if(!isDir()&&S.lib==='rates')S.lib='tpl';
  if(S.v==='object'){
@@ -1220,7 +1333,7 @@ function guard(){
 function renderShell(){
  const me=ROLES[S.r];
  const hc=homeCount();
- const active=S.v==='object'?'objects':S.v;
+ const active=(S.v==='object'||S.v==='newobj')?'objects':S.v;
  document.getElementById('side').innerHTML=`
   <a class="brand" href="#r=${S.r}&v=home&s=${S.s}" data-go="home" title="На главную — Центр действий">${mark(32)}<div><div class="wm">ОНИКСИНВЕСТ</div><div class="sub">Объекты · ERP</div></div></a>
   <nav class="nav">${NAV[S.r].map(v=>`<a class="${active===v?'on':''}" data-go="${v}">${ic(VIEWS[v].ic)}<span>${VIEWS[v].name}</span>${v==='home'&&hc?`<span class="cnt">${hc}</span>`:''}${v==='finance'?`<span class="priv" title="Только Директор">${ic('lock','xs')}</span>`:''}</a>`).join('')}</nav>
@@ -1233,7 +1346,7 @@ function renderShell(){
    <div class="side-foot" style="margin-top:0"><span class="av l ink">${me.ini}</span><div class="who"><b>${me.name}</b><span>${me.role}</span></div></div>
   </div>`;
  const title=S.v==='object'?byId(S.o).name:VIEWS[S.v].name;
- document.getElementById('mtop').innerHTML=`${S.v==='object'?`<a class="btn ghost sm" data-go="objects" style="padding:0 4px;margin-left:-6px">${ic('left')}</a>`:`<a href="#r=${S.r}&v=home&s=${S.s}" data-go="home" style="display:inline-flex;align-items:center" aria-label="На главную">${mark(26)}</a>`}<div class="tt">${esc(title)}</div><button class="tour-run-btn" data-tour-open="1">${ic('spark','xs')} Демо</button><button class="tour-run-btn" data-act="fab" aria-label="Сменить роль">${me.ini}</button>`;
+ document.getElementById('mtop').innerHTML=`${(S.v==='object'||S.v==='newobj')?`<a class="btn ghost sm" data-go="objects" style="padding:0 4px;margin-left:-6px">${ic('left')}</a>`:`<a href="#r=${S.r}&v=home&s=${S.s}" data-go="home" style="display:inline-flex;align-items:center" aria-label="На главную">${mark(26)}</a>`}<div class="tt">${esc(title)}</div><button class="tour-run-btn" data-tour-open="1">${ic('spark','xs')} Демо</button><button class="tour-run-btn" data-act="fab" aria-label="Сменить роль">${me.ini}</button>`;
  document.getElementById('mtab').innerHTML=NAV[S.r].map(v=>`<a class="${active===v?'on':''}" data-go="${v}">${ic(VIEWS[v].ic)}${v==='home'&&hc?`<span class="mbadge">${hc}</span>`:''}<span>${VIEWS[v].short}</span></a>`).join('');
  const sc={week:['Рабочая неделя','Разрыв в марте, 2 счёта на сегодня'],calm:['Всё спокойно','Оплаты вовремя, разрывов нет'],overdue:['Срыв оплаты','Счёт 5.6 просрочен на 3 дня']};
  document.getElementById('fab').className='fab'+(S.fab?' open':'');
@@ -1325,6 +1438,14 @@ function homeDirector(date){
    </section>
   </div>
   <div class="stack">
+   <section class="card" id="card-dir-qa">
+    <div class="card-h"><div><h2>Быстрые действия</h2></div>${DRAFTS.filter(d=>!d.archived&&!d.signed).length?`<button class="btn ghost sm" data-open-drafts="1">Черновики (${DRAFTS.filter(d=>!d.archived&&!d.signed).length})</button>`:''}</div>
+    <div class="card-b">
+     <div class="qa-grid">
+      <button type="button" class="qa-btn pri" id="btn-home-newclient" data-new-project="1"><span class="qa-ic">${ic('plus')}</span><span><b>Новый клиент / объект</b><span>Загрузить PDF → автопросчёт → КП</span></span></button>
+     </div>
+    </div>
+   </section>
    <section class="card" id="card-dir-acts">
     <button type="button" class="card-h cut-h ${actsOpen?'open':''}" data-toggle-cut="dir_acts">
      <div class="cut-h-l"><span class="cut-chev">${ic('right','s')}</span><div><h2>Акты и закрытие месяца</h2><div class="muted" style="margin-top:2px">${actsOpen?'По календарю из ГПР':`${ACTS.length} ${plural(ACTS.length,['акт','акта','актов'])} · ${money(actsSum)}`}</div></div></div>
@@ -1448,7 +1569,7 @@ function vObjects(){
  const sub=isDir()?`${objs.length} ${plural(objs.length,['объект','объекта','объектов'])} · ${contracts} по договорам, ${leads} в просчёте`:`${objs.length} ${plural(objs.length,['объект','объекта','объектов'])} назначено вам`;
  return `
  <div class="ph"><div><h1>Объекты</h1><div class="sub">${sub}</div></div>
-  <div class="row" style="gap:8px">${entries.length>1?`<button class="btn ghost sm" data-toggle-all-clients="${allOpen?'0':'1'}">${allOpen?'Свернуть все':'Развернуть все'}</button>`:''}${isDir()?`<button class="btn pri" id="btn-new-obj" data-sheet="newobj">${ic('plus')} Новый объект</button>`:''}</div></div>
+  <div class="row" style="gap:8px">${entries.length>1?`<button class="btn ghost sm" data-toggle-all-clients="${allOpen?'0':'1'}">${allOpen?'Свернуть все':'Развернуть все'}</button>`:''}${isDir()&&DRAFTS.filter(d=>!d.archived&&!d.signed).length?`<button class="btn sm" data-open-drafts="1">Черновики (${DRAFTS.filter(d=>!d.archived&&!d.signed).length})</button>`:''}${isDir()?`<button class="btn pri" id="btn-new-obj" data-new-project="1">${ic('plus')} Новый объект</button>`:''}</div></div>
  ${entries.map(([c,os],idx)=>{
   const open=isClientOpen(c,idx);
   const prevNames=os.map(o=>o.name).join(', ');
@@ -1471,6 +1592,539 @@ function vObjects(){
     </article>`}).join('')}</div>`:''}
   </section>`;
  }).join('')}`;
+}
+
+/* ---------- New Project Intake Page (auto-saved drafts, custom client combobox, 4 gated steps, live Excel/Doc views) ---------- */
+function nowLabel(){
+ const d=new Date();
+ const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');
+ return `сегодня, ${hh}:${mm}`;
+}
+function createEmptyDraft(){
+ const d={
+  id:'dr_'+Date.now()+'_'+Math.floor(Math.random()*1000),
+  createdAt:nowLabel(),updatedAt:'только что',archived:false,scrollY:0,
+  step:1,subTab:'dir',editMode:false,kpView:'erp',docTab:'kp',
+  fileName:'',fileMeta:'',parsedInfo:null,
+  client:'',name:'',scope:'',scopes:[],eng:'Павел Морозов',fm:'',
+  projectCreated:false,objId:null,
+  prompt:'',aiHistory:[],rows:[],dirApproved:false,passedToForeman:false,
+  fmInvs:[],fmLog:'',fmRent:'',
+  contractNo:'№ 10.12-26',requisites:'УНП 191234567 · р/с BY45 ALFA 3012 2000 4512 0027 0000 · ЗАО «Альфа-Банк»',lawyer:false,contractFile:'',signed:false
+ };
+ DRAFTS.unshift(d);
+ DRAFT_UI.activeId=d.id;
+ DRAFT_UI.open=false;
+ DRAFT_UI.comboOpen=false;
+ saveLocal();
+ return d;
+}
+function activeDraft(){
+ let d=DRAFTS.find(x=>x.id===DRAFT_UI.activeId);
+ if(!d){d=DRAFTS.find(x=>!x.archived)||DRAFTS[0];if(d)DRAFT_UI.activeId=d.id}
+ if(!d)d=createEmptyDraft();
+ return d;
+}
+function touchDraft(d){if(d){d.updatedAt='только что';saveLocal()}}
+function inferFromDoc(fileName,sizeMeta){
+ const fn=String(fileName||'Проект.pdf');
+ const low=fn.toLowerCase();
+ if(/апт|1702|пожар/.test(low)){
+  return {
+   client:'ООО «АРМСТРИМ»',
+   name:'Складской блок Б · Пожаротушение АПТ1',
+   scopes:['Пожаротушение','Трубопровод / сантехника'],
+   scope:'Пожаротушение АПТ1, трубопроводы',
+   parsedInfo:{source:'PDF спецификация (штамп + таблицы)',sheets:'22 листа',scopes:['Пожаротушение','Трубопровод / сантехника'],note:'Обнаружены: насосная станция NB 125-250/269 (2 к-т), задвижки Ду150 (16 шт), трубы стальные d57–325, 3 секции КЗУ-150'},
+   prompt:'Извлеки объёмы работ и материалов по разделам «Пожаротушение, трубопроводы» из загруженного PDF (АПТ1) и оцени работы по справочнику ставок ФОТ.'
+  };
+ }
+ if(/тоц|фуд|вент|овик/.test(low)){
+  return {
+   client:'ТОЦ Минск',
+   name:fn.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').slice(0,48),
+   scopes:['Вентиляция','Трубопровод / сантехника'],
+   scope:'Вентиляция, теплоснабжение',
+   parsedInfo:{source:'Документ проекта',sheets:sizeMeta||'16 листов',scopes:['Вентиляция','Трубопровод / сантехника'],note:'Обнаружены: воздуховоды оц. стали, КСД, решётки, изоляция и теплоснабжение'},
+   prompt:'Рассчитай объёмы по вентиляции и теплоснабжению из загруженного проекта с применением ставок ФОТ из Библиотеки.'
+  };
+ }
+ const cleanName=fn.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim()||'Новый объект';
+ const sc=[];
+ if(/вент|овик|ов|кондиц/.test(low))sc.push('Вентиляция');
+ if(/труб|вк|сантех|вод|канализ|отопл/.test(low))sc.push('Трубопровод / сантехника');
+ if(/пожар|апт|спринкл/.test(low))sc.push('Пожаротушение');
+ if(!sc.length)sc.push('Вентиляция','Трубопровод / сантехника');
+ const matchedClient=(OBJ.find(o=>low.includes(o.client.toLowerCase().replace(/[«»"]/g,'')))||{}).client||'';
+ return {
+  client:matchedClient,
+  name:cleanName.charAt(0).toUpperCase()+cleanName.slice(1),
+  scopes:sc,
+  scope:sc.join(', '),
+  parsedInfo:{source:'Авторазбор файла ('+fn.split('.').pop().toUpperCase()+')',sheets:sizeMeta||'файл загружен',scopes:sc,note:'Определены разделы и предварительная структура ведомости работ — проверьте заказчика и ответственных перед созданием проекта'},
+  prompt:`Извлеки перечень работ и объёмы по разделам «${sc.join(', ')}» из файла ${fn} и оцени по ставкам ФОТ из Библиотеки.`
+ };
+}
+function generateAiRows(dr,customPrompt){
+ const low=((customPrompt||dr.prompt||'')+' '+(dr.fileName||'')+' '+(dr.scope||'')).toLowerCase();
+ if(!dr.rows||!dr.rows.length){
+  if(/апт|1702|пожар/.test(low)){
+   return [
+    {n:'Монтаж насосного агрегата NB 125-250/269 (132 кВт)',cat:'work',u:'к-т',ai:2,qty:2,cost:4600,fm:'—'},
+    {n:'Установка задвижек чугунных фланцевых Ду150 с датчиком',cat:'work',u:'шт',ai:16,qty:16,cost:320,fm:'—'},
+    {n:'Монтаж труб стальных d57–325 ГОСТ 10704-91',cat:'work',u:'м.п.',ai:240,qty:240,cost:65,fm:'—'},
+    {n:'Монтаж спринклерных секций КЗУ-150',cat:'work',u:'секц.',ai:3,qty:3,cost:5600,fm:'—'},
+    {n:'Основные материалы по спецификации PDF (трубы и арматура)',cat:'mat',u:'компл.',ai:1,qty:1,cost:34200,fm:'—'},
+    {n:'Вспомогательные материалы: грунт, эмаль, изоляция',cat:'aux',u:'компл.',ai:1,qty:1,cost:6200,fm:'—'},
+    {n:'Крепёж, шпильки, электроды и расходники',cat:'cons',u:'компл.',ai:1,qty:1,cost:2900,fm:'—'},
+    {n:'Логистика и аренда оборудования (предварительно)',cat:'log',u:'компл.',ai:1,qty:1,cost:3400,fm:'—'},
+   ];
+  }
+  return [
+   {n:'Монтаж трубопроводов стальных д57–150',cat:'work',u:'м.п.',ai:220,qty:220,cost:65,fm:'—'},
+   {n:'Монтаж воздуховодов из оц. стали',cat:'work',u:'м²',ai:160,qty:160,cost:48,fm:'—'},
+   {n:'Установка запорной арматуры и узлов управления',cat:'work',u:'шт',ai:18,qty:18,cost:165,fm:'—'},
+   {n:'Основные материалы по спецификации проекта',cat:'mat',u:'компл.',ai:1,qty:1,cost:28400,fm:'—'},
+   {n:'Вспомогательные материалы и изоляция',cat:'aux',u:'компл.',ai:1,qty:1,cost:5600,fm:'—'},
+   {n:'Крепёж и расходники',cat:'cons',u:'компл.',ai:1,qty:1,cost:2800,fm:'—'},
+   {n:'Логистика и аренда оборудования',cat:'log',u:'компл.',ai:1,qty:1,cost:3200,fm:'—'},
+  ];
+ }
+ // Contextual refinement of EXISTING table based on Director's prompt
+ const rows=clone(dr.rows);
+ const added=[];
+ if(/опресс|испытан/.test(low)&&!rows.some(r=>/опресс|испытан/i.test(r.n))){
+  rows.splice(Math.max(0,rows.length-1),0,{n:'Гидравлические испытания и опрессовка системы',cat:'work',u:'компл.',ai:1,qty:1,cost:1950,fm:'—'});
+  added.push('опрессовка');
+ }
+ if(/покрас|окрас|грунт/.test(low)&&!rows.some(r=>/окрас|покрас/i.test(r.n))){
+  rows.splice(Math.max(0,rows.length-1),0,{n:'Антикоррозийная покраска труб в 2 слоя',cat:'work',u:'м²',ai:140,qty:140,cost:18,fm:'—'});
+  added.push('покраска в 2 слоя');
+ }
+ if(/подъём|подъем|леса|аренд/.test(low)){
+  const lr=rows.find(r=>r.cat==='log');
+  if(lr){lr.cost=Math.round((Number(lr.cost)||0)+1200);added.push('логистика +1 200')}
+ }
+ if(/сниз|уменьш|скид|-10|10%/.test(low)){
+  rows.forEach(r=>{if(r.cat==='work'&&r.qty>1){r.qty=Math.max(1,Math.round(r.qty*0.9))}});
+  added.push('объёмы работ −10%');
+ }
+ if(!added.length){
+  rows.splice(Math.max(0,rows.length-1),0,{n:`Уточнение по запросу ИИ (${(customPrompt||'доп. работы').slice(0,36)})`,cat:'work',u:'компл.',ai:1,qty:1,cost:1650,fm:'—'});
+  added.push('новая позиция по запросу');
+ }
+ dr.aiHistory=dr.aiHistory||[];
+ dr.aiHistory.unshift({when:nowLabel(),prompt:customPrompt||dr.prompt,summary:'Обновлено: '+added.join(', ')});
+ return rows;
+}
+function syncDraftToObject(dr){
+ if(!dr||!dr.projectCreated)return;
+ let o=dr.objId&&byId(dr.objId);
+ const cl=(dr.client||'').trim()||'Новый заказчик';
+ const nm=(dr.name||'').trim()||'Новый объект';
+ const sc=(dr.scope||'').trim()||(dr.scopes||[]).join(', ')||'Вентиляция, трубопроводы';
+ const fm=dr.fm||'Не назначен';
+ if(!o){
+  const nid='obj'+Date.now();
+  o={id:nid,name:nm,short:nm.slice(0,12),client:cl,stage:2,full:cl+' · '+nm,contract:null,doc:`Проект ${dr.fileName||'PDF'} · 10 дек`,eng:dr.eng||'Павел Морозов',fm,topic:'—',start:'—',next:dr.passedToForeman?'Прораб вносит счета и логистику':'Просчёт ИИ сформирован — проверьте ведомость',scope:sc,scopes:dr.scopes&&dr.scopes.length?clone(dr.scopes):['Вентиляция'],lead:true,pdfName:dr.fileName||'Проект.pdf',pdfMeta:`${cl} · ${dr.fileMeta||'загружен 10 дек'}`};
+  OBJ.push(o);
+  ACCESS.director.push(nid);ACCESS.engineer.push(nid);
+  if(fm&&fm!=='Не назначен')ACCESS.foreman.push(nid);
+  dr.objId=nid;
+  TOUR.ctx.objId=nid;
+ } else {
+  o.client=cl;o.name=nm;o.short=nm.slice(0,12);o.full=cl+' · '+nm;o.scope=sc;
+  if(dr.scopes&&dr.scopes.length)o.scopes=clone(dr.scopes);
+  o.eng=dr.eng||'Павел Морозов';o.fm=fm;
+  if(fm&&fm!=='Не назначен'&&!ACCESS.foreman.includes(o.id))ACCESS.foreman.push(o.id);
+  if(dr.fileName)o.pdfName=dr.fileName;
+ }
+ const kp=kpFor(o.id);
+ kp.rows=clone(dr.rows||[]);
+ kp.prompt=dr.prompt||kp.prompt;
+ kp.updated='только что';
+ kp.dirUpdated='только что';
+ kp.aiCount=kp.rows.length;
+ const lg=logFor(o.id);
+ lg.text=dr.fmLog||'';
+ lg.rent=dr.fmRent||'';
+ lg.invs=clone(dr.fmInvs||[]);
+}
+function syncDraftForemanCosts(dr){
+ const parsed=parseLogText((dr.fmLog||'')+' '+(dr.fmRent||''));
+ const logSum=parsed.reduce((a,x)=>a+x.v,0);
+ const invSum=(dr.fmInvs||[]).reduce((a,v)=>a+(Number(v[2])||0),0);
+ if(logSum>0){
+  let lr=dr.rows.find(r=>r.cat==='log');
+  if(!lr){lr={n:'Логистика и аренда оборудования',cat:'log',u:'компл.',ai:1,qty:1,cost:logSum,fm:dr.fm||'Прораб'};dr.rows.push(lr)}
+  else{lr.qty=1;lr.cost=logSum;lr.fm=dr.fm||'Прораб'}
+ }
+ if(invSum>0){
+  let mr=dr.rows.find(r=>r.cat==='mat');
+  if(!mr){mr={n:'Основные материалы по счетам поставщиков',cat:'mat',u:'компл.',ai:1,qty:1,cost:invSum,fm:(dr.fmInvs||[]).map(x=>x[0]).join(', ')};dr.rows.push(mr)}
+  else{mr.fm=`${dr.fmInvs.length} ${plural(dr.fmInvs.length,['счёт','счёта','счетов'])} (${money(invSum)})`;if(invSum>mr.cost)mr.cost=invSum}
+ }
+ syncDraftToObject(dr);
+ touchDraft(dr);
+}
+function allClientsWithCount(){
+ const curId=DRAFT_UI.activeId;
+ const map=new Map();
+ OBJ.forEach(o=>map.set(o.client,(map.get(o.client)||0)+1));
+ DRAFTS.forEach(d=>{if(d.id!==curId&&d.client&&!map.has(d.client))map.set(d.client,0)});
+ return [...map.entries()];
+}
+function clientComboMenuHTML(query){
+ const q=(query||'').trim().toLowerCase();
+ const list=allClientsWithCount();
+ const filtered=q?list.filter(([c])=>c.toLowerCase().includes(q)):list;
+ const exact=q&&list.some(([c])=>c.toLowerCase()===q);
+ return `
+  ${filtered.length?filtered.map(([c,n])=>`<button type="button" class="combo-opt" data-pick-client="${esc(c)}"><span>${esc(c)}</span><span class="cs">${n?n+' '+plural(n,['объект','объекта','объектов']):'черновик'}</span></button>`).join(''):`<div class="muted xs" style="padding:8px 10px">Совпадений среди существующих заказчиков нет</div>`}
+  ${q&&!exact?`<button type="button" class="combo-create" data-pick-client="${esc(query.trim())}">${ic('plus','xs')} Создать заказчика «${esc(query.trim())}»</button>`:''}`;
+}
+function updateClientComboMenu(query){
+ const menu=document.getElementById('client-combo-menu');
+ if(menu)menu.innerHTML=clientComboMenuHTML(query);
+}
+function kpExcelAndDocHTML(opts){
+ const {rows,client,name,contractNo,requisites,docTab,onTabAttr,onDlKp,onDlLetter,onDlContract}=opts;
+ const c=calcKP(rows||[]);
+ const dt=docTab||'kp';
+ const colLetters=['A','B','C','D','E','F','G'];
+ return `
+  <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+   <div class="seg">
+    <button type="button" class="${dt==='kp'?'on':''}" ${onTabAttr}="kp">КП (Excel .xlsx)</button>
+    <button type="button" class="${dt==='letter'?'on':''}" ${onTabAttr}="letter">Сопроводительное (.docx)</button>
+    <button type="button" class="${dt==='contract'?'on':''}" ${onTabAttr}="contract">Договор подряда (.docx)</button>
+   </div>
+   <div class="row" style="gap:6px">
+    ${dt==='kp'?`<button type="button" class="btn sm" ${onDlKp}>${ic('download')} Скачать .xlsx</button>`:dt==='letter'?`<button type="button" class="btn sm" ${onDlLetter}>${ic('download')} Скачать .docx</button>`:`<button type="button" class="btn sm" ${onDlContract}>${ic('download')} Скачать .docx</button>`}
+   </div>
+  </div>
+  ${dt==='kp'?`
+   <div class="xls-sheet">
+    <div class="xls-bar"><span>XLSX · Новые КП3</span><span class="xls-fx">fx =SUM(G2:G${(rows||[]).length+1}) * (1 + ${Math.round(MARKUPS.vat*100)}%) &nbsp;→&nbsp; ${money(c.grand,1)}</span></div>
+    <div class="tscroll"><table class="xls-tbl" style="min-width:660px">
+     <thead><tr><th style="width:30px"></th>${colLetters.map(l=>`<th>${l}</th>`).join('')}</tr></thead>
+     <tbody>
+      <tr class="sub"><td class="rn">1</td><td><b>№</b></td><td><b>Наименование работ / материалов</b></td><td><b>Категория</b></td><td><b>Ед.</b></td><td class="r"><b>Кол-во</b></td><td class="r"><b>Цена клиенту</b></td><td class="r"><b>Сумма, BYN</b></td></tr>
+      ${(rows||[]).map((r,i)=>{const u=(Number(r.cost)||0)*rowMult(r.cat);const sum=u*(Number(r.qty)||0);return `<tr><td class="rn">${i+2}</td><td style="text-align:center">${i+1}</td><td>${esc(r.n)}</td><td class="muted">${CAT_LBL[r.cat]||r.cat}</td><td style="text-align:center">${esc(r.u)}</td><td class="r">${r.qty}</td><td class="r">${nf2.format(u)}</td><td class="r"><b>${nf2.format(sum)}</b></td></tr>`}).join('')}
+      <tr class="sub"><td class="rn">${(rows||[]).length+2}</td><td></td><td colspan="5">Итого без НДС (маржа ${c.margin}%)</td><td class="r">${nf2.format(c.base)}</td></tr>
+      <tr class="sub"><td class="rn">${(rows||[]).length+3}</td><td></td><td colspan="5">в т.ч. НДС ${Math.round(MARKUPS.vat*100)}%</td><td class="r">${nf2.format(c.vat)}</td></tr>
+      <tr class="tot"><td class="rn">${(rows||[]).length+4}</td><td></td><td colspan="5">ИТОГО С НДС (BYN)</td><td class="r">${nf2.format(c.grand)}</td></tr>
+     </tbody>
+    </table></div>
+   </div>`
+  :dt==='letter'?`
+   <div class="doc-sheet">
+    <div class="doc-top">
+     <div class="row" style="gap:10px">${mark(28)}<div><div style="letter-spacing:.14em;font-weight:700;font-size:11px">ОНИКСИНВЕСТ</div><div style="font-size:10.5px;color:var(--muted)">Инженерные системы и монтаж</div></div></div>
+     <div style="text-align:right;font-size:11px;line-height:1.45">ООО «ОНИКСИНВЕСТ» · УНП 692168688<br>г. Минск · исх. ${esc(contractNo||'№ 10.12-26')} от 10.12.2026</div>
+    </div>
+    <h3>Сопроводительное письмо к коммерческому предложению</h3>
+    <p><b>Заказчик:</b> ${esc(client||'—')}<br><b>Объект:</b> ${esc(name||'—')}</p>
+    <p style="margin-top:8px">Направляем Вам расчёт стоимости строительно-монтажных работ и материалов по объекту в соответствии с переданной проектной документацией:</p>
+    <ul style="margin:8px 0 10px 18px">
+     <li>Работы (с учётом ФОТ и накладных): <b>${money(c.by.work[1],1)}</b></li>
+     <li>Материалы, вспомогательные и расходники: <b>${money(c.by.mat[1]+c.by.aux[1]+c.by.cons[1],1)}</b></li>
+     <li>Логистика и аренда оборудования: <b>${money(c.by.log[1],1)}</b></li>
+    </ul>
+    <p><b>Итого без НДС:</b> ${money(c.base,1)} &nbsp;|&nbsp; <b>НДС ${Math.round(MARKUPS.vat*100)}%:</b> ${money(c.vat,1)} &nbsp;|&nbsp; <b>Всего с НДС:</b> ${money(c.grand,1)}.</p>
+    <div class="doc-meta-grid"><div>Директор ООО «ОНИКСИНВЕСТ»</div><div style="text-align:right">________________ / Е. Н. Петрашко /</div></div>
+   </div>`
+  :`
+   <div class="doc-sheet">
+    <div class="doc-top"><div><b>ДОГОВОР СТРОИТЕЛЬНОГО ПОДРЯДА ${esc(contractNo||'№ 10.12-26')}</b></div><div>г. Минск · 10 декабря 2026 г.</div></div>
+    <p><b>Заказчик:</b> ${esc(client||'—')}, и <b>Подрядчик:</b> ООО «ОНИКСИНВЕСТ» в лице директора Петрашко Е. Н., заключили настоящий договор о нижеследующем:</p>
+    <p style="margin-top:8px"><b>1. Предмет договора:</b> выполнение комплекса инженерных работ на объекте «${esc(name||'—')}» (${(rows||[]).length} поз. ведомости КП).</p>
+    <p style="margin-top:6px"><b>2. Договорная цена:</b> составляет <b>${money(c.grand,1)}</b> (в том числе НДС ${Math.round(MARKUPS.vat*100)}% — ${money(c.vat,1)}). Оплата по ежемесячным актам выполненных работ согласно ГПР.</p>
+    <div class="doc-meta-grid">
+     <div><b>Подрядчик:</b><br>ООО «ОНИКСИНВЕСТ»<br>УНП 692168688 · г. Минск<br>р/с BY74 ALFA 3012 2000 0011 0027 0000</div>
+     <div><b>Заказчик:</b><br>${esc(client||'—')}<br>${esc(requisites||'Реквизиты не заполнены')}</div>
+    </div>
+   </div>`}`;
+}
+function vNewObj(){
+ const dr=activeDraft();
+ const actList=DRAFTS.filter(d=>!d.archived);
+ const archList=DRAFTS.filter(d=>d.archived);
+ const shownDrafts=DRAFT_UI.tab==='arch'?archList:actList;
+ const u2=!!dr.fileName;
+ const u3=!!dr.projectCreated;
+ const u4=!!dr.projectCreated&&dr.rows&&dr.rows.length>0;
+ if(dr.step===2&&!u2)dr.step=1;
+ if(dr.step===3&&!u3)dr.step=u2?2:1;
+ if(dr.step===4&&!u4)dr.step=u3?3:u2?2:1;
+ const stepsMeta=[
+  {n:1,t:'Загрузка документа',s:dr.fileName?dr.fileName:'PDF, DOCX или XLSX',ok:u2,en:true},
+  {n:2,t:'Создание проекта',s:dr.projectCreated?(dr.name||'Проект создан'):u2?'Проверить данные из PDF':'Сначала загрузите документ',ok:u3,en:u2},
+  {n:3,t:'Просчёты',s:dr.rows.length?`${dr.rows.length} поз. · ${money(calcKP(dr.rows).grand)}`:u3?'ИИ → Директор → Прораб':'Сначала создайте проект',ok:dr.passedToForeman&&u4,en:u3},
+  {n:4,t:'КП и договор',s:dr.signed?'Договор подписан':u4?'Живой расчёт и выгрузка':'Сначала сформируйте таблицу',ok:dr.signed,en:u4},
+ ];
+ const allScopes=['Вентиляция','Трубопровод / сантехника','Пожаротушение'];
+ const c=calcKP(dr.rows||[]);
+ const logParsed=parseLogText((dr.fmLog||'')+' '+(dr.fmRent||''));
+ const logSum=logParsed.reduce((a,x)=>a+x.v,0);
+
+ let stepBody='';
+ if(dr.step===1){
+  stepBody=`
+  <section class="card" id="card-wiz-step1">
+   <div class="card-h"><div><h2>Шаг 1 · Загрузка документа проекта</h2><div class="muted" style="margin-top:2px">Загрузите один документ (PDF, ТЗ или спецификацию) — система сама распознает разделы, объект и заказчика</div></div></div>
+   <div class="card-b">
+    <div id="wrap-wiz-pdf">
+     <div class="drop ${dr.fileName?'attached':''}" id="drop-wiz-pdf" data-file-pick="wiz_doc" style="padding:26px 20px">
+      ${ic(dr.fileName?'check':'upload','l')}
+      <div>
+       <b style="color:var(--ink);font-weight:620;font-size:15px">${dr.fileName?esc(dr.fileName):'Выбрать документ проекта с компьютера'}</b>
+       <div class="sm" style="margin-top:3px">${dr.fileName?`${esc(dr.fileMeta||'Загружен')} · данные распознаны — можно перейти к Шагу 2`:'Поддерживаются .pdf, .xlsx, .docx · нажмите или перетащите файл сюда'}</div>
+      </div>
+     </div>
+     <div class="drop-row">
+      <button type="button" class="drop-sub" id="btn-wiz-sample-pdf" data-wiz-sample-doc="1702_25_1_АПТ1_Пожаротушение.pdf">или подставить пример PDF (1702/25-1-АПТ1 · 22 листа · 4,4 МБ)</button>
+      ${dr.fileName?`<button type="button" class="btn pri sm" data-wiz-step="2">Перейти к проверке проекта →</button>`:''}
+     </div>
+    </div>
+   </div>
+  </section>`;
+ } else if(dr.step===2){
+  const pi=dr.parsedInfo;
+  stepBody=`
+  <section class="card" id="card-wiz-step2">
+   <div class="card-h"><div><h2>Шаг 2 · Превью и создание проекта</h2><div class="muted" style="margin-top:2px">Проверьте распознанные данные из «${esc(dr.fileName)}», поправьте при необходимости и создайте проект</div></div><button type="button" class="btn ghost sm" data-wiz-step="1">Заменить файл</button></div>
+   <div class="card-b">
+    ${pi?`<div class="parse-box">
+     <div><div class="pk">Источник разбора</div><div class="pv">${esc(pi.source)}</div></div>
+     <div><div class="pk">Объём файла</div><div class="pv">${esc(pi.sheets)}</div></div>
+     <div><div class="pk">Найдены разделы</div><div class="pv">${esc((pi.scopes||[]).join(', '))}</div></div>
+     <div style="grid-column:1/-1"><div class="pk">Извлечено из документа</div><div style="font-size:12.5px;color:var(--ink-2);margin-top:2px">${esc(pi.note)}</div></div>
+    </div>`:''}
+    <div class="g2e" style="gap:14px">
+     <div class="field" style="margin:0">
+      <label>Заказчик</label>
+      <div class="combo ${DRAFT_UI.comboOpen?'open':''}" id="client-combo">
+       <div class="combo-inp-wrap">
+        <input class="inp" id="d-client" autocomplete="off" spellcheck="false" data-dr-field="client" value="${esc(dr.client)}" placeholder="Нажмите для списка заказчиков или введите нового…">
+        <span class="combo-caret">${ic('right','xs')}</span>
+       </div>
+       <div class="combo-menu" id="client-combo-menu">${clientComboMenuHTML('')}</div>
+      </div>
+     </div>
+     <div class="field" style="margin:0"><label>Название объекта</label><input class="inp" id="d-name" data-dr-field="name" value="${esc(dr.name)}" placeholder="Например, Складской блок Б · ОВиК и АПТ"></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+     <label>Разделы проекта</label>
+     <div class="scope" style="margin-bottom:8px">${allScopes.map(sc=>{const on=(dr.scopes||[]).includes(sc);return `<span class="chk ${on?'on':''}" data-dr-scope="${sc}"><span class="bx">${on?ic('check','xs'):''}</span>${sc}</span>`}).join('')}</div>
+     <input class="inp" id="d-scope" data-dr-field="scope" value="${esc(dr.scope)}" placeholder="Вентиляция, трубопроводы, пожаротушение">
+    </div>
+    <div class="g2e" style="gap:14px">
+     <div class="field" style="margin:0"><label>Главный инженер</label><select class="inp" id="d-eng" data-dr-field="eng">${['Павел Морозов'].map(x=>`<option ${dr.eng===x?'selected':''}>${x}</option>`).join('')}</select></div>
+     <div class="field" style="margin:0"><label>Прораб <span class="faint">(можно назначить позже на шаге просчёта)</span></label><select class="inp" id="d-fm" data-dr-field="fm"><option value="" ${!dr.fm?'selected':''}>Не назначен</option>${['Илья Серов','Андрей (Витебск)','Денис Кузнецов'].map(x=>`<option ${dr.fm===x?'selected':''}>${x}</option>`).join('')}</select></div>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft);flex-wrap:wrap;gap:10px">
+     <span class="muted sm">${dr.projectCreated?'Проект создан — правки обновляют его автоматически':'После создания ИИ сразу соберёт стартовую ведомость просчёта'}</span>
+     <button type="button" class="btn pri" id="btn-wiz-create" data-wiz-create="1">${ic('spark')} ${dr.projectCreated?'Сохранить и перейти к просчёту →':'Создать проект и запустить ИИ →'}</button>
+    </div>
+   </div>
+  </section>`;
+ } else if(dr.step===3){
+  const st=dr.subTab||'dir';
+  stepBody=`
+  <section class="card" id="card-wiz-step3">
+   <div class="card-h">
+    <div><h2>Шаг 3 · Просчёты</h2><div class="muted" style="margin-top:2px">ИИ формирует таблицу → Директор правит в 1 клик и передаёт прорабу → прораб добавляет счета и логистику</div></div>
+    <span class="pill acc num" id="wiz-step3-total">${money(c.grand,1)} с НДС</span>
+   </div>
+   <div class="card-b">
+    <div class="subtabs">
+     <button type="button" class="subtab ${st==='ai'?'on':''}" id="tab-wiz-ai" data-wiz-sub="ai">${ic('spark','xs')} 1. ИИ-просчёт</button>
+     <button type="button" class="subtab ${st==='dir'?'on':''}" id="tab-wiz-dir" data-wiz-sub="dir">${ic('pen','xs')} 2. Директор · правка (${dr.rows.length})</button>
+     <button type="button" class="subtab ${st==='fm'?'on':''}" id="tab-wiz-fm" data-wiz-sub="fm" ${!dr.passedToForeman&&!dr.fm?'':''}>${ic('users','xs')} 3. Прораб · логистика и счета ${dr.fmInvs.length||dr.fmLog?'✓':''}</button>
+    </div>
+    ${st==='ai'?`
+     <div class="stack" style="gap:12px">
+      <div class="okbox" style="margin:0">${ic('spark','s')}<span><b>Контекст текущей таблицы:</b> ${dr.rows.length} ${plural(dr.rows.length,['позиция','позиции','позиций'])} · ${money(c.grand,1)} с НДС (из файла «${esc(dr.fileName)}»). ИИ доработает существующую таблицу по вашему запросу.</span></div>
+      <div class="field" style="margin:0">
+       <label>Уточняющий запрос для ИИ</label>
+       <div class="taw"><textarea class="ta" id="wiz-ai-prompt" data-dr-field="prompt" style="min-height:92px" placeholder="Например: добавь гидравлические испытания (опрессовку) и покраску труб в 2 слоя, проверь объёмы арматуры">${esc(dr.prompt)}</textarea><button type="button" class="mic" data-act="dictate" data-target="wiz-ai-prompt" aria-label="Надиктовать">${ic('mic','s')}</button></div>
+      </div>
+      <div class="row" style="flex-wrap:wrap;gap:6px">
+       <span class="muted xs">Быстрые правки:</span>
+       <button type="button" class="btn ghost sm" data-ai-chip="Добавь гидравлические испытания (опрессовку) и покраску труб в 2 слоя.">+ Опрессовка и покраска</button>
+       <button type="button" class="btn ghost sm" data-ai-chip="Добавь аренду подъёмника в логистику (+1 200 BYN).">+ Подъёмник</button>
+       <button type="button" class="btn ghost sm" data-ai-chip="Снизь объёмы работ на 10% для оптимизации КП.">−10% объёмы работ</button>
+      </div>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:8px">
+       <span class="muted xs">После генерации вы автоматически вернётесь на вкладку «Директор · правка»</span>
+       <button type="button" class="btn acc" id="btn-wiz-ai-run" data-wiz-ai-run="1">${ic('spark')} Пересчитать таблицу с ИИ</button>
+      </div>
+      ${dr.aiHistory&&dr.aiHistory.length?`<div class="cmt-box"><b style="font-size:12px">История прогонов ИИ:</b>${dr.aiHistory.slice(0,3).map(h=>`<div class="muted xs" style="margin-top:4px">${esc(h.when)} · ${esc(h.summary)}</div>`).join('')}</div>`:''}
+     </div>`
+    :st==='dir'?`
+     <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+       <button type="button" class="btn ${dr.editMode?'acc':'acc-soft'} sm" id="btn-wiz-edit-toggle" data-wiz-edit="1">${ic('pen')} ${dr.editMode?'Править таблицу (активно)':'Править таблицу'}</button>
+       <button type="button" class="btn sm" data-wiz-row-add="1">${ic('plus')} Позиция</button>
+       <button type="button" class="btn ghost sm" data-wiz-sub="ai">${ic('spark','xs')} Доработать через ИИ</button>
+      </div>
+      <span class="muted xs">Любая ячейка редактируется в 1 клик · итоги пересчитываются сразу</span>
+     </div>
+     <div class="tscroll"><table class="ed-tbl inline-ed ${dr.editMode?'editing':''}" style="min-width:840px">
+      <thead><tr><th style="width:28px">#</th><th style="min-width:260px">Наименование</th><th style="width:146px">Категория</th><th style="width:70px">Ед.</th><th style="width:78px;text-align:right">Кол-во</th><th style="width:102px;text-align:right">Себест./ед.</th><th style="width:118px;text-align:right">Клиенту, BYN</th><th style="width:32px"></th></tr></thead>
+      <tbody>
+       ${dr.rows.map((r,i)=>{const cl=(Number(r.qty)||0)*(Number(r.cost)||0)*rowMult(r.cat);return `<tr>
+        <td class="muted">${i+1}</td>
+        <td><input data-wr-f="n" data-i="${i}" value="${esc(r.n)}" placeholder="Наименование"></td>
+        <td><select data-wr-f="cat" data-i="${i}">${Object.entries(CAT_LBL).map(([k,v])=>`<option value="${k}" ${r.cat===k?'selected':''}>${v}</option>`).join('')}</select></td>
+        <td><input data-wr-f="u" data-i="${i}" value="${esc(r.u)}" placeholder="ед."></td>
+        <td><input class="num" data-wr-f="qty" data-i="${i}" value="${r.qty}" inputmode="decimal"></td>
+        <td><input class="num" data-wr-f="cost" data-i="${i}" value="${r.cost}" inputmode="decimal"></td>
+        <td class="r num" id="wr-tot-${i}" style="font-weight:600;padding-right:8px">${nf2.format(cl)}</td>
+        <td><button type="button" class="ed-del" data-wiz-row-del="${i}" aria-label="Удалить">${ic('x','xs')}</button></td>
+       </tr>`}).join('')}
+      </tbody>
+     </table></div>
+     <div class="ed-summary" id="wiz-sum-bar">
+      <span>Себестоимость: <b>${money(c.cost,1)}</b></span>
+      <span>Без НДС: <b>${money(c.base,1)}</b></span>
+      <span>НДС ${Math.round(MARKUPS.vat*100)}%: <b>${money(c.vat,1)}</b></span>
+      <span>Итого с НДС: <b style="color:var(--accent-ink)">${money(c.grand,1)}</b></span>
+      <span>Маржа: <b>${c.margin}%</b></span>
+     </div>
+     <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft)">
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+       <label class="muted sm" for="wiz-assign-fm">Прораб:</label>
+       <select class="inp" id="wiz-assign-fm" data-dr-field="fm" style="height:34px;width:auto;min-width:170px">
+        <option value="" ${!dr.fm?'selected':''}>Выберите прораба…</option>
+        ${['Илья Серов','Андрей (Витебск)','Денис Кузнецов'].map(x=>`<option ${dr.fm===x?'selected':''}>${x}</option>`).join('')}
+       </select>
+       ${dr.passedToForeman?`<span class="pill ok">${ic('check','xs')} Передано: ${esc(dr.fm)}</span>`:''}
+      </div>
+      <div class="row" style="gap:8px">
+       <button type="button" class="btn pri" id="btn-wiz-pass-fm" data-wiz-pass-fm="1">${dr.passedToForeman?'К данным прораба →':'Утвердить и передать прорабу →'}</button>
+      </div>
+     </div>`
+    :`
+     <div class="stack" style="gap:14px">
+      <div class="okbox" style="margin:0">${ic('users','s')}<span><b>Прораб ${esc(dr.fm||'Илья Серов')}</b> может сразу прикрепить счета поставщиков и надиктовать логистику / аренду — суммы автоматически попадают в таблицу и КП в реальном времени.</span></div>
+      <div class="g2e" style="gap:14px">
+       <div class="stack" style="gap:10px">
+        <div class="drop ${dr.fmInvs.length?'attached':''}" id="drop-wiz-fminv" data-file-pick="wiz_fminv">${ic(dr.fmInvs.length?'check':'upload')}<div><b style="color:var(--ink);font-weight:600">${dr.fmInvs.length?`Счетов прикреплено: ${dr.fmInvs.length}`:'Прикрепить счёт поставщика (PDF / фото)'}</b><div class="sm">Выберите файл или перетащите сюда</div></div></div>
+        <div class="drop-row" style="margin-top:0"><button type="button" class="drop-sub" id="btn-wiz-sample-fminv" data-wiz-add-fminv="1">или подставить пример счёта (ТД «Сантехкомплект» · 36 800 BYN)</button></div>
+        ${dr.fmInvs.length?`<div class="divl" style="border:1px solid var(--line-soft);border-radius:10px">${dr.fmInvs.map((v,i)=>`<div class="feed"><span class="fi">${ic('clip','s')}</span><div style="flex:1;min-width:0"><b>${esc(v[0])}</b><div class="muted sm">${esc(v[1])}</div></div><b class="num">${money(v[2])}</b><button type="button" class="ed-del" data-wiz-del-fminv="${i}">${ic('x','xs')}</button></div>`).join('')}</div>`:''}
+       </div>
+       <div class="stack" style="gap:10px">
+        <div class="field" style="margin:0"><label>Логистика · топливо, подъёмники, доставка</label><div class="taw"><textarea class="ta" id="wiz-fm-log" data-dr-field="fmLog" style="min-height:70px" placeholder="Например: газель 4 рейса по 180, топливо ~250, подъёмник 2 нед">${esc(dr.fmLog)}</textarea><button type="button" class="mic" data-act="dictate" data-target="wiz-fm-log" aria-label="Надиктовать">${ic('mic','s')}</button></div></div>
+        <div class="field" style="margin:0"><label>Аренда оборудования</label><div class="taw"><textarea class="ta" id="wiz-fm-rent" data-dr-field="fmRent" style="min-height:66px" placeholder="Например: леса 40 м² на месяц, 2 стремянки">${esc(dr.fmRent)}</textarea><button type="button" class="mic" data-act="dictate" data-target="wiz-fm-rent" aria-label="Надиктовать">${ic('mic','s')}</button></div></div>
+        <div class="parsed" id="wiz-log-pills">${logParsed.map(p=>`<span class="pill line">${esc(p.l)} · ${nf0.format(p.v)}</span>`).join('')}<span class="pill acc">${ic('spark')} Себест. логистики: ${money(logSum)}</span></div>
+       </div>
+      </div>
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid var(--line-soft)">
+       <button type="button" class="btn ghost sm" data-wiz-sub="dir">← Вернуться к таблице</button>
+       <button type="button" class="btn pri" id="btn-wiz-to-kp" data-wiz-step="4">Таблица готова → к КП и договору</button>
+      </div>
+     </div>`}
+   </div>
+  </section>`;
+ } else {
+  const isXls=dr.kpView==='xls';
+  stepBody=`
+  <section class="card" id="card-wiz-step4">
+   <div class="card-h">
+    <div><h2>Шаг 4 · КП и договор</h2><div class="muted" style="margin-top:2px">Данные синхронизируются в реальном времени из просчёта и карточки проекта</div></div>
+    <div class="seg">
+     <button type="button" class="${!isXls?'on':''}" id="btn-kpview-erp" data-wiz-kpview="erp">Карточка ERP</button>
+     <button type="button" class="${isXls?'on':''}" id="btn-kpview-xls" data-wiz-kpview="xls">Excel / Документ</button>
+    </div>
+   </div>
+   <div class="card-b">
+    ${isXls?`
+     ${kpExcelAndDocHTML({rows:dr.rows,client:dr.client,name:dr.name,contractNo:dr.contractNo,requisites:dr.requisites,docTab:dr.docTab,onTabAttr:'data-wiz-doctab',onDlKp:'data-wiz-dl="kp"',onDlLetter:'data-wiz-dl="letter"',onDlContract:'data-wiz-dl="contract"'})}
+     <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)">
+      <button type="button" class="btn acc-soft sm" data-wiz-step="3">${ic('pen')} Поправить просчёт (обновит документ сразу)</button>
+      <button type="button" class="btn ok" id="btn-wiz-sign" data-wiz-sign="1">${ic('check')} Подписать договор → к ГПР</button>
+     </div>`
+    :`
+     <div class="g2e" style="gap:18px">
+      <div class="totals">
+       <div class="kv"><span>Заказчик</span><b>${esc(dr.client||'—')}</b></div>
+       <div class="kv"><span>Объект</span><b>${esc(dr.name||'—')}</b></div>
+       <div class="hr"></div>
+       <div class="kv"><span>Работы · себест. ${nf0.format(c.by.work[0])} ×${MARKUPS.work}</span><b class="num">${money(c.by.work[1])}</b></div>
+       <div class="kv"><span>Материалы, вспом. и расходники +${Math.round((MARKUPS.mat-1)*100)}%</span><b class="num">${money(c.by.mat[1]+c.by.aux[1]+c.by.cons[1])}</b></div>
+       <div class="kv"><span>Логистика и аренда (+${Math.round((MARKUPS.mat-1)*100)}%)</span><b class="num">${money(c.by.log[1])}</b></div>
+       <div class="hr"></div>
+       <div class="kv"><span>Итого без НДС (маржа ${c.margin}%)</span><b class="num">${money(c.base,1)}</b></div>
+       <div class="kv"><span>НДС ${Math.round(MARKUPS.vat*100)}%</span><span class="num">${money(c.vat,1)}</span></div>
+       <div class="kv grand"><span>Итого с НДС</span><span class="num">${money(c.grand,1)}</span></div>
+      </div>
+      <div class="stack" style="gap:10px">
+       <div class="g2e" style="gap:10px">
+        <div class="field" style="margin:0"><label>Номер договора</label><input class="inp" data-dr-field="contractNo" value="${esc(dr.contractNo)}"></div>
+        <div class="field" style="margin:0"><label>Проверка юристом</label><div class="row" style="height:40px"><button type="button" class="switch ${dr.lawyer?'on':''}" data-wiz-lawyer="1"></button><span class="sm">${dr.lawyer?'Отправить юристу':'Без юриста'}</span></div></div>
+       </div>
+       <div class="field" style="margin:0"><label>Реквизиты заказчика (подставляются в договор)</label><input class="inp" data-dr-field="requisites" value="${esc(dr.requisites)}"></div>
+       <div class="row" style="flex-wrap:wrap;gap:8px">
+        <button type="button" class="btn sm" data-wiz-dl="kp">${ic('download')} КП (.xlsx)</button>
+        <button type="button" class="btn sm" data-wiz-dl="letter">${ic('download')} Сопровод (.docx)</button>
+        <button type="button" class="btn sm" data-wiz-dl="contract">${ic('download')} Договор (.docx)</button>
+        <button type="button" class="btn acc-soft sm" data-wiz-step="3">${ic('pen')} Править таблицу</button>
+       </div>
+       <button type="button" class="btn ok lg" id="btn-wiz-sign" data-wiz-sign="1" style="margin-top:4px">${ic('check')} Подписать договор → к ГПР</button>
+      </div>
+     </div>`}
+   </div>
+  </section>`;
+ }
+
+ const lockedBelow=stepsMeta.filter(s=>!s.en);
+ return `
+ <div class="crumb hide-m"><a data-go="home">Центр действий</a>${ic('right','xs')}<a data-go="objects">Объекты</a>${ic('right','xs')}<span>Новый проект</span></div>
+ <div class="ph" style="align-items:flex-start">
+  <div style="min-width:0;flex:1">
+   <h1>${dr.name?esc(dr.name):'Новый проект'}</h1>
+   <div class="sub">Черновик сохраняется автоматически · ${esc(dr.updatedAt)}${dr.fileName?' · '+esc(dr.fileName.length>36?dr.fileName.slice(0,34)+'…':dr.fileName):''}</div>
+  </div>
+  <div class="row" style="gap:8px;flex:none">
+   <button type="button" class="btn sm" id="btn-toggle-drafts" data-toggle-drafts="1">${ic('book','s')} Черновики (${actList.length}${archList.length?' · архив '+archList.length:''})</button>
+   <button type="button" class="btn pri sm" data-new-draft="1">${ic('plus')} Новый черновик</button>
+  </div>
+ </div>
+ ${DRAFT_UI.open?`
+  <section class="card" id="card-drafts-mgr" style="margin-bottom:16px">
+   <div class="card-h">
+    <div class="seg">
+     <button type="button" class="${DRAFT_UI.tab==='active'?'on':''}" data-draft-tab="active">Активные<span class="c">${actList.length}</span></button>
+     <button type="button" class="${DRAFT_UI.tab==='arch'?'on':''}" data-draft-tab="arch">Архив<span class="c">${archList.length}</span></button>
+    </div>
+    <button type="button" class="btn ghost sm" data-toggle-drafts="1">${ic('x','s')}</button>
+   </div>
+   <div class="draft-list">
+    ${shownDrafts.length?shownDrafts.map((d,idx)=>`
+     <div class="draft-item ${d.id===dr.id?'on':''}">
+      <div class="dm" data-pick-draft="${d.id}">
+       <div class="row" style="gap:8px"><b style="min-width:0">${esc(d.name||d.fileName||'Пустой черновик')}</b>${d.id===dr.id?'<span class="pill acc" style="flex:none">Открыт</span>':''}</div>
+       <span>${esc(d.client||'Заказчик не указан')} · Шаг ${d.step}/4 · обновлён ${esc(d.updatedAt)}</span>
+      </div>
+      <div class="draft-acts">
+       ${!d.archived?`<button type="button" data-draft-top="${d.id}" title="Вверх" ${idx===0?'disabled':''}>↑</button><button type="button" data-draft-bot="${d.id}" title="Вниз" ${idx===shownDrafts.length-1?'disabled':''}>↓</button>`:''}
+       <button type="button" data-draft-arch="${d.id}">${d.archived?'Вернуть':'В архив'}</button>
+       <button type="button" class="danger" data-draft-del="${d.id}" aria-label="Удалить">${ic('x','xs')}</button>
+      </div>
+     </div>`).join(''):`<div class="empty">${DRAFT_UI.tab==='arch'?'Архив пуст':'Нет активных черновиков'}</div>`}
+   </div>
+  </section>`:''}
+ <div class="wiz-steps" role="tablist">
+  ${stepsMeta.map(s=>`
+   <button type="button" class="wiz-step ${dr.step===s.n?'on':''} ${s.ok&&dr.step!==s.n?'done':''} ${!s.en?'locked':''}" data-wiz-step="${s.n}" ${!s.en?'disabled':''}>
+    <span class="wiz-num">${s.ok&&dr.step!==s.n?ic('check','xs'):!s.en?ic('lock','xs'):s.n}</span>
+    <span class="wiz-t"><b>${s.n}. ${s.t}</b><span>${esc(s.s)}</span></span>
+   </button>`).join('')}
+ </div>
+ ${stepBody}
+ ${lockedBelow.length?`<div class="wiz-locked-list">${lockedBelow.map(s=>`<div class="wiz-locked-row">${ic('lock','s')}<span>Шаг ${s.n} · ${s.t}</span><span class="faint xs" style="margin-left:auto">${esc(s.s)}</span></div>`).join('')}</div>`:''}`;
 }
 
 /* ---------- object workspace ---------- */
@@ -1548,7 +2202,7 @@ function kpSources(o,done){
   {id:'dir',ic:'pen',n:'Директор',s:`${kp.rows.length} ${plural(kp.rows.length,['позиция','позиции','позиций'])} · ${kp.dirUpdated||'актуальная'}`,d:'Редактируется во встроенной таблице'},
   {id:'fm',ic:'users',n:'Прорабы',s:`${invCnt} ${plural(invCnt,['счёт','счёта','счетов'])} · ${o.fm}`,d:'Счета поставщиков + логистика'},
  ];
- return `<section class="card" id="card-kp-src"><div class="card-h"><div class="row"><span class="stepn ${kp.rows.length?'done':'todo'}">2</span><h2>Просчёты — 3 источника</h2></div><button class="btn pri sm" id="btn-open-kp-ed" data-ed-kind="kp" data-ed-id="${o.id}">${ic('pen')} Открыть таблицу в редакторе</button></div>
+ return `<section class="card" id="card-kp-src"><div class="card-h"><div class="row"><span class="stepn ${kp.rows.length?'done':'todo'}">2</span><h2>Просчёты — 3 источника</h2></div><button class="btn acc sm" id="btn-open-kp-ed" data-ed-kind="kp" data-ed-id="${o.id}">${ic('pen')} Править таблицу</button></div>
   <div class="card-b"><div class="g3" style="margin-bottom:16px">${SRC.map(s=>`<button class="src ${KPSRC===s.id?'on':''}" data-src="${s.id}"><span class="sh"><span class="srcico ${s.id==='ai'?'ai':''}">${ic(s.ic,'s')}</span>${s.n}</span><span class="sb">${s.s}</span><span class="sb">${s.d}</span></button>`).join('')}</div>
   ${kp.rows.length?`<div class="tscroll"><table class="tbl" style="min-width:640px"><thead><tr><th>Позиция</th><th>Ед.</th><th class="r">ИИ</th><th class="r">Директор</th><th class="r">Прорабы</th><th class="r">Итого клиенту</th></tr></thead><tbody>
    ${kp.rows.slice(0,6).map(r=>{const diff=r.ai!=null&&r.ai!==r.qty;const cl=r.qty*r.cost*rowMult(r.cat);return `<tr><td>${esc(r.n)}</td><td class="muted">${esc(r.u)}</td><td class="r ${KPSRC==='ai'?'':'muted'}">${r.ai??'—'}</td><td class="r ${diff?'diff':''}">${r.qty}${diff?' ≠':''}</td><td class="r muted">${esc(r.fm||'—')}</td><td class="r" style="font-weight:600">${money(cl)}</td></tr>`}).join('')}
@@ -1590,17 +2244,25 @@ function kpTotalsHTML(o,sent){
 function kpResult(o,sent){
  const kp=kpFor(o.id);
  const c=calcKP(kp.rows);
- return `<section class="card" id="card-kp-res"><div class="card-h"><div class="row"><span class="stepn ${sent?'done':'todo'}">4</span><h2>Итог, КП и договор</h2></div>${sent?'<span class="pill acc">КП отправлено 28 окт</span>':'<span class="pill line">Черновик</span>'}</div>
-  <div class="card-b g2e">
+ const isXls=KP_VIEW_MODE==='xls';
+ return `<section class="card" id="card-kp-res"><div class="card-h"><div class="row"><span class="stepn ${sent?'done':'todo'}">4</span><h2>Итог, КП и договор</h2></div><div class="row" style="gap:8px"><div class="seg"><button type="button" class="${!isXls?'on':''}" data-obj-kpview="erp">Карточка ERP</button><button type="button" class="${isXls?'on':''}" data-obj-kpview="xls">Excel / Документ</button></div>${sent?'<span class="pill acc">КП отправлено</span>':'<span class="pill line">Черновик</span>'}</div></div>
+  <div class="card-b">
+   ${isXls?`
+    ${kpExcelAndDocHTML({rows:kp.rows,client:o.client,name:o.name,contractNo:o.doc||'№ 10.12-26',requisites:`Заказчик: ${o.client}`,docTab:KP_DOC_TAB,onTabAttr:'data-obj-doctab',onDlKp:`data-dl-obj-kp="${o.id}"`,onDlLetter:'data-dl="letter"',onDlContract:'data-dl="dogovor"'})}
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)">
+     <button class="btn acc-soft sm" data-ed-kind="kp" data-ed-id="${o.id}">${ic('pen')} Править ведомость КП</button>
+     ${kp.rows.length?`<button class="btn ok" id="btn-sign-contract" data-act="signcontract" data-id="${o.id}">${ic('check')} Подписать договор → к ГПР</button>`:''}
+    </div>`
+   :`<div class="g2e">
    <div class="totals" id="kp-res-totals">${kpTotalsHTML(o,sent)}</div>
    <div class="stack" style="gap:10px">
     ${sent?fileRow('xlsx','КП 28-10-2026.xlsx',`Формат «Новые КП3» · ${kp.rows.length} поз.`,'','kp',`kp:${o.id}`):`<button class="btn pri lg" id="btn-dl-kp" data-dl-obj-kp="${o.id}">${ic('download')} Сформировать и скачать КП (.xlsx)</button>`}
-    ${sent?fileRow('docx','Сопроводительное письмо.docx',`КП 28-10/2026 · ${money(c.base,1)} без НДС`,'','letter','doc:letter'):`<button class="btn" data-ed-kind="kp" data-ed-id="${o.id}">${ic('pen')} Править ведомость КП</button>`}
+    ${sent?fileRow('docx','Сопроводительное письмо.docx',`КП 28-10/2026 · ${money(c.base,1)} без НДС`,'','letter','doc:letter'):`<button class="btn acc-soft" data-ed-kind="kp" data-ed-id="${o.id}">${ic('pen')} Править ведомость КП</button>`}
     ${sent?fileRow('pdf','Договор подряда · ТОЦ.pdf','Прислал заказчик 6 дек · реквизиты вставлены','','dogovor','doc:dogovor'):`<div class="drop ${ATTACHED['dog_'+o.id]?'attached':''}" data-attach="dog_${o.id}" data-fname="Договор_${o.short}.pdf">${ic(ATTACHED['dog_'+o.id]?'check':'upload')}<div><b style="color:var(--ink);font-weight:600">${ATTACHED['dog_'+o.id]||'Прикрепить договор'}</b><div class="sm">${ATTACHED['dog_'+o.id]?'Файл прикреплён к объекту':'Загрузите PDF от заказчика'}</div></div></div>`}
     ${kp.rows.length?`<button class="btn ok" id="btn-sign-contract" data-act="signcontract" data-id="${o.id}">${ic('check')} Подписать договор → к ГПР</button>`:''}
     ${sent?`<div class="row" style="padding:4px 2px"><button class="switch ${LAWYER?'on':''}" data-act="lawyer" aria-label="Проверка юристом"></button><div style="flex:1"><b style="font-weight:600">Проверка юристом</b><div class="muted sm">${LAWYER?'У юриста с 8 дек · ответ до 12 дек':'Не требуется'}</div></div></div>`:''}
    </div>
-  </div></section>`;
+  </div>`}</div></section>`;
 }
 function marginCard(){return `<section class="card"><div class="card-h"><h2>Наценки по договору</h2><a class="link" data-go-rates="1">Изменить в Библиотеке</a></div><div class="card-b"><div class="margins" style="flex-direction:column;align-items:stretch"><span class="mchip">Работы (ФОТ) <b style="margin-left:auto">×${MARKUPS.work}</b></span><span class="mchip">Материалы (все три вида) <b style="margin-left:auto">+${Math.round((MARKUPS.mat-1)*100)}%</b></span><span class="mchip">НДС <b style="margin-left:auto">${Math.round(MARKUPS.vat*100)}%</b></span></div></div></section>`}
 function kpLimited(o,state){
@@ -2197,26 +2859,22 @@ function sheetHTML(k){
 /* ---------- GUIDED LIVE DEMO TOURS (true end-to-end flows with dynamic context) ---------- */
 const TOURS=[
  {
-  id:'new_obj_e2e',ic:'spark',title:'Новый объект: от загрузки PDF до КП и ГПР',
-  sub:'Полный цикл: PDF-проект → 3 источника просчёта → счета прораба → редактор КП → договор → ГПР и календарь актов',
-  route:'Директор → Прораб → Директор → Гл. инженер · 12 шагов',
+  id:'new_obj_e2e',ic:'spark',title:'Новый проект: от загрузки PDF до КП, Excel и ГПР',
+  sub:'Сквозной цикл: авто-разбор PDF → проверка заказчика → ИИ-таблица и правки в 1 клик → счета прораба → живой Excel КП и договор → ГПР',
+  route:'Директор → Прораб → Гл. инженер · 10 шагов',
   steps:[
-   {type:'intro',title:'Новый объект: от PDF до ГПР',body:'Пройдём полный сквозной путь нового заказа с нуля: Директор создаёт объект и загружает PDF-проект, ИИ формирует просчёт, Прораб добавляет счета и логистику, Директор правит КП в редакторе и подписывает договор, а Главный инженер утверждает ГПР и календарь актов.',role:'director'},
-   {type:'action',role:'director',v:'objects',sel:'#btn-new-obj',wait:'sheet_newobj',title:'Шаг 1 · Создать новый объект',body:'Нажмите «+ Новый объект» в списке объектов по заказчикам, чтобы завести новый запрос.'},
-   {type:'action',role:'director',sel:'#wrap-newobj-pdf',wait:'pdf_attached',hint:'Выберите PDF или нажмите «подставить пример»',title:'Шаг 2 · Загрузить проект PDF',body:'Выберите реальный PDF-файл со своего компьютера (или нажмите «подставить пример PDF» ниже).'},
-   {type:'action',role:'director',sel:'#btn-sheet-ok',wait:'obj_created',title:'Шаг 3 · Сохранить и перейти к просчёту',body:'При желании укажите заказчика и название объекта, затем нажмите «Создать объект» — карточка сразу откроется на этапе 1 «Просчёт и КП».'},
-   {type:'action',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-ai-calc',wait:'aicalc',title:'Шаг 4 · Сформировать просчёт ИИ по PDF',body:'Нажмите «Сформировать просчёт ИИ» — система извлечёт работы и объёмы из PDF по ставкам из Библиотеки.'},
-   {type:'spot',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#card-kp-src',title:'Шаг 5 · Обзор: 3 источника в одной таблице',body:'Здесь рядом сведены ИИ, правки Директора и данные Прорабов. Расхождения подсвечиваются значком «≠», а ставки берутся из раздела «Библиотека».'},
-   {type:'handoff',title:'Переключаемся на Прораба',body:'Черновик ИИ готов. Прораб Илья Серов видит новый объект (без маржи и цен КП) и добавляет счета поставщиков и логистику.',role:'foreman'},
-   {type:'action',role:'foreman',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-send-kplim',wait:'kplim_sent',title:'Шаг 6 · Прораб передаёт счета и логистику',body:'Можете прикрепить реальный PDF счёта или нажать микрофон диктовки, затем нажмите «Отправить в просчёт».'},
-   {type:'handoff',title:'Возвращаемся к Директору',body:'Логистика и счета прораба уже в просчёте. Директор открывает встроенный редактор ведомости и фиксирует итоговую сумму КП.',role:'director'},
-   {type:'action',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-open-kp-ed',wait:'ed_open',title:'Шаг 7 · Встроенный редактор ведомости КП',body:'Нажмите «Открыть таблицу в редакторе» — откроется таблица с живыми формулами ×2 на ФОТ, +30% на материалы и НДС 20%.'},
-   {type:'action',role:'director',sel:'#btn-ed-save',wait:'ed_save',title:'Шаг 8 · Сохранить правки ведомости',body:'Измените любое количество или цену прямо в ячейках и нажмите «Сохранить изменения» — итог КП пересчитается.'},
-   {type:'action',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-sign-contract',wait:'contract_signed',title:'Шаг 9 · КП, выгрузка .xlsx и договор',body:'Кнопка выше выгружает готовое КП в Excel. Нажмите «Подписать договор → к ГПР» — объект перейдёт на этап подготовки и попадёт в Финансы компании.'},
+   {type:'intro',title:'Новый проект: от PDF до ГПР',body:'Пройдём полный сквозной путь нового заказа на отдельной странице создания проекта с автосохранением черновиков: загрузка PDF → авто-превью → таблица ИИ и правки Директора → данные прораба → живой Excel/документ КП и договор → ГПР.',role:'director'},
+   {type:'action',role:'director',v:'home',sel:'#btn-home-newclient',wait:'wiz_opened',title:'Шаг 1 · Открыть создание нового проекта',body:'Нажмите «Новый клиент / объект» в виджете «Быстрые действия» на главной — откроется отдельная страница с автосохранением черновиков.'},
+   {type:'action',role:'director',sel:'#wrap-wiz-pdf',wait:'wiz_doc_loaded',hint:'Выберите PDF или нажмите «подставить пример»',title:'Шаг 2 · Загрузить документ проекта (Шаг 1)',body:'Пока файл не загружен, следующие шаги заблокированы. Выберите реальный PDF с компьютера или нажмите «подставить пример PDF».'},
+   {type:'action',role:'director',sel:'#btn-wiz-create',wait:'wiz_project_created',title:'Шаг 3 · Проверить распознанные данные и создать проект',body:'Система сама распознала заказчика, объект и разделы (поле «Заказчик» открывает кастомный список с фильтром). Нажмите «Создать проект и запустить ИИ →».'},
+   {type:'action',role:'director',sel:'#btn-wiz-pass-fm',wait:'wiz_passed_fm',title:'Шаг 4 · Таблица ИИ, правки и передача прорабу',body:'ИИ сразу собрал ведомость. Вы можете кликнуть любую ячейку, нажать акцентную кнопку «Править таблицу» или перейти на вкладку ИИ для доработки. Нажмите «Утвердить и передать прорабу →».'},
+   {type:'action',role:'director',sel:'#btn-wiz-to-kp',wait:'wiz_step_4',title:'Шаг 5 · Ввод логистики и счетов прораба',body:'Здесь прораб (или вы сразу) может прикрепить счета поставщиков и надиктовать логистику/аренду — они мгновенно пересчитают КП. Нажмите «Таблица готова → к КП и договору».'},
+   {type:'action',role:'director',sel:'#btn-kpview-xls',wait:'wiz_xls_view',title:'Шаг 6 · Переключить КП в вид Excel / Документ',body:'Нажмите «Excel / Документ», чтобы увидеть живую таблицу КП с формулами и печатные бланки сопровода и договора.'},
+   {type:'action',role:'director',sel:'#btn-wiz-sign',wait:'contract_signed',title:'Шаг 7 · Подписать договор → к ГПР',body:'Нажмите «Подписать договор → к ГПР» — договор зафиксируется в Финансах компании, а объект откроется на этапе подготовки.'},
    {type:'handoff',title:'Переключаемся на Главного инженера',body:'Договор подписан! Павел Морозов формирует и утверждает График производства работ (ГПР) по новому объекту.',role:'engineer'},
-   {type:'action',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#btn-gpr-ai',wait:'gprai',title:'Шаг 10 · Черновик ГПР по договору',body:'Нажмите «Черновик ИИ» — система разобьёт сумму подписанного договора на 5 месяцев.'},
-   {type:'action',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#btn-gpr-approve',wait:'gprapprove',title:'Шаг 11 · Утвердить ГПР объекта',body:'Нажмите «Утвердить ГПР» — график зафиксирован для прорабов и Директора.'},
-   {type:'spot',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#card-act-cal',title:'Шаг 12 · Обзор: Календарь актов и бригады',body:'Из утверждённого ГПР автоматически построился календарь ежемесячных актов (а Директор в этом блоке дополнительно видит план поступлений по месяцам).'},
+   {type:'action',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#btn-gpr-ai',wait:'gprai',title:'Шаг 8 · Черновик ГПР по договору',body:'Нажмите «Черновик ИИ» — система разобьёт сумму подписанного договора на 5 месяцев.'},
+   {type:'action',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#btn-gpr-approve',wait:'gprapprove',title:'Шаг 9 · Утвердить ГПР объекта',body:'Нажмите «Утвердить ГПР» — график зафиксирован для прорабов и Директора.'},
+   {type:'spot',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#card-act-cal',title:'Шаг 10 · Обзор: Календарь актов и бригады',body:'Из утверждённого ГПР автоматически построился календарь ежемесячных актов (а Директор дополнительно видит план поступлений по месяцам).'},
   ]
  },
  {
@@ -2400,7 +3058,7 @@ function tourNotify(evt){
 /* ---------- render ---------- */
 function render(){
  renderShell();
- const V={home:vHome,objects:vObjects,object:vObject,finance:vFinance,templates:vTemplates,telegram:vTelegram}[S.v]||vHome;
+ const V={home:vHome,objects:vObjects,newobj:vNewObj,object:vObject,finance:vFinance,templates:vTemplates,telegram:vTelegram}[S.v]||vHome;
  document.getElementById('main').innerHTML=V();
  drawCharts();
  // Auto-scroll active object tab into view on mobile
@@ -2424,7 +3082,7 @@ function toast(msg,warn,undoAct){
 /* ---------- persistence ---------- */
 const STORE_KEY='onyxinvest.v4.state';
 function saveLocal(){
- try{localStorage.setItem(STORE_KEY,JSON.stringify({s:S.s,OBJ,ACCESS,PORT,MAT,WORKS_BY_OBJ,TABEL_BY_OBJ,BRIG_DATA,FAILS,DOPY,RATES,MARKUPS,KP_SHEETS,GPR_DATA,LOGISTICS,PHOTOS,PROG,TPL,TPL_TABLES,TPL_DOCS,TOPIC_MSGS,FEED,LAWYER,BRIG_UPLOADED}))}catch(e){}
+ try{localStorage.setItem(STORE_KEY,JSON.stringify({s:S.s,OBJ,ACCESS,PORT,MAT,WORKS_BY_OBJ,TABEL_BY_OBJ,BRIG_DATA,FAILS,DOPY,RATES,MARKUPS,KP_SHEETS,GPR_DATA,LOGISTICS,PHOTOS,PROG,TPL,TPL_TABLES,TPL_DOCS,TOPIC_MSGS,FEED,LAWYER,BRIG_UPLOADED,DRAFTS,draftActiveId:DRAFT_UI.activeId}))}catch(e){}
 }
 function loadLocal(){
  try{
@@ -2438,6 +3096,8 @@ function loadLocal(){
   if(d.GPR_DATA)GPR_DATA=d.GPR_DATA;if(d.LOGISTICS)LOGISTICS=d.LOGISTICS;if(d.PHOTOS)PHOTOS=d.PHOTOS;
   if(d.PROG)PROG=d.PROG;if(d.TPL)TPL=d.TPL;if(d.TPL_TABLES)TPL_TABLES=d.TPL_TABLES;if(d.TPL_DOCS)TPL_DOCS=d.TPL_DOCS;
   if(d.TOPIC_MSGS)TOPIC_MSGS=d.TOPIC_MSGS;if(d.FEED)FEED=d.FEED;LAWYER=!!d.LAWYER;if(d.BRIG_UPLOADED)BRIG_UPLOADED=d.BRIG_UPLOADED;
+  if(Array.isArray(d.DRAFTS)&&d.DRAFTS.length)DRAFTS=d.DRAFTS;
+  if(d.draftActiveId&&!DRAFT_UI.activeId)DRAFT_UI.activeId=d.draftActiveId;
   return true;
  }catch(e){return false}
 }
@@ -2491,6 +3151,9 @@ function downloadObjTabel(objId){
 /* ---------- events ---------- */
 const DICTATE_SAMPLES={
  'kp-prompt':' Учесть опрессовку системы и покраску труб в 2 слоя.',
+ 'wiz-ai-prompt':' Добавь гидравлические испытания (опрессовку) и покраску труб в 2 слоя.',
+ 'wiz-fm-log':'Газель 4 рейса по 180, топливо ~250, подъёмник 2 нед.',
+ 'wiz-fm-rent':'Леса 40 м² на месяц, 2 стремянки.',
  'log-ta':' Манипулятор 650.',
  'rent-ta':' Леса 40 м² на месяц.',
  'kplim-log':'Газель 3 рейса по 180, топливо ~220, подъёмник 2 нед.',
@@ -2500,10 +3163,32 @@ const DICTATE_SAMPLES={
 };
 let FILE_PICK_CTX=null;
 function formatBytes(b){if(!b)return '';return b>1048576?(b/1048576).toFixed(1).replace('.',',')+' МБ':Math.max(1,Math.round(b/1024))+' КБ'}
+function applyWizardDoc(fn,meta){
+ const dr=activeDraft();
+ const inf=inferFromDoc(fn,meta);
+ dr.fileName=fn;dr.fileMeta=meta||'Загружен 10 дек';
+ dr.parsedInfo=inf.parsedInfo;
+ if(!dr.client)dr.client=inf.client;
+ dr.name=inf.name;dr.scope=inf.scope;dr.scopes=inf.scopes;
+ if(!dr.prompt)dr.prompt=inf.prompt;
+ dr.step=2;
+ touchDraft(dr);
+ render();
+ toast('Документ распознан: '+fn);
+ tourNotify('wiz_doc_loaded');
+}
 function applyPickedFile(file,ctx){
  if(!file||!ctx)return;
  const fn=file.name;
  const meta=formatBytes(file.size);
+ if(ctx.key==='wiz_doc'){applyWizardDoc(fn,meta);return}
+ if(ctx.key==='wiz_fminv'){
+  const dr=activeDraft();
+  dr.fmInvs=dr.fmInvs||[];
+  dr.fmInvs.push([fn,'От '+(dr.fm||'прораба')+(meta?' · '+meta:''),14800]);
+  syncDraftForemanCosts(dr);
+  render();toast('Счёт прикреплён и учтён в просчёте');return;
+ }
  if(ctx.photoObj){
   const url=URL.createObjectURL(file);
   PHOTOS[ctx.photoObj]=PHOTOS[ctx.photoObj]||[];
@@ -2557,9 +3242,178 @@ document.addEventListener('drop',e=>{
 });
 
 document.addEventListener('click',e=>{
- const el=e.target.closest('[data-go],[data-go-rates],[data-go-topic],[data-obj],[data-tab],[data-act],[data-role],[data-scen],[data-src],[data-dt],[data-tday],[data-prev],[data-pdf-prev],[data-inv-prev],[data-photo-prev],[data-tp],[data-scroll-topics],[data-sheet],[data-dl],[data-dl-obj-kp],[data-dl-obj-gpr],[data-dl-obj-tabel],[data-lib],[data-ed-kind],[data-open-ed],[data-open-tpl-ed],[data-ed-add],[data-ed-del],[data-del-rate],[data-bot-act],[data-attach],[data-file-pick],[data-attach-proj],[data-attach-multi],[data-toggle-scope],[data-toggle-cut],[data-toggle-client],[data-toggle-all-clients],[data-reqkind],[data-wk],[data-wstep],[data-tour-open],[data-tour-start],[data-tour-close],[data-tour-next],[data-tour-end]');
+ if(e.target&&e.target.id==='d-client'){
+  DRAFT_UI.comboOpen=true;
+  const cb=document.getElementById('client-combo');if(cb)cb.classList.add('open');
+  updateClientComboMenu('');
+  return;
+ }
+ if(!e.target.closest('#client-combo')&&DRAFT_UI.comboOpen){
+  DRAFT_UI.comboOpen=false;
+  const cb=document.getElementById('client-combo');if(cb)cb.classList.remove('open');
+ }
+ const el=e.target.closest('[data-go],[data-go-rates],[data-go-topic],[data-obj],[data-tab],[data-act],[data-role],[data-scen],[data-src],[data-dt],[data-tday],[data-prev],[data-pdf-prev],[data-inv-prev],[data-photo-prev],[data-tp],[data-scroll-topics],[data-sheet],[data-dl],[data-dl-obj-kp],[data-dl-obj-gpr],[data-dl-obj-tabel],[data-lib],[data-ed-kind],[data-open-ed],[data-open-tpl-ed],[data-ed-add],[data-ed-del],[data-del-rate],[data-bot-act],[data-attach],[data-file-pick],[data-attach-proj],[data-attach-multi],[data-toggle-scope],[data-toggle-cut],[data-toggle-client],[data-toggle-all-clients],[data-reqkind],[data-wk],[data-wstep],[data-tour-open],[data-tour-start],[data-tour-close],[data-tour-next],[data-tour-end],[data-new-project],[data-open-drafts],[data-toggle-drafts],[data-new-draft],[data-draft-tab],[data-pick-draft],[data-draft-top],[data-draft-bot],[data-draft-arch],[data-draft-del],[data-pick-client],[data-wiz-step],[data-wiz-sample-doc],[data-dr-scope],[data-wiz-create],[data-wiz-sub],[data-ai-chip],[data-wiz-ai-run],[data-wiz-edit],[data-wiz-row-add],[data-wiz-row-del],[data-wiz-pass-fm],[data-wiz-add-fminv],[data-wiz-del-fminv],[data-wiz-kpview],[data-wiz-doctab],[data-wiz-lawyer],[data-wiz-dl],[data-wiz-sign],[data-obj-kpview],[data-obj-doctab]');
  if(!el)return;
  const d=el.dataset;
+ if(d.newProject){createEmptyDraft();go({v:'newobj',o:null,t:null,fab:false,p:null,sheet:null,ed:null,modal:null});tourNotify('wiz_opened');clearFocus(el);return}
+ if(d.openDrafts){DRAFT_UI.open=true;DRAFT_UI.tab='active';go({v:'newobj',o:null,t:null,fab:false,p:null,sheet:null,ed:null,modal:null});clearFocus(el);return}
+ if(d.toggleDrafts){DRAFT_UI.open=!DRAFT_UI.open;render();clearFocus(el);return}
+ if(d.newDraft){createEmptyDraft();writeHash();render();toast('Создан новый черновик');clearFocus(el);return}
+ if(d.draftTab){DRAFT_UI.tab=d.draftTab;render();clearFocus(el);return}
+ if(d.pickDraft){
+  const cur=activeDraft();if(cur)cur.scrollY=window.scrollY;
+  DRAFT_UI.activeId=d.pickDraft;DRAFT_UI.open=false;DRAFT_UI.comboOpen=false;
+  saveLocal();writeHash();render();
+  const next=activeDraft();requestAnimationFrame(()=>window.scrollTo(0,next&&next.scrollY?next.scrollY:0));
+  return;
+ }
+ if(d.draftTop){
+  const idx=DRAFTS.findIndex(x=>x.id===d.draftTop);
+  if(idx>0){const [it]=DRAFTS.splice(idx,1);DRAFTS.unshift(it);saveLocal();render();toast('Черновик поднят наверх')}
+  clearFocus(el);return;
+ }
+ if(d.draftBot){
+  const idx=DRAFTS.findIndex(x=>x.id===d.draftBot);
+  if(idx>=0&&idx<DRAFTS.length-1){const [it]=DRAFTS.splice(idx,1);DRAFTS.push(it);saveLocal();render();toast('Черновик перемещён вниз')}
+  clearFocus(el);return;
+ }
+ if(d.draftArch){
+  const it=DRAFTS.find(x=>x.id===d.draftArch);
+  if(it){it.archived=!it.archived;saveLocal();render();toast(it.archived?'Черновик перенесён в архив':'Черновик восстановлен')}
+  clearFocus(el);return;
+ }
+ if(d.draftDel){
+  const idx=DRAFTS.findIndex(x=>x.id===d.draftDel);
+  if(idx>=0){DRAFTS.splice(idx,1);if(DRAFT_UI.activeId===d.draftDel)DRAFT_UI.activeId=null;saveLocal();render();toast('Черновик удалён')}
+  clearFocus(el);return;
+ }
+ if(d.pickClient!=null){
+  const dr=activeDraft();dr.client=d.pickClient;DRAFT_UI.comboOpen=false;
+  syncDraftToObject(dr);touchDraft(dr);
+  const inp=document.getElementById('d-client');if(inp)inp.value=dr.client;
+  const cb=document.getElementById('client-combo');if(cb)cb.classList.remove('open');
+  return;
+ }
+ if(d.wizSampleDoc){applyWizardDoc(d.wizSampleDoc,'22 листа · 4,4 МБ');return}
+ if(d.wizStep){
+  const n=+d.wizStep,dr=activeDraft();
+  if(n===2&&!dr.fileName)return;
+  if(n===3&&!dr.projectCreated)return;
+  if(n===4&&(!dr.projectCreated||!dr.rows.length))return;
+  dr.step=n;touchDraft(dr);render();
+  if(n===4)tourNotify('wiz_step_4');
+  clearFocus(el);return;
+ }
+ if(d.drScope){
+  const dr=activeDraft();dr.scopes=dr.scopes||[];
+  const idx=dr.scopes.indexOf(d.drScope);
+  if(idx>=0)dr.scopes.splice(idx,1);else dr.scopes.push(d.drScope);
+  dr.scope=dr.scopes.join(', ');
+  syncDraftToObject(dr);touchDraft(dr);render();return;
+ }
+ if(d.wizCreate){
+  const dr=activeDraft();
+  if(!dr.client.trim())dr.client='ООО «БелЛогистик»';
+  if(!dr.name.trim())dr.name='Новый объект · '+(dr.fileName||'PDF').replace(/\.[^.]+$/,'').slice(0,28);
+  dr.projectCreated=true;
+  if(!dr.rows||!dr.rows.length)dr.rows=generateAiRows(dr);
+  syncDraftToObject(dr);
+  dr.step=3;dr.subTab='dir';
+  touchDraft(dr);render();toast('Проект создан · ИИ сформировал таблицу просчёта');tourNotify('wiz_project_created');clearFocus(el);return;
+ }
+ if(d.wizSub){
+  const dr=activeDraft();dr.subTab=d.wizSub;touchDraft(dr);render();clearFocus(el);return;
+ }
+ if(d.aiChip){
+  const dr=activeDraft();dr.prompt=d.aiChip;touchDraft(dr);
+  const ta=document.getElementById('wiz-ai-prompt');if(ta){ta.value=d.aiChip;ta.focus()}
+  return;
+ }
+ if(d.wizAiRun){
+  const dr=activeDraft();
+  const ta=document.getElementById('wiz-ai-prompt');
+  if(ta)dr.prompt=ta.value;
+  dr.rows=generateAiRows(dr,dr.prompt);
+  syncDraftToObject(dr);
+  dr.subTab='dir';dr.editMode=true;
+  touchDraft(dr);render();
+  toast('ИИ обновил таблицу по вашему запросу · можно править в 1 клик');
+  clearFocus(el);return;
+ }
+ if(d.wizEdit){
+  const dr=activeDraft();dr.editMode=!dr.editMode;touchDraft(dr);render();
+  if(dr.editMode){requestAnimationFrame(()=>{const inp=document.querySelector('.inline-ed input');if(inp)inp.focus()})}
+  clearFocus(el);return;
+ }
+ if(d.wizRowAdd){
+  const dr=activeDraft();dr.rows.push({n:'',cat:'work',u:'шт',ai:null,qty:1,cost:100,fm:'—'});dr.editMode=true;
+  syncDraftToObject(dr);touchDraft(dr);render();
+  requestAnimationFrame(()=>{const rows=document.querySelectorAll('.inline-ed tbody tr');const last=rows[rows.length-1];const inp=last&&last.querySelector('input');if(inp){inp.focus();inp.scrollIntoView({block:'nearest'})}});
+  return;
+ }
+ if(d.wizRowDel!=null){
+  const dr=activeDraft();dr.rows.splice(+d.wizRowDel,1);
+  syncDraftToObject(dr);touchDraft(dr);render();return;
+ }
+ if(d.wizPassFm){
+  const dr=activeDraft();
+  const fmSel=document.getElementById('wiz-assign-fm');
+  if(fmSel&&fmSel.value)dr.fm=fmSel.value;
+  if(!dr.fm)dr.fm='Илья Серов';
+  dr.dirApproved=true;dr.passedToForeman=true;dr.subTab='fm';
+  syncDraftToObject(dr);touchDraft(dr);render();
+  toast('Просчёт утверждён и передан прорабу: '+dr.fm);
+  tourNotify('wiz_passed_fm');clearFocus(el);return;
+ }
+ if(d.wizAddFminv){
+  const dr=activeDraft();dr.fmInvs=dr.fmInvs||[];
+  dr.fmInvs.push(['Счёт № 2240 · ТД «Сантехкомплект».pdf','От '+(dr.fm||'прораба'),36800]);
+  syncDraftForemanCosts(dr);render();toast('Счёт поставщика добавлен в просчёт и КП');return;
+ }
+ if(d.wizDelFminv!=null){
+  const dr=activeDraft();dr.fmInvs.splice(+d.wizDelFminv,1);
+  syncDraftForemanCosts(dr);render();return;
+ }
+ if(d.wizKpview){
+  const dr=activeDraft();dr.kpView=d.wizKpview;touchDraft(dr);render();
+  if(d.wizKpview==='xls')tourNotify('wiz_xls_view');
+  clearFocus(el);return;
+ }
+ if(d.wizDoctab){const dr=activeDraft();dr.docTab=d.wizDoctab;touchDraft(dr);render();clearFocus(el);return}
+ if(d.wizLawyer){const dr=activeDraft();dr.lawyer=!dr.lawyer;touchDraft(dr);render();return}
+ if(d.wizDl){
+  const dr=activeDraft(),c=calcKP(dr.rows);
+  if(d.wizDl==='kp'){
+   buildXlsx('КП',[['№','Наименование','Категория','Ед.','Кол-во','Цена клиенту','Сумма BYN'],...dr.rows.map((r,i)=>{const u=r.cost*rowMult(r.cat);return [i+1,r.n,CAT_LBL[r.cat]||r.cat,r.u,Number(r.qty)||0,Math.round(u*100)/100,Math.round(u*(Number(r.qty)||0)*100)/100]}),['','Итого без НДС','','','','',Math.round(c.base*100)/100],['','НДС '+Math.round(MARKUPS.vat*100)+'%','','','','',Math.round(c.vat*100)/100],['','Итого с НДС','','','','',Math.round(c.grand*100)/100]],[6,40,16,8,10,14,16],`КП — ${dr.name||'Проект'}.xlsx`);
+   toast('Скачан файл КП (.xlsx)');
+  } else if(d.wizDl==='letter'){
+   buildDocx('Сопроводительное письмо к КП',[`Заказчик: ${dr.client}`,`Объект: ${dr.name}`,`Итого без НДС: ${money(c.base,1)}`,`НДС ${Math.round(MARKUPS.vat*100)}%: ${money(c.vat,1)}`,`Итого с НДС: ${money(c.grand,1)}`,'Директор ООО «ОНИКСИНВЕСТ» Е. Н. Петрашко'],`Сопровод — ${dr.name||'Проект'}.docx`);
+   toast('Скачано сопроводительное письмо (.docx)');
+  } else {
+   buildDocx(`Договор подряда ${dr.contractNo}`,[`Заказчик: ${dr.client}`,`Объект: ${dr.name}`,`Цена договора с НДС: ${money(c.grand,1)}`,`Реквизиты заказчика: ${dr.requisites}`],`Договор — ${dr.name||'Проект'}.docx`);
+   toast('Скачан договор подряда (.docx)');
+  }
+  return;
+ }
+ if(d.wizSign){
+  const dr=activeDraft();
+  syncDraftToObject(dr);
+  const o=byId(dr.objId),c=calcKP(dr.rows);
+  if(o){
+   o.contract=Math.round(c.grand*100)/100;
+   o.lead=false;o.stage=6;o.doc=`Договор ${dr.contractNo||'№ 10.12-26'} от 10.12.2026`;o.start='12 янв';o.next='ГПР: сформировать и утвердить график';
+   GPR_DATA[o.id]={draft:true,approved:false,meta:'График ещё не сформирован · можно создать черновик ИИ по КП',months:['Янв 2027','Фев 2027','Мар 2027','Апр 2027','Май 2027'],cur:0,rows:[]};
+   if(!PORT.find(p=>p.id===o.id)){PORT.push({id:o.id,dog:Math.round(o.contract),act:0,got:0,cost:0,planCost:Math.round(c.cost),mg:c.margin,mar:0});OBJCASH[o.id]=[{m:'Янв',i:0,o:18000},{m:'Фев',i:Math.round(o.contract*.25),o:22000},{m:'Мар',i:Math.round(o.contract*.25),o:22000},{m:'Апр',i:Math.round(o.contract*.25),o:18000},{m:'Май',i:Math.round(o.contract*.25),o:12000}]}
+   addFeed('check','ok','Договор подписан:',`${o.name} (${money(o.contract)})`,`${o.client} · сейчас`);
+   dr.signed=true;dr.archived=true;touchDraft(dr);
+   go({v:'object',o:o.id,t:'plan',fab:false});
+   toast('Договор подписан — объект перешёл в подготовку к ГПР');
+   tourNotify('contract_signed');
+  }
+  return;
+ }
+ if(d.objKpview){KP_VIEW_MODE=d.objKpview;render();clearFocus(el);return}
+ if(d.objDoctab){KP_DOC_TAB=d.objDoctab;render();clearFocus(el);return}
  if(d.toggleCut){CUTS[d.toggleCut]=!CUTS[d.toggleCut];render();clearFocus(el);return}
  if(d.toggleClient){
   const objs=myObj();const keys=[];objs.forEach(o=>{if(!keys.includes(o.client))keys.push(o.client)});
@@ -2763,8 +3617,44 @@ function syncLogisticsDOM(objId){
  saveLocal();
 }
 
+document.addEventListener('focusin',e=>{
+ if(e.target&&e.target.id==='d-client'){
+  DRAFT_UI.comboOpen=true;
+  const cb=document.getElementById('client-combo');if(cb)cb.classList.add('open');
+  updateClientComboMenu('');
+ }
+});
 document.addEventListener('input',e=>{
  const d=e.target.dataset;
+ if(d.drField){
+  const dr=activeDraft();
+  dr[d.drField]=e.target.value;
+  if(d.drField==='client'){
+   DRAFT_UI.comboOpen=true;
+   const cb=document.getElementById('client-combo');if(cb)cb.classList.add('open');
+   updateClientComboMenu(e.target.value);
+  }
+  if(d.drField==='fmLog'||d.drField==='fmRent'){
+   syncDraftForemanCosts(dr);
+   const lp=parseLogText((dr.fmLog||'')+' '+(dr.fmRent||''));
+   const ls=lp.reduce((a,x)=>a+x.v,0);
+   const pills=document.getElementById('wiz-log-pills');
+   if(pills)pills.innerHTML=lp.map(p=>`<span class="pill line">${esc(p.l)} · ${nf0.format(p.v)}</span>`).join('')+`<span class="pill acc">${ic('spark')} Себест. логистики: ${money(ls)}</span>`;
+   const pillTot=document.getElementById('wiz-step3-total');if(pillTot)pillTot.textContent=money(calcKP(dr.rows).grand,1)+' с НДС';
+  } else {
+   syncDraftToObject(dr);touchDraft(dr);
+  }
+ }
+ if(d.wrF){
+  const dr=activeDraft(),i=+d.i,r=dr.rows[i];if(!r)return;
+  r[d.wrF]=(d.wrF==='qty'||d.wrF==='cost')?(parseFloat(e.target.value.replace(/\s/g,'').replace(',','.'))||0):e.target.value;
+  const rt=document.getElementById('wr-tot-'+i);if(rt)rt.textContent=nf2.format((Number(r.qty)||0)*(Number(r.cost)||0)*rowMult(r.cat));
+  const c=calcKP(dr.rows);
+  const sb=document.getElementById('wiz-sum-bar');
+  if(sb)sb.innerHTML=`<span>Себестоимость: <b>${money(c.cost,1)}</b></span><span>Без НДС: <b>${money(c.base,1)}</b></span><span>НДС ${Math.round(MARKUPS.vat*100)}%: <b>${money(c.vat,1)}</b></span><span>Итого с НДС: <b style="color:var(--accent-ink)">${money(c.grand,1)}</b></span><span>Маржа: <b>${c.margin}%</b></span>`;
+  const pillTot=document.getElementById('wiz-step3-total');if(pillTot)pillTot.textContent=money(c.grand,1)+' с НДС';
+  syncDraftToObject(dr);touchDraft(dr);
+ }
  if(d.rate!=null){const v=parseFloat(e.target.value.replace(/\s/g,'').replace(',','.'));if(!isNaN(v)){RATES[d.rate].c=v;const cell=document.getElementById('rp'+d.rate);if(cell)cell.textContent=nf2.format(v*MARKUPS.work);saveLocal()}}
  if(d.rateW!=null){RATES[d.rateW].w=e.target.value;saveLocal()}
  if(d.rateU!=null){RATES[d.rateU].u=e.target.value;saveLocal()}
@@ -2807,6 +3697,8 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  if(ED_DRAFT&&ED_DRAFT.kind==='kp'&&e.target.dataset.edF==='cat')e.target.dispatchEvent(new Event('input',{bubbles:true}));
+ if(e.target.dataset.wrF==='cat')e.target.dispatchEvent(new Event('input',{bubbles:true}));
+ if(e.target.dataset.drField==='eng'||e.target.dataset.drField==='fm'){const dr=activeDraft();dr[e.target.dataset.drField]=e.target.value;syncDraftToObject(dr);touchDraft(dr)}
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){
@@ -2814,9 +3706,12 @@ document.addEventListener('keydown',e=>{
   if(S.p||S.sheet||S.ed||S.modal){S.p=null;S.sheet=null;S.ed=null;S.modal=null;ED_DRAFT=null;render()}
  }
 });
-let rz,scT;
+let rz,scT,drScT;
 window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawCharts();if(TOUR.active){const st=TOUR.active.steps[TOUR.idx];if(st&&(st.type==='action'||st.type==='spot'))positionTourOverlay(st,false)}},120)});
-window.addEventListener('scroll',()=>{if(TOUR.active){clearTimeout(scT);scT=setTimeout(()=>{const st=TOUR.active.steps[TOUR.idx];if(st&&(st.type==='action'||st.type==='spot'))positionTourOverlay(st,false)},60)}},{passive:true});
+window.addEventListener('scroll',()=>{
+ if(S.v==='newobj'){clearTimeout(drScT);drScT=setTimeout(()=>{const d=activeDraft();if(d){d.scrollY=window.scrollY;saveLocal()}},150)}
+ if(TOUR.active){clearTimeout(scT);scT=setTimeout(()=>{const st=TOUR.active.steps[TOUR.idx];if(st&&(st.type==='action'||st.type==='spot'))positionTourOverlay(st,false)},60)}
+},{passive:true});
 window.addEventListener('hashchange',()=>{readHash();guard();render()});
 
 try{document.querySelector('link[rel=icon]').href='data:image/svg+xml,'+encodeURIComponent(markSvg(64))}catch(e){}
