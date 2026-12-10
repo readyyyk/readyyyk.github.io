@@ -412,6 +412,9 @@ button:focus:not(:focus-visible){outline:none;box-shadow:none}
 .drop{cursor:pointer;transition:border-color .15s,background .15s}
 .drop:hover{border-color:var(--accent);background:var(--accent-soft)}
 .drop.attached{border-style:solid;border-color:var(--green-bd);background:var(--green-soft);color:var(--green)}
+.drop-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.drop-sub{font-size:12px;color:var(--accent-ink);background:none;border:0;padding:2px 0;font-weight:580;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.drop-sub:hover{opacity:.75}
 .scope .chk{cursor:pointer;user-select:none;transition:border-color .15s,background .15s}
 .scope .chk:hover{border-color:var(--accent)}
 .cmt-box{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line-soft);font-size:13px}
@@ -610,6 +613,7 @@ SOFTWARE.
 <div id="tour-tip" hidden></div>
 <div class="ctip" id="ctip"></div>
 <div class="toast" id="toast"></div>
+<input type="file" id="real-file-inp" accept=".pdf,.xlsx,.docx,image/*" style="display:none">
 
 <script>
 /* =========================================================
@@ -1055,13 +1059,14 @@ const OBJCASH={
  park27:[{m:'Дек',i:30000,o:8200},{m:'Янв',i:0,o:26400},{m:'Фев',i:38200,o:32100},{m:'Мар',i:31000,o:36300},{m:'Апр',i:65600,o:28900}],
  domiki:[{m:'Сен',i:12000,o:14100,past:1},{m:'Окт',i:15600,o:11200,past:1},{m:'Ноя',i:0,o:6600,past:1},{m:'Дек',i:18900,o:1200}],
 };
-const PORT=[
+const PORT0=[
  {id:'mfc56',dog:287952,act:116343,got:59140,cost:80000,planCost:178500,mg:38,mar:-14200},
  {id:'obj53',dog:199378,act:82000,got:58000,cost:54300,planCost:133583,mg:33,mar:2400},
  {id:'toc',dog:76362,act:0,got:0,cost:0,planCost:45054,mg:41,mar:3700},
  {id:'park27',dog:164800,act:0,got:30000,cost:8200,planCost:115360,mg:30,mar:-5300},
  {id:'domiki',dog:46500,act:46500,got:27600,cost:31900,planCost:32085,mg:31,mar:0},
 ];
+let PORT=[];
 function cashBalances(arr){let b=OPEN_BAL;return arr.map(c=>{const net=c.i-c.o;b+=net;return {...c,net,bal:b}})}
 
 /* ---------- templates ---------- */
@@ -1134,7 +1139,8 @@ const S={r:'director',v:'home',o:null,t:null,s:'week',p:null,sheet:null,ed:null,
 let MAT=[],WORKS_BY_OBJ={},TABEL_BY_OBJ={},BRIG_DATA={},FAILS=[],DOPY=[],RATES=[],MARKUPS={},KP_SHEETS={},GPR_DATA={},LOGISTICS={},PHOTOS={},PROG={},TPL=[],TPL_TABLES={},TPL_DOCS={},TOPIC_MSGS={},FEED=[],LAWYER=true,KPSRC='ai',DOPTAB='dopy',TABDAY='15',REQ_KIND='extra',ATTACHED={},CMT_OPEN=false,RET_OPEN=null,CONFIRM_SUBMIT=null,VIEW_WEEK={},BRIG_UPLOADED={},LAST_UNDO=null;
 const clone=x=>JSON.parse(JSON.stringify(x));
 function resetData(){
- OBJ=clone(OBJ0);ACCESS.director=OBJ.map(o=>o.id);
+ OBJ=clone(OBJ0);ACCESS.director=OBJ.map(o=>o.id);ACCESS.engineer=['mfc56','obj53','toc','park27','k9'];ACCESS.foreman=['mfc56','obj53'];
+ PORT=clone(PORT0);
  MAT=clone(MAT0);WORKS_BY_OBJ=clone(WORKS_BY_OBJ0);TABEL_BY_OBJ=clone(TABEL_BY_OBJ0);BRIG_DATA=clone(BRIG_DATA0);
  FAILS=clone(FAILS0);DOPY=clone(DOPY0);RATES=clone(RATES0);
  MARKUPS=clone(MARKUPS0);KP_SHEETS=clone(KP_SHEETS0);GPR_DATA=clone(GPR_DATA0);LOGISTICS=clone(LOGISTICS0);
@@ -1397,7 +1403,7 @@ function vObjects(){
  const sub=isDir()?`${objs.length} ${plural(objs.length,['объект','объекта','объектов'])} · ${contracts} по договорам, ${leads} в просчёте`:`${objs.length} ${plural(objs.length,['объект','объекта','объектов'])} назначено вам`;
  return `
  <div class="ph"><div><h1>Объекты</h1><div class="sub">${sub}</div></div>
-  ${isDir()?`<button class="btn pri" data-sheet="newobj">${ic('plus')} Новый объект</button>`:''}</div>
+  ${isDir()?`<button class="btn pri" id="btn-new-obj" data-sheet="newobj">${ic('plus')} Новый объект</button>`:''}</div>
  ${Object.entries(groups).map(([c,os])=>`
   <section class="client"><div class="client-h"><h2>${esc(c)}</h2><span class="faint sm">${os.length} ${plural(os.length,['объект','объекта','объектов'])}</span></div>
   <div class="card divl">${os.map(o=>{const pct=WORKS_BY_OBJ[o.id]?objPct(o.id):o.pct;const pl=WORKS_BY_OBJ[o.id]?objPlan(o.id):o.plan;return `
@@ -1468,7 +1474,7 @@ function kpProject(o,done){
  return `<section class="card" id="card-kp-proj"><div class="card-h"><div class="row"><span class="stepn done">1</span><h2>Проект и запрос</h2></div><button class="btn ghost sm" data-go-rates="1">${ic('sliders','s')} Ставки ФОТ (×${MARKUPS.work}) и наценки (+${Math.round((MARKUPS.mat-1)*100)}%)</button></div>
   <div class="card-b g2e">
    <div class="stack" style="gap:12px">
-    ${hasPdf?fileRow('pdf',o.pdfName,o.pdfMeta||'Спецификация проекта','','kp','',o.id):`<div class="drop ${ATTACHED['proj_'+o.id]?'attached':''}" data-attach-proj="${o.id}" data-fname="Проект_${o.short}.pdf">${ic(ATTACHED['proj_'+o.id]?'check':'upload')}<div><b style="color:var(--ink);font-weight:600">${ATTACHED['proj_'+o.id]||'Загрузить проект PDF'}</b><div class="sm">Прикрепите чертежи или спецификацию заказчика</div></div></div>`}
+    ${hasPdf?fileRow('pdf',o.pdfName,o.pdfMeta||'Спецификация проекта','','kp','',o.id):`<div><div class="drop ${ATTACHED['proj_'+o.id]?'attached':''}" id="drop-proj-pdf" data-file-pick="proj_${o.id}" data-proj-obj="${o.id}">${ic(ATTACHED['proj_'+o.id]?'check':'upload')}<div><b style="color:var(--ink);font-weight:600">${ATTACHED['proj_'+o.id]||'Загрузить проект PDF с компьютера'}</b><div class="sm">Выберите файл .pdf или перетащите сюда</div></div></div><div class="drop-row"><button type="button" class="drop-sub" data-attach-proj="${o.id}" data-fname="1702_25_1_АПТ1_Пожаротушение.pdf">или подставить пример PDF (АПТ1 · 22 листа)</button></div></div>`}
     <div class="scope">${allScopes.map(sc=>{const on=curScopes.includes(sc);return `<span class="chk ${on?'on':''}" data-toggle-scope="${o.id}|${sc}"><span class="bx">${on?ic('check','xs'):''}</span>${sc}</span>`}).join('')}</div>
    </div>
    <div><div class="field" style="margin:0"><label>Запрос для расчёта</label><div class="taw"><textarea class="ta" id="kp-prompt" data-kp-prompt="${o.id}">${esc(kp.prompt)}</textarea><button class="mic" data-act="dictate" data-target="kp-prompt" title="Надиктовать">${ic('mic','s')}</button></div></div>
@@ -1534,6 +1540,7 @@ function kpResult(o,sent){
     ${sent?fileRow('xlsx','КП 28-10-2026.xlsx',`Формат «Новые КП3» · ${kp.rows.length} поз.`,'','kp',`kp:${o.id}`):`<button class="btn pri lg" id="btn-dl-kp" data-dl-obj-kp="${o.id}">${ic('download')} Сформировать и скачать КП (.xlsx)</button>`}
     ${sent?fileRow('docx','Сопроводительное письмо.docx',`КП 28-10/2026 · ${money(c.base,1)} без НДС`,'','letter','doc:letter'):`<button class="btn" data-ed-kind="kp" data-ed-id="${o.id}">${ic('pen')} Править ведомость КП</button>`}
     ${sent?fileRow('pdf','Договор подряда · ТОЦ.pdf','Прислал заказчик 6 дек · реквизиты вставлены','','dogovor','doc:dogovor'):`<div class="drop ${ATTACHED['dog_'+o.id]?'attached':''}" data-attach="dog_${o.id}" data-fname="Договор_${o.short}.pdf">${ic(ATTACHED['dog_'+o.id]?'check':'upload')}<div><b style="color:var(--ink);font-weight:600">${ATTACHED['dog_'+o.id]||'Прикрепить договор'}</b><div class="sm">${ATTACHED['dog_'+o.id]?'Файл прикреплён к объекту':'Загрузите PDF от заказчика'}</div></div></div>`}
+    ${kp.rows.length?`<button class="btn ok" id="btn-sign-contract" data-act="signcontract" data-id="${o.id}">${ic('check')} Подписать договор → к ГПР</button>`:''}
     ${sent?`<div class="row" style="padding:4px 2px"><button class="switch ${LAWYER?'on':''}" data-act="lawyer" aria-label="Проверка юристом"></button><div style="flex:1"><b style="font-weight:600">Проверка юристом</b><div class="muted sm">${LAWYER?'У юриста с 8 дек · ответ до 12 дек':'Не требуется'}</div></div></div>`:''}
    </div>
   </div></section>`;
@@ -1552,7 +1559,7 @@ function kpLimited(o,state){
      <div class="field" style="margin:0"><label>Аренда оборудования</label><div class="taw"><textarea class="ta" id="kplim-rent" style="min-height:76px" placeholder="Леса, лестницы, инструмент…"></textarea><button class="mic" data-act="dictate" data-target="kplim-rent" title="Надиктовать">${ic('mic','s')}</button></div></div>
     </div>
     ${lg.fmNotes.length?`<div class="okbox" style="margin-bottom:12px">${ic('check','s')}<span>Отправлено в просчёт: ${esc(lg.fmNotes[lg.fmNotes.length-1])}</span></div>`:''}
-    <div class="row" style="justify-content:flex-end"><button class="btn pri" data-act="sendkplim" data-id="${o.id}">Отправить в просчёт</button></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn pri" id="btn-send-kplim" data-act="sendkplim" data-id="${o.id}">Отправить в просчёт</button></div>
    </div></section>
  </div>`;
 }
@@ -1570,7 +1577,7 @@ function tabPlan(o){
    <div class="row" style="flex-wrap:wrap">
     ${S.r!=='foreman'&&isEmpty?`<button class="btn pri" id="btn-gpr-ai" data-act="gprai" data-id="${o.id}">${ic('spark')} Черновик ИИ</button>`:''}
     ${S.r!=='foreman'&&!isEmpty?`<button class="btn" id="btn-gpr-ed" data-ed-kind="gpr" data-ed-id="${o.id}">${ic('pen')} Редактировать ГПР</button>`:''}
-    ${S.r!=='foreman'&&!isEmpty&&!g.approved?`<button class="btn pri" data-act="gprapprove" data-id="${o.id}">${ic('check')} Утвердить ГПР</button>`:''}
+    ${S.r!=='foreman'&&!isEmpty&&!g.approved?`<button class="btn pri" id="btn-gpr-approve" data-act="gprapprove" data-id="${o.id}">${ic('check')} Утвердить ГПР</button>`:''}
     ${!isEmpty?`<button class="btn ghost" data-dl-obj-gpr="${o.id}" aria-label="Скачать ГПР">${ic('download')}</button>`:''}
    </div></div>
    ${!isEmpty&&Math.abs(diff)>5?`<div class="card-b" style="padding-bottom:0"><div class="gapbox" style="margin:0">${ic('alert')}<div><b>Отклонение от суммы договора: ${sgn(diff)} BYN</b><div class="sm" style="margin-top:2px">Сумма ГПР: ${money(grand)} · по договору: ${money(o.contract)}. Скорректируйте в редакторе или согласуйте допсоглашением.</div></div></div></div>`:''}
@@ -1681,7 +1688,7 @@ function tabProgress(o){
     <div class="lockline" style="margin-top:14px">${ic('lock','s')}<span>${editable?'После сдачи процентовку и фото нельзя изменить задним числом. Корректировки оформляются допом.':'Недели 47–'+(pr.submitted?'50':'49')+' зафиксированы — правка задним числом закрыта.'}</span></div>
     ${editable?(CONFIRM_SUBMIT===o.id?`<div class="row" style="justify-content:flex-end;margin-top:14px;gap:8px;flex-wrap:wrap"><span class="muted sm">Точно сдать неделю 50? После сдачи правки закрыты.</span><button class="btn sm" data-act="submitcancel">Отмена</button><button class="btn pri" id="btn-submit-confirm" data-act="submitproc" data-id="${o.id}">${ic('check')} Да, сдать и зафиксировать</button></div>`:`<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn pri lg" id="btn-submit-proc" data-act="submitask" data-id="${o.id}">${ic('check')} Сдать процентовку</button></div>`):''}
     ${S.r==='engineer'&&isCurWk?`
-     ${CMT_OPEN?`<div class="row" style="margin-top:14px;gap:8px"><input class="inp" id="eng-cmt-inp" placeholder="Напишите замечание прорабу…"><button class="btn pri" data-act="savecmt" data-id="${o.id}">Отправить</button><button class="btn ghost" data-act="togglecmt">Отмена</button></div>`:`<div class="row" style="justify-content:flex-end;margin-top:14px;gap:8px"><button class="btn" data-act="togglecmt">${ic('msg')} Комментарий</button>${pr.submitted&&!pr.accepted?`<button class="btn pri" data-act="acceptproc" data-id="${o.id}">${ic('check')} Принять процентовку</button>`:''}</div>`}`:''}
+     ${CMT_OPEN?`<div class="row" style="margin-top:14px;gap:8px"><input class="inp" id="eng-cmt-inp" placeholder="Напишите замечание прорабу…"><button class="btn pri" data-act="savecmt" data-id="${o.id}">Отправить</button><button class="btn ghost" data-act="togglecmt">Отмена</button></div>`:`<div class="row" style="justify-content:flex-end;margin-top:14px;gap:8px"><button class="btn" data-act="togglecmt">${ic('msg')} Комментарий</button>${pr.submitted&&!pr.accepted?`<button class="btn pri" id="btn-accept-proc" data-act="acceptproc" data-id="${o.id}">${ic('check')} Принять процентовку</button>`:''}</div>`}`:''}
    </div>
   </section>
   ${tabelCard(o)}
@@ -2122,71 +2129,86 @@ function sheetHTML(k){
   log:['Логистика и аренда',`${objSel}<div class="field"><label>Надиктуйте или напишите как есть</label><div class="taw"><textarea class="ta" id="f1" style="min-height:110px" placeholder="Например: газель 4 рейса по 180, топливо ~250, подъёмник 2 нед"></textarea><button type="button" class="mic" data-act="dictate" data-target="f1" aria-label="Надиктовать">${ic('mic','s')}</button></div></div>`,'Сохранить в просчёт'],
   fail:['Записать проёб',`${objSel}<div class="field"><label>Что случилось — коротко</label><input class="inp" id="f1" placeholder="Например, не заказали переходы д100/80"></div><div class="field"><label>Суть и как не повторить</label><div class="taw"><textarea class="ta" id="f2" placeholder="Что произошло и что делать в следующий раз"></textarea><button type="button" class="mic" data-act="dictate" data-target="f2" aria-label="Надиктовать">${ic('mic','s')}</button></div></div>`,'Записать'],
   dopy:['Новый доп на оплату клиенту',`${objSel}<div class="field"><label>Причина / допработа</label><input class="inp" id="f1" placeholder="Например, один рабочий лифт или плохая дорога"></div><div class="field"><label>Описание трудозатрат</label><div class="taw"><textarea class="ta" id="f2" placeholder="Почему работа заняла больше времени"></textarea><button type="button" class="mic" data-act="dictate" data-target="f2" aria-label="Надиктовать">${ic('mic','s')}</button></div></div>${isDir()?`<div class="field"><label>Сумма к выставлению, BYN</label><input class="inp" id="f3" placeholder="5 000" inputmode="decimal"></div>`:''}`,'Сохранить доп'],
-  newobj:['Новый клиент и объект',`<div class="field"><label>Заказчик</label><input class="inp" id="f1" list="clients-dl" placeholder="Выберите существующего или введите нового"><datalist id="clients-dl">${clients.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div><div class="field"><label>Название объекта</label><input class="inp" id="f2" placeholder="Например, БЦ Немига · 4 этаж (ОВиК)"></div><div class="field"><label>Разделы проекта</label><input class="inp" id="f3" value="Вентиляция, трубопроводы"></div><div class="g2e" style="gap:10px"><div class="field"><label>Главный инженер</label><select class="inp" id="f4"><option>Павел Морозов</option></select></div><div class="field"><label>Прораб</label><select class="inp" id="f5"><option>Илья Серов</option><option>Андрей (Витебск)</option><option>Денис Кузнецов</option></select></div></div><div class="field"><label>Проект (PDF / ТЗ)</label><div class="drop ${attReq?'attached':''}" data-attach="sheet_newobj" data-fname="Проект_заказчика.pdf">${ic(attReq?'check':'upload')}<div><b style="color:var(--ink);font-weight:600">${attReq||'Загрузить проект PDF'}</b><div class="sm">${attReq?'PDF загружен — готов к разбору':'Необязательно — можно загрузить позже'}</div></div></div></div>`,'Создать объект'],
+  newobj:['Новый клиент и объект',`<div class="field"><label>Заказчик</label><input class="inp" id="f1" list="clients-dl" placeholder="Выберите существующего или введите нового"><datalist id="clients-dl">${clients.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div><div class="field"><label>Название объекта</label><input class="inp" id="f2" placeholder="Например, Складской блок Б · ОВиК и АПТ"></div><div class="field"><label>Разделы проекта</label><input class="inp" id="f3" value="Вентиляция, трубопроводы, пожаротушение"></div><div class="g2e" style="gap:10px"><div class="field"><label>Главный инженер</label><select class="inp" id="f4"><option>Павел Морозов</option></select></div><div class="field"><label>Прораб</label><select class="inp" id="f5"><option>Илья Серов</option><option>Андрей (Витебск)</option><option>Денис Кузнецов</option></select></div></div><div class="field"><label>Проект (PDF / ТЗ)</label><div class="drop ${attReq?'attached':''}" id="drop-newobj-pdf" data-file-pick="sheet_newobj">${ic(attReq?'check':'upload')}<div><b style="color:var(--ink);font-weight:600">${attReq||'Выбрать PDF проекта с компьютера'}</b><div class="sm">${attReq?'PDF загружен — готов к разбору ИИ':'Нажмите, чтобы выбрать .pdf на диске, или перетащите файл сюда'}</div></div></div><div class="drop-row"><button type="button" class="drop-sub" id="btn-sample-pdf" data-attach="sheet_newobj" data-fname="1702_25_1_АПТ1_Пожаротушение.pdf">или подставить пример PDF (АПТ1 · 22 листа · 4,4 МБ)</button></div></div>`,'Создать объект'],
   addtpl:['Новый шаблон документа',`<div class="field"><label>Название шаблона</label><input class="inp" id="f1" placeholder="Например, Акт освидетельствования скрытых работ"></div><div class="field"><label>Формат</label><select class="inp" id="f2"><option value="docx">Документ (.docx)</option><option value="xlsx">Таблица (.xlsx)</option></select></div><div class="field"><label>Краткое описание</label><input class="inp" id="f3" placeholder="Для каких работ используется шаблон"></div>`,'Добавить в Библиотеку'],
  }[k];
- return `<div class="dh"><h2 style="flex:1">${T[0]}</h2><button class="btn ghost sm" data-act="close" aria-label="Закрыть">${ic('x')}</button></div><div class="db">${T[1]}</div><div class="df"><button class="btn" data-act="close">Отмена</button><button class="btn pri" data-act="sheetok" data-k="${k}">${T[2]}</button></div>`;
+ return `<div class="dh"><h2 style="flex:1">${T[0]}</h2><button class="btn ghost sm" data-act="close" aria-label="Закрыть">${ic('x')}</button></div><div class="db">${T[1]}</div><div class="df"><button class="btn" data-act="close">Отмена</button><button class="btn pri" id="btn-sheet-ok" data-act="sheetok" data-k="${k}">${T[2]}</button></div>`;
 }
 
-/* ---------- GUIDED LIVE DEMO TOURS (fixed z-index & clamped viewport placement) ---------- */
+/* ---------- GUIDED LIVE DEMO TOURS (true end-to-end flows with dynamic context) ---------- */
 const TOURS=[
  {
-  id:'mat_chain',ic:'truck',title:'Закупка и оплата материала',
-  sub:'Полная цепочка от проверки инженером до зелёной строки у прораба',
-  route:'Гл. инженер → Директор → Прораб · 4 шага',
+  id:'new_obj_e2e',ic:'spark',title:'Новый объект: от загрузки PDF до КП и ГПР',
+  sub:'Полный цикл: создание объекта с загрузкой PDF → просчёт ИИ → счета прораба → редактор КП → договор → ГПР инженера',
+  route:'Директор → Прораб → Директор → Гл. инженер · 10 шагов',
   steps:[
-   {type:'intro',title:'Закупка и оплата материала',body:'Пройдём путь заявки «Труба чугунная SML д100 · стояк К2» (3 520 BYN) по МФЦ 5.6: Главный инженер проверяет счёт, Директор оплачивает, Прораб отмечает приёмку.',role:'engineer'},
-   {type:'action',role:'engineer',v:'home',sel:'[data-act="verify"][data-id="m6"]',wait:'verify_m6',title:'Шаг 1 · Главный инженер проверяет заявку',body:'Нажмите реальную кнопку «Проверено →» напротив трубы чугунной SML д100. Заявка сразу уйдёт Директору на оплату.'},
-   {type:'handoff',title:'Переключаемся на Директора',body:'Павел проверил счёт № 1203. Теперь у Евгения в «Центре действий» появилась задача на оплату 3 520 BYN.',role:'director'},
-   {type:'action',role:'director',v:'home',sel:'[data-act="pay"][data-id="m6"]',wait:'pay_m6',title:'Шаг 2 · Директор оплачивает счёт',body:'Нажмите «Оплатить» напротив трубы чугунной SML д100. Статус мгновенно обновится у инженера и прораба.'},
-   {type:'handoff',title:'Переключаемся на Прораба',body:'Счёт оплачен, материал едет на площадку. Посмотрим, что видит прораб Илья Серов.',role:'foreman'},
-   {type:'action',role:'foreman',v:'home',sel:'[data-act="arrive"][data-id="m6"]',wait:'arrive_m6',title:'Шаг 3 · Прораб принимает поставку',body:'Нажмите «Пришло ✓» в блоке «Ожидаем поставку». Строка станет зелёной и прикрепится накладная.'},
-   {type:'spot',role:'foreman',v:'object',o:'mfc56',t:'materials',sel:'#card-obj-mat',title:'Шаг 4 · История закупки на объекте',body:'Вся цепочка (заявка → проверка → оплата → приёмка) видна в карточке объекта. Принятые позиции выделены зелёным.'},
+   {type:'intro',title:'Новый объект: от PDF до ГПР',body:'Пройдём полный сквозной путь нового заказа с нуля: Директор создаёт объект и загружает PDF-проект с компьютера (или пример), ИИ формирует просчёт, Прораб добавляет счета и логистику, Директор правит КП в редакторе и подписывает договор, а Главный инженер утверждает ГПР.',role:'director'},
+   {type:'action',role:'director',v:'objects',sel:'#btn-new-obj',wait:'sheet_newobj',title:'Шаг 1 · Создать новый объект',body:'Нажмите «+ Новый объект», чтобы завести заказчика и загрузить проектную документацию.'},
+   {type:'action',role:'director',sel:'#drop-newobj-pdf',altSel:'#btn-sample-pdf',wait:'pdf_attached',title:'Шаг 2 · Загрузить проект PDF',body:'Нажмите на зону загрузки, чтобы выбрать реальный PDF-файл со своего компьютера (или нажмите «подставить пример PDF» ниже).',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2');if(f1&&!f1.value.trim())f1.value='ООО «БелЛогистик»';if(f2&&!f2.value.trim())f2.value='Складской блок Б · ОВиК и АПТ';const b=document.getElementById('btn-sample-pdf');if(b)b.click()}},
+   {type:'action',role:'director',sel:'#btn-sheet-ok',wait:'obj_created',title:'Шаг 3 · Сохранить и перейти к просчёту',body:'Укажите заказчика и название объекта (если ещё не ввели) и нажмите «Создать объект» — он сразу откроется на этапе просчёта.',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2');if(f1&&!f1.value.trim())f1.value='ООО «БелЛогистик»';if(f2&&!f2.value.trim())f2.value='Складской блок Б · ОВиК и АПТ';const b=document.getElementById('btn-sheet-ok');if(b)b.click()}},
+   {type:'action',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-ai-calc',wait:'aicalc',title:'Шаг 4 · Сформировать просчёт ИИ по PDF',body:'Нажмите «Сформировать просчёт ИИ» — система извлечёт перечень работ и объёмы из загруженного PDF и подставит ставки из Библиотеки.'},
+   {type:'handoff',title:'Переключаемся на Прораба',body:'Черновик ИИ готов. Теперь прораб Илья Серов видит новый объект и добавляет в просчёт счета поставщиков и логистику.',role:'foreman'},
+   {type:'action',role:'foreman',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-send-kplim',wait:'kplim_sent',title:'Шаг 5 · Прораб передаёт счета и логистику',body:'При желании прикрепите счёт или нажмите микрофон диктовки, затем нажмите «Отправить в просчёт» — данные уйдут Директору.',onNext:()=>{const lt=document.getElementById('kplim-log'),rt=document.getElementById('kplim-rent');if(lt&&!lt.value.trim())lt.value='Газель 4 рейса по 180, топливо ~250, подъёмник 2 нед.';if(rt&&!rt.value.trim())rt.value='Леса 40 м² на месяц.';const b=document.getElementById('btn-send-kplim');if(b)b.click()}},
+   {type:'handoff',title:'Возвращаемся к Директору',body:'Прораб передал логистику и счета. Директор открывает встроенный редактор ведомости, проверяет маржу и подписывает договор.',role:'director'},
+   {type:'action',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-open-kp-ed',wait:'ed_open',title:'Шаг 6 · Встроенный редактор ведомости КП',body:'Нажмите «Открыть таблицу в редакторе» — здесь живые формулы ×2 на ФОТ, +30% на материалы и НДС 20%.'},
+   {type:'action',role:'director',sel:'#btn-ed-save',wait:'ed_save',title:'Шаг 7 · Сохранить правки ведомости',body:'Измените любое количество или цену в ячейках и нажмите «Сохранить изменения» — итог КП пересчитается.'},
+   {type:'action',role:'director',v:'object',o:()=>TOUR.ctx.objId,t:'kp',sel:'#btn-sign-contract',wait:'contract_signed',title:'Шаг 8 · Подписать договор и передать в ГПР',body:'Можете скачать готовое КП (.xlsx), а затем нажмите «Подписать договор → к ГПР» — объект перейдёт в этап подготовки и появится в финансах.'},
+   {type:'handoff',title:'Переключаемся на Главного инженера',body:'Договор подписан! Теперь Павел Морозов формирует и утверждает График производства работ (ГПР) по новому объекту.',role:'engineer'},
+   {type:'action',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#btn-gpr-ai',wait:'gprai',title:'Шаг 9 · Черновик ГПР по договору',body:'Нажмите «Черновик ИИ» — система разобьёт сумму подписанного договора по месяцам и сразу построит календарь актов.'},
+   {type:'action',role:'engineer',v:'object',o:()=>TOUR.ctx.objId,t:'plan',sel:'#btn-gpr-approve',wait:'gprapprove',title:'Шаг 10 · Утвердить ГПР объекта',body:'Нажмите «Утвердить ГПР» — график зафиксирован, объект полностью готов к выходу бригад!'},
   ]
  },
  {
-  id:'pdf_to_kp',ic:'spark',title:'От проекта PDF до КП и редактора',
-  sub:'ИИ-разбор проекта Великий камень (АПТ1), правка в таблице и выгрузка .xlsx',
-  route:'Директор · 4 шага',
+  id:'mat_chain',ic:'truck',title:'Закупка материала: от заявки до зелёной строки',
+  sub:'Сквозной цикл: прораб создаёт заявку по счёту → гл. инженер проверяет → Директор оплачивает → приёмка на объекте',
+  route:'Прораб → Гл. инженер → Директор → Прораб · 5 шагов',
   steps:[
-   {type:'intro',title:'От проекта PDF до КП в Excel',body:'Откроем объект ООО «АРМСТРИМ» (Великий камень · АПТ1), обновим просчёт ИИ, откроем встроенный редактор ведомости, сохраним правки и посмотрим итоговое КП.',role:'director'},
-   {type:'action',role:'director',v:'object',o:'k9',t:'kp',sel:'#btn-ai-calc',wait:'aicalc',title:'Шаг 1 · Пересчёт спецификации ИИ',body:'Нажмите «Пересчитать ИИ», чтобы обновить ведомость по PDF-проекту и ставкам из Библиотеки.'},
-   {type:'action',role:'director',v:'object',o:'k9',t:'kp',sel:'#btn-open-kp-ed',wait:'ed_open',title:'Шаг 2 · Встроенный редактор таблиц',body:'Нажмите «Открыть таблицу в редакторе» — откроется живая ведомость с формулами ×2 на ФОТ, +30% на материалы и НДС 20%.'},
-   {type:'action',role:'director',v:'object',o:'k9',t:'kp',sel:'#btn-ed-save',wait:'ed_save',title:'Шаг 3 · Сохраните правки в ведомости',body:'Измените любое количество или цену прямо в ячейках, затем нажмите «Сохранить изменения» — итог КП пересчитается.'},
-   {type:'spot',role:'director',v:'object',o:'k9',t:'kp',sel:'#card-kp-res',title:'Шаг 4 · Готовое КП и выгрузка .xlsx',body:'Здесь собран финальный расчёт без НДС и с НДС 20%. Кнопка «Сформировать и скачать КП (.xlsx)» выгружает готовый файл заказчику.'},
+   {type:'intro',title:'Закупка материала с нуля',body:'Прораб создаёт новую заявку на материал по счёту поставщика, Главный инженер проверяет её, Директор оплачивает, а Прораб отмечает приёмку — строка становится зелёной у всех.',role:'foreman'},
+   {type:'action',role:'foreman',v:'home',sel:'[data-sheet="req"]',wait:'sheet_req',title:'Шаг 1 · Прораб создаёт заявку',body:'Нажмите «Заявка на материалы» в блоке быстрых действий.'},
+   {type:'action',role:'foreman',sel:'#btn-sheet-ok',wait:'mat_created',title:'Шаг 2 · Прикрепить счёт и отправить инженеру',body:'Заполните материал и сумму (или нажмите «Далее →» для автозаполнения) и отправьте заявку главному инженеру.',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2'),f3=document.getElementById('f3'),f4=document.getElementById('f4');if(f1&&!f1.value.trim())f1.value='Клапан обратный фланцевый Ду100';if(f2&&!f2.value.trim())f2.value='6 шт';if(f3&&!f3.value.trim())f3.value='2 460';if(f4&&!f4.value.trim())f4.value='Сантехкомплект · счёт № 1288';const b=document.getElementById('btn-sheet-ok');if(b)b.click()}},
+   {type:'handoff',title:'Переключаемся на Главного инженера',body:'Новая заявка прораба сразу попала в очередь проверки Павла Морозова.',role:'engineer'},
+   {type:'action',role:'engineer',v:'home',sel:()=>`[data-act="verify"][data-id="${TOUR.ctx.matId||'m6'}"]`,wait:()=>'verify_'+(TOUR.ctx.matId||'m6'),title:'Шаг 3 · Главный инженер проверяет заявку',body:'Нажмите «Проверено →» напротив только что созданной заявки — она сразу уйдёт Директору задачей на оплату.'},
+   {type:'handoff',title:'Переключаемся на Директора',body:'Павел проверил счёт. Теперь у Евгения в «Центре действий» появилась новая задача на оплату.',role:'director'},
+   {type:'action',role:'director',v:'home',sel:()=>`[data-act="pay"][data-id="${TOUR.ctx.matId||'m6'}"]`,wait:()=>'pay_'+(TOUR.ctx.matId||'m6'),title:'Шаг 4 · Директор оплачивает счёт',body:'Нажмите «Оплатить» — статус мгновенно обновится у инженера и прораба.'},
+   {type:'handoff',title:'Переключаемся на Прораба',body:'Счёт оплачен, материал доставлен на площадку. Отметим приёмку по накладной.',role:'foreman'},
+   {type:'action',role:'foreman',v:'home',sel:()=>`[data-act="arrive"][data-id="${TOUR.ctx.matId||'m6'}"]`,wait:()=>'arrive_'+(TOUR.ctx.matId||'m6'),title:'Шаг 5 · Прораб отмечает «Пришло ✓»',body:'Нажмите «Пришло ✓» — строка станет зелёной с привязанной накладной.'},
   ]
  },
  {
-  id:'proc_fin',ic:'chart',title:'Процентовка недели и кассовый разрыв',
-  sub:'Фиксация недельного факта прорабом, табель 15/25 и прогноз кассы',
+  id:'proc_fin',ic:'chart',title:'Выполнение: процентовка, приёмка, табель и разрыв',
+  sub:'Сдача недельной процентовки прорабом → приёмка инженером → табель 15/25 и кассовый разрыв у Директора',
+  route:'Прораб → Гл. инженер → Директор · 4 шага',
+  steps:[
+   {type:'intro',title:'От недельной процентовки до прогноза кассы',body:'Прораб сдает еженедельную процентовку по МФЦ 5.6 (она фиксируется без правок задним числом), Главный инженер принимает её, а Директор смотрит табель 15/25 и кассовый разрыв в марте.',role:'foreman'},
+   {type:'action',role:'foreman',v:'object',o:'mfc56',t:'progress',sel:'#btn-submit-proc',wait:'submitproc',title:'Шаг 1 · Прораб сдаёт процентовку недели 50',body:'Нажмите «Сдать процентовку» — неделя 50 зафиксируется без возможности правок задним числом.'},
+   {type:'handoff',title:'Переключаемся на Главного инженера',body:'Процентовка недели 50 сдана прорабом и поступила Павлу на проверку.',role:'engineer'},
+   {type:'action',role:'engineer',v:'object',o:'mfc56',t:'progress',sel:'#btn-accept-proc',wait:'acceptproc',title:'Шаг 2 · Главный инженер принимает процентовку',body:'Нажмите «Принять процентовку», чтобы подтвердить объёмы недели 50.'},
+   {type:'handoff',title:'Переключаемся на Директора',body:'Объёмы приняты. Теперь Директор проверяет табель выплат 15/25 и общий денежный поток компании.',role:'director'},
+   {type:'spot',role:'director',v:'object',o:'mfc56',t:'progress',sel:'#card-tabel',title:'Шаг 3 · Табель и выплаты 15 / 25',body:'Директор видит часы, ставки и суммы к выплате к 15 и 25 числу с выгрузкой в Excel. Для прораба и инженера деньги скрыты.'},
+   {type:'spot',role:'director',v:'finance',sel:'#card-fin-cash',title:'Шаг 4 · Кассовый разрыв в марте',body:'График заранее подсвечивает дефицит −10 400 BYN на счёте в марте из-за зарплат 15/25 и оплаты февральского акта 5.6 только 10 апреля.'},
+  ]
+ },
+ {
+  id:'bot_retro',ic:'send',title:'Ошибка на объекте и накладная из Telegram-бота',
+  sub:'Прораб фиксирует «проёб» с площадки → Директор подтверждает фото накладной в Telegram-боте',
   route:'Прораб → Директор · 3 шага',
   steps:[
-   {type:'intro',title:'Процентовка недели и финансы',body:'Прораб сдает еженедельную процентовку по МФЦ 5.6 (она фиксируется без правок задним числом), а Директор проверяет табель 15/25 и кассовый разрыв компании в марте.',role:'foreman'},
-   {type:'action',role:'foreman',v:'object',o:'mfc56',t:'progress',sel:'#btn-submit-proc',wait:'submitproc',title:'Шаг 1 · Сдать процентовку недели 50',body:'Нажмите «Сдать процентовку» — неделя 50 зафиксируется без возможности правок задним числом.'},
-   {type:'handoff',title:'Переключаемся на Директора',body:'Процентовка зафиксирована. Теперь Директор видит ставки в табеле 15/25 и прогноз кассового разрыва по компании.',role:'director'},
-   {type:'spot',role:'director',v:'object',o:'mfc56',t:'progress',sel:'#card-tabel',title:'Шаг 2 · Табель и выплаты 15 / 25',body:'Директор видит часы, ставки и суммы к выплате к 15 и 25 числу с выгрузкой в Excel. Для прораба и инженера деньги скрыты.'},
-   {type:'spot',role:'director',v:'finance',sel:'#card-fin-cash',title:'Шаг 3 · Кассовый разрыв в марте',body:'График заранее подсвечивает дефицит −10 400 BYN на счёте в марте из-за зарплат 15/25 и оплаты февральского акта 5.6 только 10 апреля.'},
-  ]
- },
- {
-  id:'bot_retro',ic:'send',title:'Разбор ошибок и Telegram-бот',
-  sub:'Журнал ошибок объекта и подтверждение накладной из Telegram-группы',
-  route:'Прораб → Директор · 2 шага',
-  steps:[
-   {type:'intro',title:'Журнал ошибок и Telegram-бот',body:'Посмотрим журнал ошибок объекта («Проёбы») и то, как бот забирает фото товарной накладной из супергруппы «OOO ONIKSINVEST» прямо в ERP.',role:'foreman'},
-   {type:'action',role:'foreman',v:'object',o:'mfc56',t:'extras',sel:'#btn-tab-fails',wait:'tab_fails',title:'Шаг 1 · Журнал «Проёбы»',body:'Переключитесь на «Журнал «Проёбы»», где команда фиксирует ошибки объекта для разбора.'},
-   {type:'handoff',title:'Переключаемся на Telegram-бота',body:'Перейдём в раздел «Telegram-бот», где бот уже распознал фото товарной накладной из топика «Накладные».',role:'director'},
-   {type:'action',role:'director',v:'telegram',tp:'nakl',sel:'[data-bot-act="confirm_nakl"]',wait:'bot_done',title:'Шаг 2 · Подтвердить накладную из Telegram',body:'Нажмите «Подтвердить: Пришло + накладная» — бот отметит материал на МФЦ 5.6 как прибывший и привяжет номер ТН.'},
+   {type:'intro',title:'Журнал ошибок и Telegram-бот',body:'Прораб записывает ошибку с объекта в журнал «Проёбы» (она сразу попадает в ленту Директора), а затем Директор подтверждает распознанную накладную из супергруппы «OOO ONIKSINVEST».',role:'foreman'},
+   {type:'action',role:'foreman',v:'home',sel:'[data-sheet="fail"]',wait:'sheet_fail',title:'Шаг 1 · Записать ошибку с площадки',body:'Нажмите «Записать проёб» в быстрых действиях прораба.'},
+   {type:'action',role:'foreman',sel:'#btn-sheet-ok',wait:'fail_created',title:'Шаг 2 · Сохранить в журнал объекта',body:'Введите короткую суть или нажмите «Далее →» — запись появится в журнале МФЦ 5.6 и в ленте Директора.',onNext:()=>{const f1=document.getElementById('f1'),f2=document.getElementById('f2');if(f1&&!f1.value.trim())f1.value='Не проверили высоту гильз на 4 этаже';if(f2&&!f2.value.trim())f2.value='Пересверливали 3 прохода, потеряли полдня. Сверять отметки с АР до монтажа.';const b=document.getElementById('btn-sheet-ok');if(b)b.click()}},
+   {type:'handoff',title:'Переключаемся на Директора · Telegram-бот',body:'Ошибка записана в ленту. Теперь посмотрим, как Telegram-бот забирает фото товарной накладной из топика «Накладные».',role:'director'},
+   {type:'action',role:'director',v:'telegram',tp:'nakl',sel:'[data-bot-act="confirm_nakl"]',wait:'bot_done',title:'Шаг 3 · Подтвердить накладную из Telegram',body:'Нажмите «Подтвердить: Пришло + накладная» — бот отметит материал на МФЦ 5.6 как прибывший и привяжет номер ТН.'},
   ]
  },
 ];
-const TOUR={active:null,idx:0};
+const TOUR={active:null,idx:0,ctx:{}};
+const resolveVal=v=>typeof v==='function'?v():v;
 function openTourPicker(){
  const dlg=document.getElementById('tour-dialog');
  dlg.innerHTML=`
-  <div class="tm-h"><div><span class="tm-badge">${ic('spark','xs')} Интерактивное демо</span><h2 id="tm-title">Выберите сценарий</h2></div><button class="btn ghost sm" data-tour-close="1" aria-label="Закрыть">${ic('x')}</button></div>
+  <div class="tm-h"><div><span class="tm-badge">${ic('spark','xs')} Интерактивное демо</span><h2 id="tm-title">Выберите сквозной сценарий</h2></div><button class="btn ghost sm" data-tour-close="1" aria-label="Закрыть">${ic('x')}</button></div>
   <div class="tm-b">
-   <p style="margin-bottom:12px">Проведите живой показ по данным ООО «ОНИКСИНВЕСТ» — кнопки нажимаются по-настоящему. Запуск сценария сбрасывает тестовую базу к исходному состоянию.</p>
+   <p style="margin-bottom:12px">Полные end-to-end сценарии на живых данных ООО «ОНИКСИНВЕСТ» — можно загружать свой PDF и нажимать реальные кнопки. Запуск сбрасывает тестовую базу.</p>
    <ul class="picker-list">${TOURS.map(t=>`<li><button class="picker-item ${TOUR.active&&TOUR.active.id===t.id?'active':''}" data-tour-start="${t.id}"><span class="pi-ic">${ic(t.ic,'s')}</span><span><b>${esc(t.title)}</b><small>${esc(t.sub)}</small><span class="route-meta">${esc(t.route)}</span></span></button></li>`).join('')}</ul>
   </div>
   <div class="tm-f"><span class="muted xs">Можно прервать в любой момент (Esc)</span><button class="btn sm" data-tour-close="1">Закрыть</button></div>`;
@@ -2197,11 +2219,11 @@ function startTour(id){
  try{localStorage.removeItem(STORE_KEY)}catch(e){}
  S.s='week';S.fab=false;S.p=null;S.sheet=null;S.ed=null;S.modal=null;
  resetData();
- TOUR.active=t;TOUR.idx=0;
+ TOUR.active=t;TOUR.idx=0;TOUR.ctx={};
  runTourStep();
 }
 function endTour(){
- TOUR.active=null;TOUR.idx=0;
+ TOUR.active=null;TOUR.idx=0;TOUR.ctx={};
  const dlg=document.getElementById('tour-dialog');if(dlg.open)dlg.close();
  const lyr=document.getElementById('tour-layer');lyr.hidden=true;lyr.innerHTML='';
  const tip=document.getElementById('tour-tip');tip.hidden=true;tip.innerHTML='';
@@ -2217,7 +2239,7 @@ function runTourStep(){
   lyr.hidden=true;lyr.innerHTML='';tip.hidden=true;tip.innerHTML='';
   dlg.innerHTML=`
    <div class="tm-h"><div><span class="tm-badge">${ic('check','xs')} Сценарий пройден</span><h2 id="tm-title">${esc(t.title)}</h2></div><button class="btn ghost sm" data-tour-end="1">${ic('x')}</button></div>
-   <div class="tm-b"><p>Все действия выполнены на живом состоянии ERP. Вы можете продолжить работу в интерфейсе или запустить следующий сценарий.</p></div>
+   <div class="tm-b"><p>Все действия выполнены на живом состоянии ERP. Вы можете продолжить работу с созданными данными или запустить следующий сценарий.</p></div>
    <div class="tm-f"><button class="btn sm" data-tour-open="1">Другой сценарий</button><button class="btn pri sm" data-tour-end="1">Завершить</button></div>`;
   if(!dlg.open)dlg.showModal();
   return;
@@ -2227,20 +2249,21 @@ function runTourStep(){
   lyr.hidden=true;lyr.innerHTML='';tip.hidden=true;tip.innerHTML='';
   const rl=ROLES[st.role];
   dlg.innerHTML=`
-   <div class="tm-h"><div><span class="tm-badge">${ic('spark','xs')} ${st.type==='intro'?'Демо-сценарий':'Смена роли'}</span><h2 id="tm-title">${esc(st.title)}</h2></div><button class="btn ghost sm" data-tour-end="1">${ic('x')}</button></div>
+   <div class="tm-h"><div><span class="tm-badge">${ic('spark','xs')} ${st.type==='intro'?'Сквозной сценарий':'Смена роли'}</span><h2 id="tm-title">${esc(st.title)}</h2></div><button class="btn ghost sm" data-tour-end="1">${ic('x')}</button></div>
    <div class="tm-b"><p>${esc(st.body)}</p><div class="tm-role"><span class="av ink">${rl.ini}</span><div><b>${rl.role} · ${rl.name}</b><div class="muted xs">${rl.sub}</div></div></div></div>
    <div class="tm-f"><button class="btn sm ghost" data-tour-end="1">Выйти</button><button class="btn pri sm" data-tour-next="1">${st.type==='intro'?'Начать →':'Переключиться →'}</button></div>`;
   if(!dlg.open)dlg.showModal();
   return;
  }
  if(dlg.open)dlg.close();
- const needNav=(st.role&&S.r!==st.role)||(st.v&&S.v!==st.v)||(st.o&&S.o!==st.o)||(st.t&&S.t!==st.t)||(st.tp&&S.tp!==st.tp);
+ const so=resolveVal(st.o),sv=st.v,sr=st.role,stTab=st.t,stp=st.tp;
+ const needNav=(sr&&S.r!==sr)||(sv&&S.v!==sv)||(so&&S.o!==so)||(stTab&&S.t!==stTab)||(stp&&S.tp!==stp);
  if(needNav){
-  if(st.role)S.r=st.role;
-  if(st.v)S.v=st.v;
-  S.o=st.o||null;S.t=st.t||null;
-  if(st.tp)S.tp=st.tp;
-  S.fab=false;
+  if(sr)S.r=sr;
+  if(sv)S.v=sv;
+  if(sv==='object'){S.o=so||S.o;S.t=stTab||S.t}else if(sv){S.o=null;S.t=null}
+  if(stp)S.tp=stp;
+  S.fab=false;S.p=null;S.sheet=null;S.ed=null;S.modal=null;
   guard();writeHash();render();
  }
  requestAnimationFrame(()=>positionTourOverlay(st,true));
@@ -2249,7 +2272,8 @@ function positionTourOverlay(st,doScroll=false){
  const t=TOUR.active;if(!t)return;
  const lyr=document.getElementById('tour-layer');
  const tip=document.getElementById('tour-tip');
- const target=document.querySelector(st.sel);
+ const sel=resolveVal(st.sel);
+ const target=sel&&document.querySelector(sel);
  if(!target){lyr.hidden=true;tip.hidden=true;return}
  const inDrawer=!!target.closest('.drawer');
  if(doScroll&&!inDrawer)target.scrollIntoView({behavior:'instant',block:'center'});
@@ -2275,22 +2299,31 @@ function positionTourOverlay(st,doScroll=false){
   tip.hidden=false;
   const box=document.getElementById('tour-card-box');
   const cw=box.offsetWidth||340,ch=box.offsetHeight||170;
-  let cx=Math.min(vw-cw-16,Math.max(16,left));
-  let cy;
-  if(bottom+14+ch<=vh-12)cy=bottom+14;
-  else if(top-14-ch>=12)cy=top-14-ch;
-  else{cx=Math.max(16,vw-cw-20);cy=Math.max(16,vh-ch-20)}
+  let cx,cy;
+  if(inDrawer){
+   const dr=target.closest('.drawer').getBoundingClientRect();
+   if(dr.left>cw+32){cx=Math.max(16,dr.left-cw-20);cy=Math.min(vh-ch-16,Math.max(16,top-10))}
+   else{cx=Math.min(vw-cw-16,Math.max(16,left));cy=Math.max(16,top-ch-14)}
+  } else {
+   cx=Math.min(vw-cw-16,Math.max(16,left));
+   if(bottom+14+ch<=vh-12)cy=bottom+14;
+   else if(top-14-ch>=12)cy=top-14-ch;
+   else{cx=Math.max(16,vw-cw-20);cy=Math.max(16,vh-ch-20)}
+  }
   box.style.left=Math.round(cx)+'px';
   box.style.top=Math.round(cy)+'px';
   box.style.visibility='visible';
- },inDrawer?320:60);
+ },inDrawer?280:50);
 }
 function tourNotify(evt){
  if(!TOUR.active)return;
  const st=TOUR.active.steps[TOUR.idx];
- if(st&&st.wait===evt){
+ const w=st&&resolveVal(st.wait);
+ if(st&&w===evt){
+  document.getElementById('tour-layer').hidden=true;
+  document.getElementById('tour-tip').hidden=true;
   TOUR.idx++;
-  setTimeout(()=>runTourStep(),220);
+  setTimeout(()=>runTourStep(),120);
  }
 }
 
@@ -2321,12 +2354,14 @@ function toast(msg,warn,undoAct){
 /* ---------- persistence ---------- */
 const STORE_KEY='onyxinvest.v4.state';
 function saveLocal(){
- try{localStorage.setItem(STORE_KEY,JSON.stringify({s:S.s,OBJ,MAT,WORKS_BY_OBJ,TABEL_BY_OBJ,BRIG_DATA,FAILS,DOPY,RATES,MARKUPS,KP_SHEETS,GPR_DATA,LOGISTICS,PHOTOS,PROG,TPL,TPL_TABLES,TPL_DOCS,TOPIC_MSGS,FEED,LAWYER,BRIG_UPLOADED}))}catch(e){}
+ try{localStorage.setItem(STORE_KEY,JSON.stringify({s:S.s,OBJ,ACCESS,PORT,MAT,WORKS_BY_OBJ,TABEL_BY_OBJ,BRIG_DATA,FAILS,DOPY,RATES,MARKUPS,KP_SHEETS,GPR_DATA,LOGISTICS,PHOTOS,PROG,TPL,TPL_TABLES,TPL_DOCS,TOPIC_MSGS,FEED,LAWYER,BRIG_UPLOADED}))}catch(e){}
 }
 function loadLocal(){
  try{
   const d=JSON.parse(localStorage.getItem(STORE_KEY)||'null');if(!d||d.s!==S.s)return false;
   if(d.OBJ){OBJ=d.OBJ;ACCESS.director=OBJ.map(o=>o.id)}
+  if(d.ACCESS){ACCESS.engineer=d.ACCESS.engineer||ACCESS.engineer;ACCESS.foreman=d.ACCESS.foreman||ACCESS.foreman}
+  if(d.PORT)PORT=d.PORT;
   if(d.MAT)MAT=d.MAT;if(d.WORKS_BY_OBJ)WORKS_BY_OBJ=d.WORKS_BY_OBJ;if(d.TABEL_BY_OBJ)TABEL_BY_OBJ=d.TABEL_BY_OBJ;
   if(d.BRIG_DATA)BRIG_DATA=d.BRIG_DATA;if(d.FAILS)FAILS=d.FAILS;if(d.DOPY)DOPY=d.DOPY;
   if(d.RATES)RATES=d.RATES;if(d.MARKUPS)MARKUPS=d.MARKUPS;if(d.KP_SHEETS)KP_SHEETS=d.KP_SHEETS;
@@ -2393,8 +2428,46 @@ const DICTATE_SAMPLES={
  'f1':'Газель 4 рейса по 180, топливо ~250, подъёмник 2 нед.',
  'f2':'Проверили спецификацию поздно — перед заказом сверять с ГПР.',
 };
+let FILE_PICK_CTX=null;
+function formatBytes(b){if(!b)return '';return b>1048576?(b/1048576).toFixed(1).replace('.',',')+' МБ':Math.max(1,Math.round(b/1024))+' КБ'}
+function applyPickedFile(file,ctx){
+ if(!file||!ctx)return;
+ const fn=file.name;
+ const meta=formatBytes(file.size);
+ if(ctx.projObj){
+  const o=byId(ctx.projObj);
+  if(o){o.pdfName=fn;o.pdfMeta=`${o.client} · ${meta||'загружен 10 дек'}`;saveLocal();render();toast('Загружен PDF: '+fn);tourNotify('pdf_attached')}
+  return;
+ }
+ ATTACHED[ctx.key]=fn;
+ ATTACHED[ctx.key+'_meta']=meta;
+ const drop=ctx.dropEl||document.querySelector(`[data-file-pick="${ctx.key}"]`);
+ if(drop){
+  drop.classList.add('attached');
+  const b=drop.querySelector('b'),sm=drop.querySelector('.sm'),ico=drop.querySelector('.ic');
+  if(b)b.textContent=fn;
+  if(sm)sm.textContent=meta?`PDF загружен (${meta}) — готов к разбору ИИ`:'Файл загружен — готов к разбору ИИ';
+  if(ico)ico.outerHTML=ic('check');
+ }
+ toast('Файл загружен: '+fn);
+ tourNotify('pdf_attached');
+}
+document.getElementById('real-file-inp')?.addEventListener('change',e=>{
+ const f=e.target.files&&e.target.files[0];
+ if(f&&FILE_PICK_CTX)applyPickedFile(f,FILE_PICK_CTX);
+ e.target.value='';FILE_PICK_CTX=null;
+});
+document.addEventListener('dragover',e=>{const dr=e.target.closest&&e.target.closest('[data-file-pick]');if(dr){e.preventDefault();dr.style.borderColor='var(--accent)'}});
+document.addEventListener('dragleave',e=>{const dr=e.target.closest&&e.target.closest('[data-file-pick]');if(dr){dr.style.borderColor=''}});
+document.addEventListener('drop',e=>{
+ const dr=e.target.closest&&e.target.closest('[data-file-pick]');if(!dr)return;
+ e.preventDefault();dr.style.borderColor='';
+ const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+ if(f)applyPickedFile(f,{key:dr.dataset.filePick,projObj:dr.dataset.projObj||null,dropEl:dr});
+});
+
 document.addEventListener('click',e=>{
- const el=e.target.closest('[data-go],[data-go-rates],[data-go-topic],[data-obj],[data-tab],[data-act],[data-role],[data-scen],[data-src],[data-dt],[data-tday],[data-prev],[data-pdf-prev],[data-inv-prev],[data-photo-prev],[data-tp],[data-scroll-topics],[data-sheet],[data-dl],[data-dl-obj-kp],[data-dl-obj-gpr],[data-dl-obj-tabel],[data-lib],[data-ed-kind],[data-open-ed],[data-open-tpl-ed],[data-ed-add],[data-ed-del],[data-del-rate],[data-bot-act],[data-attach],[data-attach-proj],[data-attach-multi],[data-toggle-scope],[data-reqkind],[data-wk],[data-wstep],[data-tour-open],[data-tour-start],[data-tour-close],[data-tour-next],[data-tour-end]');
+ const el=e.target.closest('[data-go],[data-go-rates],[data-go-topic],[data-obj],[data-tab],[data-act],[data-role],[data-scen],[data-src],[data-dt],[data-tday],[data-prev],[data-pdf-prev],[data-inv-prev],[data-photo-prev],[data-tp],[data-scroll-topics],[data-sheet],[data-dl],[data-dl-obj-kp],[data-dl-obj-gpr],[data-dl-obj-tabel],[data-lib],[data-ed-kind],[data-open-ed],[data-open-tpl-ed],[data-ed-add],[data-ed-del],[data-del-rate],[data-bot-act],[data-attach],[data-file-pick],[data-attach-proj],[data-attach-multi],[data-toggle-scope],[data-reqkind],[data-wk],[data-wstep],[data-tour-open],[data-tour-start],[data-tour-close],[data-tour-next],[data-tour-end]');
  if(!el)return;
  const d=el.dataset;
  if(d.tourOpen){S.fab=false;render();openTourPicker();clearFocus(el);return}
@@ -2403,11 +2476,19 @@ document.addEventListener('click',e=>{
  if(d.tourEnd){endTour();clearFocus(el);return}
  if(d.tourNext){
   const curSt=TOUR.active&&TOUR.active.steps[TOUR.idx];
-  if(curSt&&curSt.type==='action'&&curSt.sel){
-   const tgt=document.querySelector(curSt.sel);
+  if(curSt&&curSt.type==='action'){
+   if(curSt.onNext){curSt.onNext();clearFocus(el);return}
+   const sel=resolveVal(curSt.altSel||curSt.sel);
+   const tgt=sel&&document.querySelector(sel);
    if(tgt){tgt.click();clearFocus(el);return}
   }
   TOUR.idx++;runTourStep();clearFocus(el);return
+ }
+ if(d.filePick){
+  FILE_PICK_CTX={key:d.filePick,projObj:d.projObj||null,dropEl:el};
+  const inp=document.getElementById('real-file-inp');
+  if(inp)inp.click();
+  return;
  }
  if(d.dl){downloadTpl(d.dl);return}
  if(d.dlObjKp){downloadObjKP(d.dlObjKp);return}
@@ -2436,14 +2517,19 @@ document.addEventListener('click',e=>{
  if(d.attach){
   const fn=d.fname||'Файл_прикреплён.pdf';
   ATTACHED[d.attach]=fn;
-  el.classList.add('attached');
-  const b=el.querySelector('b'),sm=el.querySelector('.sm'),ico=el.querySelector('.ic');
-  if(b)b.textContent=fn;
-  if(sm)sm.textContent='Файл прикреплён';
-  if(ico)ico.outerHTML=ic('check');
-  toast('Файл прикреплён: '+fn);return;
+  const drop=el.classList.contains('drop')?el:document.querySelector(`[data-file-pick="${d.attach}"]`);
+  if(drop){
+   drop.classList.add('attached');
+   const b=drop.querySelector('b'),sm=drop.querySelector('.sm'),ico=drop.querySelector('.ic');
+   if(b)b.textContent=fn;
+   if(sm)sm.textContent='Файл прикреплён — готов к разбору ИИ';
+   if(ico)ico.outerHTML=ic('check');
+  }
+  toast('Файл прикреплён: '+fn);
+  if(d.attach==='sheet_newobj')tourNotify('pdf_attached');
+  return;
  }
- if(d.attachProj){const o=byId(d.attachProj);if(o){o.pdfName=d.fname||'Проект.pdf';o.pdfMeta='Загружен 10 дек';saveLocal();render();toast('Проект прикреплён: '+o.pdfName)}return}
+ if(d.attachProj){const o=byId(d.attachProj);if(o){o.pdfName=d.fname||'Проект.pdf';o.pdfMeta='Загружен 10 дек · 22 листа';saveLocal();render();toast('Проект прикреплён: '+o.pdfName);tourNotify('pdf_attached')}return}
  if(d.attachMulti){
   ATTACHED[d.attachMulti]=ATTACHED[d.attachMulti]||[];
   const fn=`Счёт_поставщика_${byId(S.o)?.short||'объект'}_${ATTACHED[d.attachMulti].length+1}.pdf`;
@@ -2468,7 +2554,7 @@ document.addEventListener('click',e=>{
  if(d.dt){DOPTAB=d.dt;render();if(d.dt==='fails')tourNotify('tab_fails');return}
  if(d.tday){TABDAY=d.tday;render();return}
  if(d.prev){S.p=d.prev;S.ed=null;S.sheet=null;S.modal=null;render();return}
- if(d.sheet){S.sheet=d.sheet;S.p=null;S.ed=null;S.modal=null;render();return}
+ if(d.sheet){S.sheet=d.sheet;S.p=null;S.ed=null;S.modal=null;render();tourNotify('sheet_'+d.sheet);return}
  if(d.tp){S.tp=d.tp;writeHash();render();if(window.innerWidth<=860){requestAnimationFrame(()=>{const f=document.getElementById('card-tg-feed');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})})}return}
  if(d.scrollTopics){const t=document.getElementById('card-tg-topics');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
  const m=d.id&&MAT.find(x=>x.id===d.id);
@@ -2493,26 +2579,71 @@ document.addEventListener('click',e=>{
   case 'submitask':CONFIRM_SUBMIT=d.id;render();if(TOUR.active){const btn=document.getElementById('btn-submit-confirm');if(btn)btn.click()}break;
   case 'submitcancel':CONFIRM_SUBMIT=null;render();break;
   case 'submitproc':{const pr=progOf(d.id);pr.submitted=true;CONFIRM_SUBMIT=null;syncObjProgress(d.id);addFeed('percent','','Процентовка сдана:',`${byId(d.id)?.name||''} — неделя 50 (${objPct(d.id)}%)`,'Илья Серов · сейчас');saveLocal();render();toast('Процентовка сдана и зафиксирована');tourNotify('submitproc');break}
-  case 'acceptproc':{const pr=progOf(d.id);pr.accepted=true;CMT_OPEN=false;syncObjProgress(d.id);saveLocal();render();toast('Процентовка принята');break}
+  case 'acceptproc':{const pr=progOf(d.id);pr.accepted=true;CMT_OPEN=false;syncObjProgress(d.id);saveLocal();render();toast('Процентовка принята');tourNotify('acceptproc');break}
   case 'togglecmt':CMT_OPEN=!CMT_OPEN;render();requestAnimationFrame(()=>{const i=document.getElementById('eng-cmt-inp');if(i)i.focus()});break;
   case 'savecmt':{const v=(document.getElementById('eng-cmt-inp')||{}).value?.trim();if(v){progOf(d.id).comments.push({by:ROLES[S.r].name,when:'сейчас',txt:v});CMT_OPEN=false;saveLocal();render();toast('Комментарий сохранён')}break}
   case 'addphoto':{PHOTOS[d.id]=PHOTOS[d.id]||[];PHOTOS[d.id].push('Фото '+(PHOTOS[d.id].length+1)+' · 10 дек');saveLocal();render();toast('Фото добавлено к неделе 50');break}
   case 'dictate':{const ta=document.getElementById(d.target);if(ta){const add=DICTATE_SAMPLES[d.target]||' Уточнение добавлено голосом.';ta.value=ta.value?(ta.value+add):add.trim();ta.dispatchEvent(new Event('input',{bubbles:true}));toast('Диктовка добавлена в поле')}break}
-  case 'aicalc':{const kp=kpFor(d.id);kp.updated='только что';if(!kp.rows.length){kp.rows=[{n:'Монтаж трубопроводов и запорной арматуры',cat:'work',u:'м.п.',ai:180,qty:180,cost:65,fm:'—'},{n:'Монтаж воздуховодов из оц. стали',cat:'work',u:'м²',ai:120,qty:120,cost:48,fm:'—'},{n:'Основные материалы по спецификации',cat:'mat',u:'компл.',ai:1,qty:1,cost:18500,fm:'—'},{n:'Логистика и расходники',cat:'log',u:'компл.',ai:1,qty:1,cost:2400,fm:'—'}];kp.aiCount=kp.rows.length}else if(!kp.rows.find(r=>r.n.includes('Опрессовка'))){kp.rows.push({n:'Гидравлические испытания и опрессовка',cat:'work',u:'компл.',ai:1,qty:1,cost:1850,fm:'—'});kp.aiCount=(kp.aiCount||kp.rows.length-1)+1}saveLocal();render();toast('ИИ обновил ведомость по проекту');tourNotify('aicalc');break}
-  case 'gprai':{const g=gprFor(d.id);if(!g.rows.length)g.rows=clone(PARK27_AI_ROWS);g.draft=false;g.approved=false;g.meta='Черновик ИИ · проверьте в редакторе и утвердите';const o=byId(d.id);if(o)o.next='ГПР сформирован — ждёт утверждения';saveLocal();render();toast('Черновик ГПР сформирован на 5 месяцев');break}
-  case 'gprapprove':{const g=gprFor(d.id);g.approved=true;g.draft=false;g.meta=`Утвердил: ${ROLES[S.r].name} · 10 дек`;const o=byId(d.id);if(o)o.next=`ГПР утверждён (${money(gprTotals(g).grand)}) · выход ${o.start}`;saveLocal();render();toast('ГПР утверждён');break}
+  case 'aicalc':{const kp=kpFor(d.id);kp.updated='только что';if(!kp.rows.length){kp.rows=[{n:'Монтаж трубопроводов стальных д57–150',cat:'work',u:'м.п.',ai:240,qty:240,cost:65,fm:'—'},{n:'Монтаж воздуховодов из оц. стали',cat:'work',u:'м²',ai:160,qty:160,cost:48,fm:'—'},{n:'Установка запорной арматуры и узлов управления',cat:'work',u:'шт',ai:18,qty:18,cost:165,fm:'—'},{n:'Основные материалы по спецификации PDF',cat:'mat',u:'компл.',ai:1,qty:1,cost:28400,fm:'—'},{n:'Вспомогательные материалы и изоляция',cat:'aux',u:'компл.',ai:1,qty:1,cost:5600,fm:'—'},{n:'Крепёж и расходники',cat:'cons',u:'компл.',ai:1,qty:1,cost:2800,fm:'—'},{n:'Логистика и аренда оборудования',cat:'log',u:'компл.',ai:1,qty:1,cost:3200,fm:'—'}];kp.aiCount=kp.rows.length}else if(!kp.rows.find(r=>r.n.includes('Опрессовка'))){kp.rows.push({n:'Гидравлические испытания и опрессовка',cat:'work',u:'компл.',ai:1,qty:1,cost:1850,fm:'—'});kp.aiCount=(kp.aiCount||kp.rows.length-1)+1}const o=byId(d.id);if(o&&o.stage<2)o.stage=2;saveLocal();render();toast('ИИ сформировал ведомость по PDF');tourNotify('aicalc');break}
+  case 'signcontract':{
+   const o=byId(d.id),kp=kpFor(d.id),c=calcKP(kp.rows);
+   if(o){
+    o.contract=Math.round(c.grand*100)/100;
+    o.lead=false;o.stage=6;o.doc='Договор № 10.12-26 от 10.12.2026';o.start='12 янв';o.next='ГПР: сформировать и утвердить график';
+    GPR_DATA[o.id]={draft:true,approved:false,meta:'График ещё не сформирован · можно создать черновик ИИ по КП',months:['Янв 2027','Фев 2027','Мар 2027','Апр 2027','Май 2027'],cur:0,rows:[]};
+    if(!PORT.find(p=>p.id===o.id)){PORT.push({id:o.id,dog:Math.round(o.contract),act:0,got:0,cost:0,planCost:Math.round(c.cost),mg:c.margin,mar:0});OBJCASH[o.id]=[{m:'Янв',i:0,o:18000},{m:'Фев',i:Math.round(o.contract*.25),o:22000},{m:'Мар',i:Math.round(o.contract*.25),o:22000},{m:'Апр',i:Math.round(o.contract*.25),o:18000},{m:'Май',i:Math.round(o.contract*.25),o:12000}]}
+    addFeed('check','ok','Договор подписан:',`${o.name} (${money(o.contract)})`,`${o.client} · сейчас`);
+    S.t='plan';saveLocal();render();toast('Договор подписан — объект перешёл в подготовку к ГПР');tourNotify('contract_signed');
+   }
+   break;
+  }
+  case 'gprai':{
+   const g=gprFor(d.id),o=byId(d.id);
+   if(!g.rows.length){
+    if(d.id==='park27'){g.rows=clone(PARK27_AI_ROWS)}
+    else{
+     const tot=Math.round((o&&o.contract)||120000);
+     const s1=Math.round(tot*.34),s2=Math.round(tot*.28),s3=Math.round(tot*.22),s4=tot-s1-s2-s3;
+     const split=(v,w)=>w.map((k,i)=>i===w.length-1?v-w.slice(0,-1).reduce((a,x)=>a+Math.round(v*x),0):Math.round(v*k));
+     g.rows=[
+      {g:'Основные работы',n:'Монтаж магистральных трубопроводов и узлов',u:'м.п.',m:split(s1,[.3,.3,.25,.15,0])},
+      {g:'Основные работы',n:'Монтаж систем вентиляции / оборудования',u:'компл.',m:split(s2,[.15,.3,.3,.2,.05])},
+      {g:'Материалы и изоляция',n:'Поставка и монтаж изоляции, крепежа и арматуры',u:'компл.',m:split(s3,[.2,.3,.25,.15,.1])},
+      {g:'Защита и сдача',n:'Окраска, гидравлические испытания и пусконаладка',u:'компл.',m:split(s4,[0,0,.2,.35,.45])},
+     ];
+    }
+   }
+   g.draft=false;g.approved=false;g.meta='Черновик ИИ · проверьте в редакторе и утвердите';
+   if(o)o.next='ГПР сформирован — ждёт утверждения';
+   saveLocal();render();toast('Черновик ГПР сформирован на 5 месяцев');tourNotify('gprai');break;
+  }
+  case 'gprapprove':{const g=gprFor(d.id);g.approved=true;g.draft=false;g.meta=`Утвердил: ${ROLES[S.r].name} · 10 дек`;const o=byId(d.id);if(o)o.next=`ГПР утверждён (${money(gprTotals(g).grand)}) · выход ${o.start}`;saveLocal();render();toast('ГПР утверждён');tourNotify('gprapprove');break}
   case 'uploadbrig':{BRIG_UPLOADED[d.id]=true;saveLocal();render();toast('График периодичности бригад загружен');break}
-  case 'sendkplim':{const lg=logFor(d.id);const lt=(document.getElementById('kplim-log')||{}).value?.trim();const rt=(document.getElementById('kplim-rent')||{}).value?.trim();const atts=ATTACHED['kplim_list_'+d.id]||[];const summary=[atts.join(', '),lt,rt].filter(Boolean).join(' · ')||'Данные переданы в просчёт';lg.fmNotes.push(summary);if(lt)lg.text=lt;if(rt)lg.rent=rt;atts.forEach(a=>lg.invs.push([a,'От '+ROLES[S.r].name,4200]));ATTACHED['kplim_list_'+d.id]=[];saveLocal();render();toast('Отправлено Директору в просчёт');break}
+  case 'sendkplim':{const lg=logFor(d.id);const lt=(document.getElementById('kplim-log')||{}).value?.trim();const rt=(document.getElementById('kplim-rent')||{}).value?.trim();const atts=ATTACHED['kplim_list_'+d.id]||[];const summary=[atts.join(', '),lt,rt].filter(Boolean).join(' · ')||'Данные переданы в просчёт';lg.fmNotes.push(summary);if(lt)lg.text=lt;if(rt)lg.rent=rt;atts.forEach(a=>lg.invs.push([a,'От '+ROLES[S.r].name,4200]));const parsedSum=parseLogText((lg.text||'')+' '+(lg.rent||'')).reduce((a,x)=>a+x.v,0);if(parsedSum>0){const kp=kpFor(d.id);const lr=kp.rows.find(r=>r.cat==='log');if(lr){lr.cost=parsedSum;lr.fm='От '+ROLES[S.r].name}}ATTACHED['kplim_list_'+d.id]=[];saveLocal();render();toast('Отправлено Директору в просчёт');tourNotify('kplim_sent');break}
   case 'sheetok':{
    const k=d.k;
    const oid=(document.getElementById('fobj')||{}).value||(myObj()[0]?.id||'mfc56');
-   if(k==='fail'){const t=(document.getElementById('f1')||{}).value?.trim()||'Запись с объекта';FAILS.unshift({obj:oid,t,d:(document.getElementById('f2')||{}).value?.trim()||'—',by:ROLES[S.r].name,when:'10 дек'});addFeed('book','acc','Ошибка объекта:',`«${t}»`,`${byId(oid)?.short||''} · ${ROLES[S.r].name} · сейчас`);DOPTAB='fails'}
+   if(k==='fail'){const t=(document.getElementById('f1')||{}).value?.trim()||'Запись с объекта';FAILS.unshift({obj:oid,t,d:(document.getElementById('f2')||{}).value?.trim()||'—',by:ROLES[S.r].name,when:'10 дек'});addFeed('book','acc','Ошибка объекта:',`«${t}»`,`${byId(oid)?.short||''} · ${ROLES[S.r].name} · сейчас`);DOPTAB='fails';S.sheet=null;saveLocal();render();toast('Записано в журнал «Проёбы»');tourNotify('fail_created');break}
    if(k==='dopy'){const t=(document.getElementById('f1')||{}).value?.trim()||'Доп. работа';const sum=parseFloat(((document.getElementById('f3')||{}).value||'0').replace(/\s/g,'').replace(',','.'))||0;DOPY.unshift({obj:oid,t,d:(document.getElementById('f2')||{}).value?.trim()||'—',sum,st:isDir()?'Согласовать с заказчиком':'Ожидает оценки',c:'acc',by:ROLES[S.r].name,when:'10 дек'});DOPTAB='dopy'}
    if(k==='log'){const txt=(document.getElementById('f1')||{}).value?.trim();const lg=logFor(oid);if(txt){lg.text=txt;lg.fmNotes.push(txt)}}
    if(k==='addtpl'){const nm=(document.getElementById('f1')||{}).value?.trim()||'Новый шаблон',ext=(document.getElementById('f2')||{}).value||'docx',desc=(document.getElementById('f3')||{}).value?.trim()||'Пользовательский шаблон';const tid='tpl'+Date.now();TPL.push({id:tid,name:nm,ext,kind:ext==='xlsx'?'tbl':'doc',desc,used:'новый',roles:['director','engineer','foreman']});if(ext==='xlsx')TPL_TABLES[tid]={cols:['Позиция','Ед.','Кол-во','Примечание'],rows:[['','','','']]};else TPL_DOCS[tid]={title:nm,text:'Текст шаблона...'}}
-   if(k==='newobj'){const cl=(document.getElementById('f1')||{}).value?.trim()||'Новый заказчик',nm=(document.getElementById('f2')||{}).value?.trim()||'Новый объект',sc=(document.getElementById('f3')||{}).value?.trim()||'Вентиляция, трубопроводы',eng=(document.getElementById('f4')||{}).value||'Павел Морозов',fm=(document.getElementById('f5')||{}).value||'Илья Серов';const nid='obj'+Date.now();const upPdf=ATTACHED['sheet_newobj']||null;delete ATTACHED['sheet_newobj'];const sl=sc.toLowerCase();const parsedScopes=[];if(/вент|кондиц|овик|ов/.test(sl))parsedScopes.push('Вентиляция');if(/труб|сантех|вк|вод|канализ|отопл/.test(sl))parsedScopes.push('Трубопровод / сантехника');if(/пожар|апт|спринкл/.test(sl))parsedScopes.push('Пожаротушение');if(!parsedScopes.length)parsedScopes.push('Вентиляция');OBJ.push({id:nid,name:nm,short:nm.slice(0,10),client:cl,stage:1,full:cl+' · '+nm,contract:null,doc:upPdf?`Проект ${upPdf} · 10 дек`:'Новый запрос · 10 дек',eng,fm,topic:'—',start:'—',next:upPdf?'Проект загружен — сформируйте просчёт ИИ':'Загрузите проект PDF для расчёта',scope:sc,scopes:parsedScopes,lead:true,pdfName:upPdf,pdfMeta:upPdf?`${cl} · загружен 10 дек`:''});ACCESS.director.push(nid);S.sheet=null;saveLocal();go({v:'object',o:nid,t:'kp',fab:false});toast('Объект создан');break;}
-   if(k==='req'||k==='pay'){const sup=(document.getElementById('f4')||{}).value?.trim();const need=(document.getElementById('f5')||{}).value?.trim();MAT.unshift({id:'n'+Date.now(),obj:oid,name:(document.getElementById('f1')||{}).value?.trim()||'Заявка',qty:(document.getElementById('f2')||{}).value?.trim()||'компл.',kind:k==='req'?REQ_KIND:'rent',inv:sup||ATTACHED['sheet_'+k]||'Счёт прикреплён',needBy:need||'',sum:parseFloat(((document.getElementById('f3')||{}).value||'0').replace(/\s/g,'').replace(',','.'))||0,st:'check',by:ROLES[S.r].name});delete ATTACHED['sheet_'+k]}
-   S.sheet=null;saveLocal();render();toast({req:'Заявка отправлена гл. инженеру',pay:'Задача отправлена гл. инженеру',log:'Логистика сохранена в просчёт',fail:'Записано в журнал «Проёбы»',dopy:'Доп добавлен в реестр',addtpl:'Шаблон добавлен в Библиотеку'}[k]||'Сохранено');break;}
+   if(k==='newobj'){
+    const cl=(document.getElementById('f1')||{}).value?.trim()||'ООО «БелЛогистик»',nm=(document.getElementById('f2')||{}).value?.trim()||'Новый объект',sc=(document.getElementById('f3')||{}).value?.trim()||'Вентиляция, трубопроводы',eng=(document.getElementById('f4')||{}).value||'Павел Морозов',fm=(document.getElementById('f5')||{}).value||'Илья Серов';
+    const nid='obj'+Date.now();const upPdf=ATTACHED['sheet_newobj']||null;const upMeta=ATTACHED['sheet_newobj_meta']||'';delete ATTACHED['sheet_newobj'];delete ATTACHED['sheet_newobj_meta'];
+    const sl=sc.toLowerCase();const parsedScopes=[];if(/вент|кондиц|овик|ов/.test(sl))parsedScopes.push('Вентиляция');if(/труб|сантех|вк|вод|канализ|отопл/.test(sl))parsedScopes.push('Трубопровод / сантехника');if(/пожар|апт|спринкл/.test(sl))parsedScopes.push('Пожаротушение');if(!parsedScopes.length)parsedScopes.push('Вентиляция');
+    OBJ.push({id:nid,name:nm,short:nm.slice(0,12),client:cl,stage:1,full:cl+' · '+nm,contract:null,doc:upPdf?`Проект ${upPdf} · 10 дек`:'Новый запрос · 10 дек',eng,fm,topic:'—',start:'—',next:upPdf?'Проект загружен — сформируйте просчёт ИИ':'Загрузите проект PDF для расчёта',scope:sc,scopes:parsedScopes,lead:true,pdfName:upPdf,pdfMeta:upPdf?`${cl} · ${upMeta||'загружен 10 дек'}`:''});
+    ACCESS.director.push(nid);ACCESS.engineer.push(nid);ACCESS.foreman.push(nid);
+    TOUR.ctx.objId=nid;
+    S.sheet=null;saveLocal();go({v:'object',o:nid,t:'kp',fab:false});toast('Объект создан');tourNotify('obj_created');break;
+   }
+   if(k==='req'||k==='pay'){
+    const mid='n'+Date.now();const sup=(document.getElementById('f4')||{}).value?.trim();const need=(document.getElementById('f5')||{}).value?.trim();
+    MAT.unshift({id:mid,obj:oid,name:(document.getElementById('f1')||{}).value?.trim()||'Клапан обратный фланцевый Ду100',qty:(document.getElementById('f2')||{}).value?.trim()||'компл.',kind:k==='req'?REQ_KIND:'rent',inv:sup||ATTACHED['sheet_'+k]||'Счёт прикреплён',needBy:need||'',sum:parseFloat(((document.getElementById('f3')||{}).value||'0').replace(/\s/g,'').replace(',','.'))||1240,st:'check',by:ROLES[S.r].name});
+    delete ATTACHED['sheet_'+k];
+    TOUR.ctx.matId=mid;
+    S.sheet=null;saveLocal();render();toast(k==='req'?'Заявка отправлена гл. инженеру':'Задача отправлена гл. инженеру');tourNotify('mat_created');break;
+   }
+   S.sheet=null;saveLocal();render();toast({log:'Логистика сохранена в просчёт',dopy:'Доп добавлен в реестр',addtpl:'Шаблон добавлен в Библиотеку'}[k]||'Сохранено');break;}
  }
 });
 
