@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404</title>
+    <script>
+      // GitHub Pages serves this file for every unknown path of the site: OnyxInvest addresses go back to the app.
+      (function () {
+        var app = "/onyxinvest";
+        if (location.pathname.indexOf(app + "/") !== 0) return;
+        var target = location.pathname.slice(app.length) + location.search + location.hash;
+        location.replace(app + "/?p=" + encodeURIComponent(target));
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Страница не найдена · Page not found</p>
+  </body>
+</html>
